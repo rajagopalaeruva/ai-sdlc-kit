@@ -32,7 +32,7 @@ phases at reduced depth, sized to the change:
 - **Loop back** to Requirements Analysis (minimal depth) to capture the change,
   then Design (only if the change touches structure), then Implementation and
   Testing for the affected unit(s), then Deployment if a release is required.
-- Record the maintenance item as its own small unit of work in the workflow's `state.json`.
+- Record the maintenance item as its own small unit of work in the workflow's `state.json` (recorded by the orchestrator).
 
 ## Execution Steps
 
@@ -56,7 +56,7 @@ triage classification, the phases re-entered, and the outcome. Append new items
 over time rather than overwriting.
 
 ### Step 5: Update state
-Record the maintenance item and its completion in the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+Record the maintenance item and its completion in the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 6: Gate
 ```markdown

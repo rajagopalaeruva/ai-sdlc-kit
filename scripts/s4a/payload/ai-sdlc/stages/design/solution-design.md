@@ -37,7 +37,7 @@ layer that orchestrates them. Note dependencies and communication patterns.
   component diagram. VALIDATE per `ai-sdlc/stages/common/content-validation.md` before writing.
 
 ### Step 4: Update state
-Mark Solution Design complete (or skipped) in the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+Mark Solution Design complete (or skipped) in the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 5: Gate
 ```markdown

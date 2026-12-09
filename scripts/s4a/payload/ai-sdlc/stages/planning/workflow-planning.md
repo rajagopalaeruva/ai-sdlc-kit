@@ -22,10 +22,10 @@ Requirements, user stories (if any), and workspace findings.
 ### Step 2: Decide stage selection
 For each CONDITIONAL stage, evaluate its "Execute IF / Skip IF" criteria and
 record EXECUTE or SKIP with a one-line reason:
-- Solution Design (design phase)
-- Technical Design (design phase, per unit)
-- Deployment
-- Maintenance
+- User Stories, only if it was not decided right after requirements analysis.
+- Solution Design: decides the depth of the `adr` stage. SKIP means the 'no ADR needed' route of `adr-generation-skill`; the stage still runs.
+- Technical Design: decides the depth of the `plan` stage, per unit. The stage always runs.
+- Deployment and Maintenance are not stages of the feature workflow: record them as 'not applicable'.
 
 ### Step 3: Decide depth
 Assign minimal / standard / comprehensive to each executing stage per
@@ -44,7 +44,7 @@ Create `sdlc-docs/state/workflows/<workflow-id>/planning/workflow-plan.md` with:
 
 ### Step 6: Update state
 Record selected/skipped stages, depths, and the unit list in
-the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 7: Gate
 ```markdown

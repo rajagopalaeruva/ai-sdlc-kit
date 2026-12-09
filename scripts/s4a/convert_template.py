@@ -58,8 +58,8 @@ ROLE_NEW = ("**Role.** Announce the stage and its owner (`Stage: <id>, owner: <a
             "and drop assumptions from the previous stage; carry forward only approved requirements, decisions, risks and repository facts. "
             "The maker never reviews or tests its own output: review and test run in the checker agents.\n")
 SUBS = [  # (regex, replacement), applied in order to every file
-    (r"`sdlc-docs/sdlc-state\.md`", "the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`)"),
-    (r"`sdlc-state\.md`", "the workflow's `state.json`"),
+    (r"`sdlc-docs/sdlc-state\.md`", "the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead)"),
+    (r"`sdlc-state\.md`", "the workflow's `state.json` (recorded by the orchestrator)"),
     (r"\*\*Role Switch:\*\*", "**Stage change:**"),
     (r"`sdlc-docs/audit\.md`", "`" + W + "/audit.md`"),
     (r"`sdlc-docs/metrics\.md`", "`" + W + "/metrics.md`"),
@@ -84,6 +84,15 @@ SUBS = [  # (regex, replacement), applied in order to every file
     (r"`\.\./common/([\w-]+\.md)`", r"`ai-sdlc/stages/common/\1`"),
     (r"(?<![\w/`])\.\./common/([\w-]+\.md)", r"`ai-sdlc/stages/common/\1`"),
 ]
+FILE_SUBS = {  # (old, new) for one target file, after the general substitutions; each must match once
+    "planning/workflow-planning.md": [
+        ("- Solution Design (design phase)\n- Technical Design (design phase, per unit)\n- Deployment\n- Maintenance\n",
+         "- User Stories, only if it was not decided right after requirements analysis.\n"
+         "- Solution Design: decides the depth of the `adr` stage. SKIP means the 'no ADR needed' route of `adr-generation-skill`; the stage still runs.\n"
+         "- Technical Design: decides the depth of the `plan` stage, per unit. The stage always runs.\n"
+         "- Deployment and Maintenance are not stages of the feature workflow: record them as 'not applicable'.\n"),
+    ],
+}
 GATE_NOTE = ("\n> Gate: the block above is shown only where the workflow marks the stage `approval: true`. "
              "Otherwise report the script gate result instead (`ai-sdlc/stages/common/approval-gates.md`).\n")
 
@@ -104,6 +113,14 @@ def convert(text, block, is_stage):
     return text.rstrip("\n") + "\n"
 
 
+def apply_file_subs(dst, text):
+    for old, new in FILE_SUBS.get(dst, []):
+        if text.count(old) != 1:
+            sys.exit("%s: expected 1 match for %r, found %d" % (dst, old[:50], text.count(old)))
+        text = text.replace(old, new)
+    return text
+
+
 def main():
     if not SRC.is_dir():
         sys.exit("template not found: %s" % SRC)
@@ -111,7 +128,7 @@ def main():
     for src, (dst, block) in MAP.items():
         f = OUT / dst
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_bytes(convert((SRC / src).read_bytes().decode("utf-8"), block, True).encode("utf-8"))
+        f.write_bytes(apply_file_subs(dst, convert((SRC / src).read_bytes().decode("utf-8"), block, True)).encode("utf-8"))
         n += 1
     for c in COMMON:
         f = OUT / "common" / (c + ".md")

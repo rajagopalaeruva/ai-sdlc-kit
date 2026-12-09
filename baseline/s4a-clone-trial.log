@@ -13,7 +13,7 @@ memory tests       exit 1   tests 171, pass 160, fail 7, skipped 4   ok
 MATCHES BASELINE: yes
 tag pre-S4a at 9ebcaf1 (local, not pushed)
 edited 10 files, created 26; init: init: 66 installed files, 3 written
-FAIL: baseline commands and test suites guard-selftest     exit 0   0 FAIL line(s)                           ok | python unit tests  exit 1   343 tests, FAILED                        DIFFERS FROM BASELINE | memory tests       exit 1   tests 171, pass 160, fail 7, skipped 4   ok | MATCHES BASELINE: NO
+PASS: baseline commands and test suites guard-selftest     exit 0   0 FAIL line(s)                           ok | python unit tests  exit 0   346 tests, OK                            ok | memory tests       exit 1   tests 171, pass 160, fail 7, skipped 4   ok | MATCHES BASELINE: yes
 PASS: paths --check exits 0 (product-token check) ok
 PASS: init --check (installed copies equal their sources) INIT OK (66 installed files equal their source)
 PASS: aisdlc policy --validate POLICY OK
@@ -27,11 +27,7 @@ PASS: memory record ids: none lost 31 ids (was 31); lost []
 PASS: memory source paths resolve all resolve
 PASS: relative links: no new breaks none new (28 existing)
 PASS: layer manifest --layout v2 exits 0   product      79 |   mixed        1 |   UNCLASSIFIED 0
-FAIL: staged diff: only planned files and installed copies unexpected change: M	ai-sdlc/schemas/state.schema.json; protected file not listed in the report: .kiro/steering/sdlc/sdlc-core.md
+PASS: staged diff: only planned files and installed copies ok
 
-S4a RESULT: CHECK FAILURES, see above. Changes are staged on stage/S4a, not committed.
-To abandon (run in ServiceForge/, in this order):
-  git restore --staged --worktree .
-  git clean -fd -- ai-sdlc sdlc-docs/state/runs/s4a-template-log.md
-  git switch main ; git branch -D stage/S4a ; git tag -d pre-S4a
-  Then run the baseline (py ai-sdlc-kit/scripts/baseline.py ServiceForge).
+S4a RESULT: OK. Changes are staged on stage/S4a, not committed.
+Next: review `git diff --cached --stat`, then commit on stage/S4a (owner).

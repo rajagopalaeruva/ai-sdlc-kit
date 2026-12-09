@@ -12,6 +12,9 @@ python ai-sdlc/scripts/aisdlc.py state skip feature-003 --note "Single actor, no
 python ai-sdlc/scripts/aisdlc.py state stage-start feature-003 --root .          # workflow-planning
 python ai-sdlc/scripts/aisdlc.py state set-plan feature-003 --depth standard --units "reservation-api,reservation-ui" --root .
 python ai-sdlc/scripts/aisdlc.py state check feature-003 --root .
+python ai-sdlc/scripts/aisdlc.py state audit feature-003 --stage workflow-planning --user-input-file - --response "Workflow plan presented" --root . < reply.txt
 ```
+
+Skipping a stage that is not conditional also needs `--by <the human who decided>`. `--units` replaces the whole unit list; a listed unit without `:status` keeps its old status.
 
 After these commands `state.md` shows `user-stories` as `skipped` with the note, `workflow-planning` as `in_progress`, and the planning fields in a line under the table.

@@ -50,7 +50,7 @@ confirmation before executing any production-affecting command. Do not run such
 commands on your own initiative.
 
 ### Step 6: Update state
-Mark Deployment complete in the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+Mark Deployment complete in the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 7: Gate
 ```markdown

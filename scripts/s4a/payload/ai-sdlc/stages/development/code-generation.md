@@ -34,7 +34,7 @@ Run the build/compile step and the relevant tests. Fix failures before the gate.
 Report what was verified and anything that could not be.
 
 ### Step 8: Update state
-Mark this unit's Code Generation complete in the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+Mark this unit's Code Generation complete in the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 9: Gate
 ```markdown

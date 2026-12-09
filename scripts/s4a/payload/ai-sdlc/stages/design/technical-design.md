@@ -47,7 +47,7 @@ Validate any diagrams per `ai-sdlc/stages/common/content-validation.md`.
 
 ### Step 6: Update state
 Mark this unit's Technical Design complete (or skipped) in
-the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 7: Gate
 ```markdown

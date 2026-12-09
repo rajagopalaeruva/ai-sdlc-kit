@@ -36,7 +36,7 @@ State what passed, what failed and was fixed, and anything that could not be
 verified (e.g. missing environment or dependencies).
 
 ### Step 5: Update state
-Mark Build and Test complete in the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+Mark Build and Test complete in the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 6: Gate
 ```markdown

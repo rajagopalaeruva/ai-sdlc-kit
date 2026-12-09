@@ -34,4 +34,4 @@ At workspace detection, record which capabilities are available and their names/
 
 ## Record integration status
 
-In the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`), record provider/tool, availability, and limitations. In audit, record meaningful calls and outcomes (not credentials or excessive raw payloads). If the client exposes token usage, record actual values; otherwise mark `unavailable`.
+In the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead), record provider/tool, availability, and limitations. In audit, record meaningful calls and outcomes (not credentials or excessive raw payloads). If the client exposes token usage, record actual values; otherwise mark `unavailable`.

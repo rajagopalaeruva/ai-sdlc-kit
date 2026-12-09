@@ -59,7 +59,7 @@ A workflow is done only when:
 
 * approved scope is implemented or explicitly deferred;
 * tests and builds have recorded results, and known failures and limitations are stated;
-* `state.json`, `audit.md` and `metrics.md` are current;
+* `state.json` and `audit.md` are current (measured numbers are in the audit entries until a metrics writer exists; `metrics.md` is filled where one is available);
 * every required gate is approved;
 * changed files and verification evidence are listed;
 * deployment and rollback controls are covered where they apply.

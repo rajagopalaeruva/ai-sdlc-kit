@@ -63,6 +63,8 @@ SUBS = [
      '        s["project_type"] = project_type\n'
      '    if depth is not None:\n'
      '        s["depth"] = depth\n'
+     '    if units is not None and not units:\n'
+     '        raise StateError("--units needs at least one name (the list replaces the current one)")\n'
      '    if units is not None:\n'
      '        old = {u.get("name"): u.get("status") for u in s.get("units") or [] if isinstance(u, dict)}\n'
      '        out = []\n'
@@ -72,15 +74,32 @@ SUBS = [
      '        s["units"] = out\n'
      '    s["updated"] = at or now()\n'
      '    return s\n'
+     'def _audit_value(v):\n'
+     '    """One line stays in quotes; several lines become a quote block, so no line can start a heading or a --- rule."""\n'
+     '    v = str(v).replace("\\r\\n", "\\n").strip("\\n")\n'
+     '    if "\\n" not in v:\n'
+     '        return f\'"{v}"\'\n'
+     '    return "\\n" + "\\n".join("> " + ln for ln in v.split("\\n"))\n'
      'def audit_entry(stage, user_input, response, context=None, at=None):\n'
      '    """One audit.md entry in the template format (KADR-001). The caller appends it; nothing is rewritten."""\n'
-     '    return (f"\\n## {stage or \'Interaction\'}\\n**Timestamp**: {at or now()}\\n**User Input**: \\"{user_input}\\"\\n"\n'
-     '            f"**AI Response**: \\"{response}\\"\\n**Context**: {context or \'-\'}\\n---\\n")\n'
+     '    stage = " ".join(str(stage or "Interaction").split())\n'
+     '    context = " ".join(str(context or "-").split())\n'
+     '    return (f"\\n## {stage}\\n**Timestamp**: {at or now()}\\n**User Input**: {_audit_value(user_input)}\\n"\n'
+     '            f"**AI Response**: {_audit_value(response)}\\n**Context**: {context}\\n---\\n")\n'
      'def schema_doc():'),
     (STATE, '"migrated_from": {"anyOf": [{"type": "null"}, obj(("paths", "commit"), ("note",))]}})',
      '"migrated_from": {"anyOf": [{"type": "null"}, obj(("paths", "commit"), ("note",))]},\n'
      '                              "project_type": {"enum": list(PROJECT_TYPES)}, "depth": {"enum": list(DEPTHS)},\n'
      '                              "units": {"type": "array", "items": obj(("name", "status"), ())}})'),
+    (STATE, 'return {"id": s.get("id"), "phase": s.get("phase"), "approval": bool(s.get("approval"))}',
+     'return {"id": s.get("id"), "phase": s.get("phase"), "approval": bool(s.get("approval")),\n'
+     '            "conditional": s.get("conditional") is True}'),
+    (STATE, '        st.update(status="skipped", note=note)\n        if adef[sid]:\n',
+     '        if not adef[sid] and not any(d["id"] == sid and d.get("conditional") for d in defn):\n'
+     '            if not by:  # KADR-001: only a conditional stage is skipped on the orchestrator\'s record alone\n'
+     '                raise StateError("skipping a stage that is not conditional needs --by (the human who decided)")\n'
+     '            note = f"{note} (skip decided by {by})"\n'
+     '        st.update(status="skipped", note=note)\n        if adef[sid]:\n'),
     # ---- aisdlc.py: stages --check, state set-plan and audit
     (GEN, 'def cmd_workflows(args, kit):\n',
      'STAGE_REQUIRED = ["README.md", "common/process-overview.md", "common/state-and-audit.md", "common/approval-gates.md",\n'
@@ -119,7 +138,7 @@ SUBS = [
      '                g = []\n'
      '            for x in g or []:\n'
      '                p = (root / x)\n'
-     '                if ".." in x.split("/") or not p.is_file():\n'
+     '                if "\\\\" in x or ":" in x or x.startswith("/") or ".." in x.split("/") or not p.is_file():\n'
      '                    errs.append(f"{where}: guide {x} not found under stages/")\n'
      '            c = s.get("conditional")\n'
      '            if c is not None and not isinstance(c, bool):\n'
@@ -140,10 +159,13 @@ SUBS = [
      'errs = check_workflows(wfs, agents) + check_history(kit, wfs) + check_stages(kit, wfs)\n    print("\\n".join(errs) if errs else "WORKFLOWS OK")'),
     (GEN, '        if c == "resume":\n            print(st.resume_text(s))\n            return 0\n',
      '        if c == "audit":\n'
-     '            if not args.user_input or not args.response:\n'
-     '                raise st.StateError("audit needs --user-input and --response (write \\"(none)\\" where there was no user input)")\n'
-     '            entry = st.audit_entry(args.stage, args.user_input, args.response, args.context, args.at)\n'
-     '            with open(folder / "audit.md", "a", encoding="utf-8", newline="\\n") as fh:\n'
+     '            text = args.user_input\n'
+     '            if args.user_input_file:  # safer than a shell argument for verbatim text: "-" reads stdin\n'
+     '                text = sys.stdin.read() if args.user_input_file == "-" else Path(args.user_input_file).read_text(encoding="utf-8-sig")\n'
+     '            if not text or not args.response:\n'
+     '                raise st.StateError("audit needs --user-input or --user-input-file, and --response (write \\"(none)\\" where there was no user input)")\n'
+     '            entry = st.audit_entry(args.stage, text, args.response, args.context, args.at)\n'
+     '            with st.Lock(folder), open(folder / "audit.md", "a", encoding="utf-8", newline="\\n") as fh:\n'
      '                fh.write(entry)\n'
      '            print(f"audit entry appended ({wid})")\n'
      '            return 0\n'
@@ -156,7 +178,7 @@ SUBS = [
     (GEN, '"migrate-workflow", "import", "check", "render", "resume", "schema"])',
      '"migrate-workflow", "import", "check", "render", "resume", "schema", "set-plan", "audit"])'),
     (GEN, '    z.add_argument("--dry-run", action="store_true")\n',
-     '    for o in ("project-type", "depth", "units", "user-input", "response", "context"):  # set-plan and audit (KADR-001)\n'
+     '    for o in ("project-type", "depth", "units", "user-input", "user-input-file", "response", "context"):  # set-plan and audit (KADR-001)\n'
      '        z.add_argument(f"--{o}")\n'
      '    z.add_argument("--dry-run", action="store_true")\n'),
     (GEN, '    z = sub.add_parser("state")\n',
@@ -166,16 +188,21 @@ SUBS = [
      'python ai-sdlc/scripts/aisdlc.py workflows --check | --record\n  python ai-sdlc/scripts/aisdlc.py stages --check\n'),
     # ---- orchestrator agent: common rules as resources, new section
     (ORCH, "resources:\n  files: []\n", 'resources:\n  files:\n    - "ai-sdlc/stages/common/*.md"\n'),
+    (ORCH, "- **Never** approve or accept anything, set `Approved`, `accepted`, `Verified` or `Done`, or fill in a reviewer, a decision or a date. Only a human does.\n",
+     "- **Never** approve or accept anything, set `Approved`, `accepted`, `Verified` or `Done`, or fill in a reviewer, a decision or a date. Only a human does. "
+     "The one exception is recording a decision the human gave in words: log the human's reply with `state audit` first, then run `state approve|reject --by <that human>` or, for a skip, `state skip --note <reason>` (`--by <that human>` when the stage is not conditional).\n"),
+    (ORCH, '    - "skip a human approval"\n', '    - "skip a human approval"\n    - "record a decision the human did not give"\n'),
     (ORCH, "## Dispatch brief\n",
      "## Stage guides, planning and resuming\n"
      "The stage guides are in `ai-sdlc/stages/` (index: `ai-sdlc/stages/README.md`; the shared rules are loaded with you). A workflow stage names its guides in `guides:` in `ai-sdlc/workflows/<type>.yaml`.\n"
      "- **Start or resume.** Follow `ai-sdlc/stages/planning/workspace-detection.md`: a new workflow gets `aisdlc.py state init` and `state set-plan --project-type`; an existing one is resumed with `aisdlc.py state resume`. Never restart one silently.\n"
      "- **Stage owner.** Announce `Stage: <id>, owner: <agent>` before each stage. Put the guide path in the dispatch brief. Review and test are done only by the checker agents.\n"
      "- **Conditional stages.** After the previous approval, read the stage's `criteria` with the human and decide. A stage that does not run is recorded with `aisdlc.py state skip --note \"<reason>\"`. A skip without a reason is not allowed.\n"
-     "- **Planning.** After `workflow-planning` is approved, record depth and units with `state set-plan`.\n"
-     "- **Human gates.** Use the two-option block in `ai-sdlc/stages/common/approval-gates.md`, only for stages with `approval: true`. `Request Changes` is `state reject --note`; `Approve & Continue` is `state approve --by <name>`, run only after the human chose it.\n"
+     "- **Planning.** When the Architect returns the workflow plan, record its depth and units with `state set-plan` before the human gate; record any change the human asks for after it.\n"
+     "- **Human gates.** Use the two-option block in `ai-sdlc/stages/common/approval-gates.md`, only for stages with `approval: true`. `Request Changes` is `state reject --note`; `Approve & Continue` is `state approve --by <name>`, run only after the human chose it in words.\n"
+     "- **State for makers.** Makers without a shell report what they produced; you record it in `state.json` (`stage-done`, `set-plan`). A guide line such as 'mark the stage complete in state.json' is yours to carry out.\n"
      "- **Questions.** Clarifying questions go in a question file (`ai-sdlc/stages/common/question-format.md`), written by the maker, never asked in chat.\n"
-     "- **Audit and metrics.** Append to the workflow's `audit.md` with `aisdlc.py state audit <id> --stage S --user-input T --response T --context T` (raw user input, never summarized). Record only measured numbers; write `unavailable` otherwise.\n"
+     "- **Audit and metrics.** Append to the workflow's `audit.md` with `aisdlc.py state audit <id> --stage S --user-input-file - --response T --context T`, the human's raw words on stdin (never summarized, never pasted into the command line). Put measured numbers in the audit entry; write `unavailable` otherwise. No metrics writer exists yet.\n"
      "- **Rework.** After two rework cycles on one stage, stop and report the cause and options (`ai-sdlc/stages/common/state-and-audit.md`).\n"
      "- **Done.** A workflow is done only as `ai-sdlc/stages/common/process-overview.md` defines; otherwise report `BLOCKED` or `PARTIAL`.\n"
      "## Dispatch brief\n"),

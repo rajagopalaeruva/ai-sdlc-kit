@@ -29,7 +29,7 @@ This stage has two parts in one stage.
 
 ### Part 1 — Story Planning
 1. Confirm the Execute IF criteria are met; if not, record the skip in
-   the workflow's `state.json` and return to the orchestrator.
+   the workflow's `state.json` (recorded by the orchestrator) and return to the orchestrator.
 2. Create a story plan and, if anything is unclear, a
    `sdlc-docs/state/workflows/<workflow-id>/planning/user-stories-questions.md` per `ai-sdlc/stages/common/question-format.md`.
 3. ⛔ GATE: wait for answers; validate for contradictions.
@@ -42,7 +42,7 @@ This stage has two parts in one stage.
 6. Reference the requirements so stories trace back to them.
 
 ### Step 7: Update state
-Mark User Stories complete (or skipped) in the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+Mark User Stories complete (or skipped) in the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 8: Gate
 ```markdown

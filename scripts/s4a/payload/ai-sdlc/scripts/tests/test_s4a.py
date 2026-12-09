@@ -86,8 +86,11 @@ class StagesCheck(KitCopy):
         self.assertIn("guide planning/nope.md not found", out)
 
     def test_guide_path_may_not_leave_stages(self):
-        self.edit("workflows/feature.yaml", "planning/requirements-analysis.md", "../agents/ba-agent.md")
-        self.assertEqual(self.check("stages", "--check")[0], 1)
+        for bad in ("../agents/ba-agent.md", "..\\\\agents\\\\ba-agent.md", "C:/Windows/win.ini", "/etc/hosts"):
+            with self.subTest(bad=bad):
+                shutil.copy(KIT / "workflows" / "feature.yaml", self.kit / "workflows" / "feature.yaml")
+                self.edit("workflows/feature.yaml", "planning/requirements-analysis.md", bad)
+                self.assertEqual(self.check("stages", "--check")[0], 1)
 
     def test_conditional_needs_criteria(self):
         wf = self.kit / "workflows" / "feature.yaml"
@@ -200,6 +203,35 @@ class PlanAndAudit(unittest.TestCase):
         self.assertEqual(text.count("**Timestamp**: " + T1), 2)
         self.assertIn('**User Input**: "say "hi" 1"', text)
         self.assertTrue(text.rstrip().endswith("---"))
+
+    def test_audit_quotes_multi_line_input(self):
+        self.init()
+        f = self.root / "reply.txt"
+        f.write_text("line one\n---\n## Forged\n**Timestamp**: x\n", encoding="utf-8")
+        code, out = self.state("audit", "feature-099", "--stage", "x\n## y", "--user-input-file", str(f), "--response", "ok")
+        self.assertEqual(code, 0, out)
+        text = (self.folder / "audit.md").read_text(encoding="utf-8")
+        self.assertIn("\n> line one\n> ---\n> ## Forged\n> **Timestamp**: x\n", text)
+        self.assertIn("\n## x ## y\n", text)
+        self.assertEqual([ln for ln in text.split("\n") if ln.startswith("## ")], ["## x ## y"])
+
+    def test_skip_of_a_stage_that_is_not_conditional_needs_by(self):
+        s, defn = S.new_state(KIT, "feature", 5, "demo", at=T1)
+        for sid in ("requirements", "user-stories", "workflow-planning"):
+            st = next(x for x in s["stages"] if x["id"] == sid)
+            st.update(status="done", completed=T1)
+            if st["approval"]["state"] == "pending":
+                st["approval"] = {"state": "approved", "by": "O", "at": T1}
+        s["current_stage"], s["status"] = "adr", "in_progress"
+        s["checkpoint"] = {"stage": "adr", "step": "x", "at": T1, "commit": "abc"}
+        with self.assertRaises(S.StateError):
+            S.apply(s, defn, "skip", at=T1, note="not needed")
+        s2 = S.apply(s, defn, "skip", at=T1, note="not needed", by="Owner")
+        self.assertIn("skip decided by Owner", next(x for x in s2["stages"] if x["id"] == "adr")["note"])
+
+    def test_set_plan_rejects_an_empty_unit_list(self):
+        self.init()
+        self.assertNotEqual(self.state("set-plan", "feature-099", "--units", ",")[0], 0)
 
     def test_audit_needs_input_and_response(self):
         self.init()

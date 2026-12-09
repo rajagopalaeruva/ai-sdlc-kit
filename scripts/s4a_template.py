@@ -34,7 +34,7 @@ LOG_REL = "sdlc-docs/state/runs/s4a-template-log.md"
 STAGE_PATHS = ["ai-sdlc", "sdlc-docs/state/runs", ".claude", ".kiro/agents", ".kiro/skills", ".kiro/steering/sdlc", "AGENTS.md", "CLAUDE.md"]
 ABANDON = ("To abandon (run in ServiceForge/, in this order):\n"
            "  git restore --staged --worktree .\n"
-           "  git clean -fd -- ai-sdlc sdlc-docs/state/runs/s4a-template-log.md\n"
+           "  git clean -fd -- ai-sdlc/stages ai-sdlc/docs/decisions/KADR-001-integrate-the-lifecycle-template-as-stage-guides.md ai-sdlc/docs/evidence/template-mapping.md ai-sdlc/scripts/tests/test_s4a.py ai-sdlc/workflows/history/feature-0.3.0.yaml sdlc-docs/state/runs/s4a-template-log.md\n"
            "  git switch main ; git branch -D stage/S4a ; git tag -d pre-S4a\n"
            "  Then run the baseline (py ai-sdlc-kit/scripts/baseline.py ServiceForge).")
 
@@ -173,8 +173,8 @@ def trial(target, fast):
 
 def verify_staged(repo, plan):
     out = s3a.git("diff", "--cached", "-M", "--name-status", repo=repo).stdout.splitlines()
-    allowed_prefix = (".kiro/agents/", ".kiro/skills/", ".claude/", ".kiro/steering/sdlc/")
-    allowed = set(plan.edits) | set(plan.creates) | {LOG_REL, plib.SCHEMA}
+    allowed_prefix = ()  # S4a: only the named installed copies may change
+    allowed = set(plan.edits) | set(plan.creates) | {LOG_REL, plib.SCHEMA, ".claude/agents/orchestrator-agent.md"} | set(plib.INSTALLED.values())
     problems = []
     for ln in out:
         status, path = ln.split("\t")[0], ln.split("\t")[-1]

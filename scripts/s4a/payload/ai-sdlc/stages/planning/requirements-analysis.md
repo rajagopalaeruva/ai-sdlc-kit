@@ -53,7 +53,7 @@ Create `sdlc-docs/state/workflows/<workflow-id>/spec.md`:
 - A brief key-requirements summary.
 
 ### Step 7: Update state
-Mark Requirements Analysis complete in the workflow's `state.json` (written only by `python ai-sdlc/scripts/aisdlc.py state ...`).
+Mark Requirements Analysis complete in the workflow's `state.json` (the orchestrator records it with `aisdlc.py state ...`; a maker reports the result instead).
 
 ### Step 8: Gate
 ```markdown
