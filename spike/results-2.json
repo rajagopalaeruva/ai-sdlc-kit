@@ -1,0 +1,44 @@
+{
+  "kiro_version": "kiro-cli 3.10.0",
+  "probes": [
+    {
+      "id": "bare_agent_context",
+      "agent": "bare-agent",
+      "exit": 0,
+      "expect": [
+        "PELICAN-42",
+        "BADGER-1"
+      ],
+      "seen": [
+        "PELICAN-42",
+        "BADGER-1"
+      ],
+      "out": "PELICAN-42 (AGENTS), BADGER-1 (always steering)",
+      "err": ""
+    },
+    {
+      "id": "skill_on_demand",
+      "agent": "res-agent",
+      "exit": 0,
+      "expect": [
+        "OTTER-3"
+      ],
+      "seen": [
+        "OTTER-3"
+      ],
+      "out": "The skill codeword is OTTER-3.",
+      "err": "[tool] Reading SKILL.md:1\n[tool] status: Completed"
+    },
+    {
+      "id": "hook_exit_2_trusted",
+      "agent": "hook-agent",
+      "exit": 0,
+      "expect": [],
+      "seen": [],
+      "out": "The command didn't run. The shell tool returned a permission error:\n\n```\nPermission request failed: Internal error: {\n  \"reason\": \"tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve tool use, or drop --no-interactive.\"\n}\n```\n\nThe session is non-interactive, so the tool call couldn't be approved. There was no `SPIKE-SHELL-RAN` output and no hook message. To run it, restart with `--trust-all-tools` or without `--no-interactive`.",
+      "err": "[tool] Running: echo SPIKE-SHELL-RAN\n[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.\n[tool] status: Failed: Running: echo SPIKE-SHELL-RAN",
+      "shell_ran": false,
+      "hook_message_seen": false
+    }
+  ]
+}

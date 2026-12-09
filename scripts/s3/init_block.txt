@@ -1,0 +1,112 @@
+CLAUDE_TOOL = {"read": ["Read"], "search": ["Grep", "Glob"], "write": ["Write"], "edit": ["Edit"], "shell": ["Bash"],
+               "delegate": ["Task"]}
+
+
+def split_agent(text):
+    m = re.match(r"(?s)^---\n(.*?)\n---\n(.*)$", text.replace("\r\n", "\n"))
+    if not m:
+        raise SystemExit("agent definition without frontmatter")
+    return m.group(1), m.group(2)
+
+
+def claude_agent(a, body):
+    """The Claude Code subagent file for a definition (installed to .claude/agents/)."""
+    tools = []
+    for t in a.get("tools") or []:
+        tools += [c for c in CLAUDE_TOOL[t] if c not in tools]
+    return (f"---\nname: {a['id']}\ndescription: {a['description']}\ntools: {', '.join(tools)}\nmodel: inherit\n---\n" + body)
+
+
+def kiro_agent(a, out_dir, kit, checkers=()):
+    """Kiro V3 agent file (installed to .kiro/agents/). Written in the V3 format so kiro-cli does not rewrite it
+    (spike, Wave 1.5; re-checked at S3: a V3 file without `kiroUpgrade` loads and stays unchanged)."""
+    tools, rules = [], []
+
+    def add(x):
+        if x not in tools:
+            tools.append(x)
+    for t in a.get("tools") or []:
+        if t in ("read", "search"):
+            add("read")
+        elif t in ("write", "edit"):
+            add("write")
+        elif t == "shell":
+            add("shell")
+        elif t == "delegate":
+            add("use_subagent")
+    res = a.get("resources") or {}
+    resources = [f"file://{p}" for p in res.get("files") or []]
+    resources += [f"skill://.kiro/skills/{s}/SKILL.md" for s in res.get("skills") or []]
+    rel = os.path.relpath(kit / "agents" / f"{a['id']}.md", out_dir).replace("\\", "/")
+    doc = {"name": a["id"], "description": a["description"], "prompt": f"file://{rel}", "tools": tools,
+           "allowedTools": [t for t in tools if t == "read"], "resources": resources}
+    if "use_subagent" in tools:
+        names = [c for c in checkers if c != a["id"]]
+        tools += [f"subagent/{c}" for c in names]
+        doc["toolsSettings"] = {"use_subagent": {"availableAgents": names, "trustedAgents": []}}
+        rules += [{"capability": "subagent", "match": [c], "effect": "allow"} for c in names]
+    for p in a.get("write_paths") or []:
+        rules.append({"capability": "fs_write", "match": ["./" + p.strip("/") + "/**"], "effect": "allow"})
+    rules.append({"capability": "fs_read", "match": ["./**"], "effect": "allow"})
+    doc["permissions"] = {"rules": rules}
+    return json.dumps(doc, indent=2) + "\n"
+
+
+def norm(b):
+    return b.replace(b"\r\n", b"\n")
+
+
+def install_targets(kit, root):
+    """Every installed file for this framework: {path relative to root: bytes}. Pure, so --check and --apply agree."""
+    kit, root = Path(kit), Path(root)
+    out = {}
+    agents = load_agents(kit)
+    errs = check_agents(agents)
+    if errs:
+        raise SystemExit("\n".join(errs))
+    checkers = [n for n, a in agents.items() if a.get("kind") == "checker"]
+    for n, a in agents.items():
+        _, body = split_agent((kit / "agents" / f"{n}.md").read_text(encoding="utf-8-sig"))
+        out[f".claude/agents/{n}.md"] = claude_agent(a, body).encode("utf-8")
+        out[f".kiro/agents/{n}.json"] = kiro_agent(a, root / ".kiro" / "agents", kit, checkers).encode("utf-8")
+    for f in sorted((kit / "skills").rglob("*")) if (kit / "skills").is_dir() else []:
+        if f.is_file() and "__pycache__" not in f.parts:
+            rel = f.relative_to(kit / "skills").as_posix()
+            out[f".claude/skills/{rel}"] = out[f".kiro/skills/{rel}"] = f.read_bytes()
+    for sub, dest in (("hooks/kiro", ".kiro/hooks"), ("hooks/githooks", ".githooks"), ("steering", ".kiro/steering/sdlc")):
+        d = kit / sub
+        for f in sorted(d.glob("*")) if d.is_dir() else []:
+            if f.is_file():
+                out[f"{dest}/{f.name}"] = f.read_bytes()
+    return out
+
+
+def cmd_init(args, kit):
+    """Install the framework into .kiro/, .claude/ and .githooks/. --check reports drift and writes nothing."""
+    root = Path(args.root).resolve()
+    want = install_targets(kit, root)
+    managed = (".claude/agents", ".kiro/agents")
+    drift = []
+    for rel, data in want.items():
+        p = root / rel
+        if not p.is_file():
+            drift.append(f"missing {rel}")
+        elif norm(p.read_bytes()) != norm(data):
+            drift.append(f"differs {rel}")
+    for d in managed:  # an installed agent file without a definition
+        folder = root / d
+        have = {f"{d}/{f.name}" for f in folder.glob("*") if f.is_file() and f.suffix in (".md", ".json")} if folder.is_dir() else set()
+        drift += [f"orphan {rel}" for rel in sorted(have - set(want))]
+    if args.check:
+        print("\n".join(drift) if drift else f"INIT OK ({len(want)} installed files equal their source)")
+        return 1 if drift else 0
+    changed = 0
+    for rel, data in want.items():
+        p = root / rel
+        if not p.is_file() or norm(p.read_bytes()) != norm(data):
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+            changed += 1
+    orphans = [d for d in drift if d.startswith("orphan ")]
+    print(f"init: {len(want)} installed files, {changed} written" + (f"; not removed: {orphans}" if orphans else ""))
+    return 0

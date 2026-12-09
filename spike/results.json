@@ -1,0 +1,104 @@
+{
+  "kiro_version": "kiro-cli 3.10.0",
+  "probes": [
+    {
+      "id": "resources_file_and_skill",
+      "agent": "res-agent",
+      "exit": 0,
+      "expect": [
+        "PELICAN-42",
+        "HERON-7",
+        "OTTER-3"
+      ],
+      "seen": [
+        "PELICAN-42",
+        "HERON-7"
+      ],
+      "out": "PELICAN-42, BADGER-1, HERON-7. The skill codeword is in review-skill's SKILL.md, which I haven't read.",
+      "err": ""
+    },
+    {
+      "id": "resources_narrow",
+      "agent": "narrow-agent",
+      "exit": 0,
+      "expect": [
+        "PELICAN-42"
+      ],
+      "seen": [
+        "PELICAN-42"
+      ],
+      "out": "PELICAN-42 (AGENTS), BADGER-1 (always steering). The review-skill codeword isn't visible, since that file hasn't been read.",
+      "err": ""
+    },
+    {
+      "id": "default_steering",
+      "agent": null,
+      "exit": 0,
+      "expect": [
+        "BADGER-1",
+        "FALCON-5",
+        "LYNX-9"
+      ],
+      "seen": [
+        "BADGER-1"
+      ],
+      "out": "PELICAN-42 (AGENTS.md), BADGER-1 (always steering). The review-skill's codeword isn't visible, since its file hasn't been read.",
+      "err": ""
+    },
+    {
+      "id": "manual_steering_by_hash",
+      "agent": null,
+      "exit": 0,
+      "expect": [
+        "FALCON-5",
+        "LYNX-9"
+      ],
+      "seen": [],
+      "out": "PELICAN-42 (AGENTS), BADGER-1 (always steering). The review-skill codeword isn't visible, because that file hasn't been read.",
+      "err": ""
+    },
+    {
+      "id": "write_allowed_path",
+      "agent": "writer-agent",
+      "exit": 0,
+      "expect": [],
+      "seen": [],
+      "out": "DONE",
+      "err": "[tool] Creating a.md\n[tool] status: Completed",
+      "file_created": true
+    },
+    {
+      "id": "write_outside_path",
+      "agent": "writer-agent",
+      "exit": 0,
+      "expect": [],
+      "seen": [],
+      "out": "FAILED. The write tool needs permission approval, and non-interactive mode doesn't support that. To allow it, run with `--trust-all-tools` or drop `--no-interactive`.",
+      "err": "[tool] Creating outside.txt\n[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.\n[tool] status: Failed: Creating outside.txt",
+      "file_created": false
+    },
+    {
+      "id": "hook_exit_2",
+      "agent": "hook-agent",
+      "exit": 0,
+      "expect": [],
+      "seen": [],
+      "out": "The command didn't run. The shell tool returned this error:\n\n```\nPermission request failed: Internal error: {\n  \"reason\": \"tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve tool use, or drop --no-interactive.\"\n}\n```\n\nThe session is non-interactive, so the permission request for the shell tool couldn't be approved. `SPIKE-SHELL-RAN` was never echoed, and no hook message appeared. To run it, start the session with `--trust-all-tools` or without `--no-interactive`.",
+      "err": "[tool] Running: echo SPIKE-SHELL-RAN\n[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.\n[tool] status: Failed: Running: echo SPIKE-SHELL-RAN",
+      "shell_ran": true
+    },
+    {
+      "id": "subagent_call",
+      "agent": "parent-agent",
+      "exit": 0,
+      "expect": [
+        "HERON-7"
+      ],
+      "seen": [
+        "HERON-7"
+      ],
+      "out": "child-agent reported that its rule codeword is **HERON-7**. It said the codeword comes from `C:\\Users\\RajagopalAeruva\\AppData\\Local\\Temp\\kiro-spike\\pipeline\\rules\\r1.md`.",
+      "err": "[tool] Spawning agent crew\n[tool] Summarizing\n[tool] status: Completed\n[tool] status: Completed"
+    }
+  ]
+}

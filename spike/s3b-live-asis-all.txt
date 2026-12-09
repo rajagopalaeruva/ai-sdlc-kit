@@ -1,0 +1,13 @@
+variant asis-all exit 4
+- **Subagent reply (verbatim):** `REVIEWER-OK # Reviewer Agent`
+- **Tool name used:** `subagent_reviewer-agent`. I loaded it as `tool::subagent_reviewer-agent` and ran it through `tool_call`.
+- **Call succeeded:** Yes. I read and wrote no files.
+
+--stderr--
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Tool Load
+[tool] status: Completed
+[tool] Sub-agent: reviewer-agent
+[tool] status: InProgress
+[tool] status: Completed
+Error: agent "orchestrator-agent" not found, stopping (exit 4)

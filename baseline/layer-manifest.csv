@@ -1,0 +1,248 @@
+path,layer,note
+.claude/agents/architect-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/ba-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/bug-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/code-review-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/developer-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/git-push-review-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/orchestrator-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/reviewer-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/agents/tester-agent.md,framework,agent definition (ServiceForge wording to scope-mark in Wave 1)
+.claude/skills/adr-generation-skill/SKILL.md,framework,generic skill
+.claude/skills/adr-generation-skill/references/examples.md,framework,generic skill
+.claude/skills/bug-analysis-skill/SKILL.md,framework,generic skill
+.claude/skills/bug-analysis-skill/references/severity-status-examples.md,framework,generic skill
+.claude/skills/bug-analysis-skill/scripts/next_id.py,framework,generic skill
+.claude/skills/build-code-skill/SKILL.md,mixed,ServiceForge-specific skill; project knowledge or project-local skill (decide in Wave 1)
+.claude/skills/code-review-skill/SKILL.md,framework,generic skill
+.claude/skills/code-review-skill/references/checklists.md,framework,generic skill
+.claude/skills/migration-safety-skill/SKILL.md,mixed,ServiceForge-specific skill; project knowledge or project-local skill (decide in Wave 1)
+.claude/skills/migration-safety-skill/scripts/find_consumers.py,mixed,ServiceForge-specific skill; project knowledge or project-local skill (decide in Wave 1)
+.claude/skills/review-skill/SKILL.md,framework,generic skill
+.claude/skills/review-skill/references/code-mode.md,framework,generic skill
+.claude/skills/review-skill/references/design-mode.md,framework,generic skill
+.claude/skills/review-skill/references/plan-mode.md,framework,generic skill
+.claude/skills/review-skill/references/requirements-mode.md,framework,generic skill
+.claude/skills/spec-generation-skill/SKILL.md,framework,generic skill
+.claude/skills/spec-generation-skill/references/examples.md,framework,generic skill
+.claude/skills/spec-generation-skill/references/spec-template.md,framework,generic skill
+.claude/skills/spec-generation-skill/scripts/lint_spec.py,framework,generic skill
+.claude/skills/test-verification-skill/SKILL.md,framework,generic skill
+.gitattributes,product,repository config
+.githooks/pre-push,framework,git hook
+.github/agents/architect-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/ba-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/bug-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/code-review-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/developer-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/git-push-review-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/orchestrator-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/reviewer-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/agents/tester-agent.agent.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/copilot-instructions.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/hooks/guard.json,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/architect-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/ba-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/bug-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/code-review-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/developer-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/orchestrator-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/prep-job-dispatch.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/reviewer-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.github/prompts/tester-agent.prompt.md,framework,Copilot wrappers and hook (generated from agent definitions later)
+.gitignore,product,repository config
+.kiro/hooks/guard-accepted-adr.json,framework,Kiro hook (installed copy)
+.kiro/hooks/guard-protected.json,framework,Kiro hook (installed copy)
+.kiro/hooks/guard-shell.json,framework,Kiro hook (installed copy)
+.kiro/hooks/memory-sync.json,framework,Kiro hook (installed copy)
+.mcp.json,product,project MCP configuration
+.pushscan-allow,mixed,"allowlist for the push scan; framework mechanism, project entries"
+AGENTS.md,mixed,entry file: framework rules plus ServiceForge facts; split into a framework section and a project section
+CLAUDE.md,mixed,"entry file for Claude Code; secondary target, split like AGENTS.md"
+README.md,product,project readme
+backend/pom.xml,product,application
+backend/src/main/java/com/serviceforge/ServiceForgeApplication.java,product,application
+backend/src/main/java/com/serviceforge/controller/ApiExceptionHandler.java,product,application
+backend/src/main/java/com/serviceforge/controller/JobController.java,product,application
+backend/src/main/java/com/serviceforge/controller/PartsController.java,product,application
+backend/src/main/java/com/serviceforge/controller/TechnicianController.java,product,application
+backend/src/main/java/com/serviceforge/data/MockDataStore.java,product,application
+backend/src/main/java/com/serviceforge/dto/ApiError.java,product,application
+backend/src/main/java/com/serviceforge/dto/BookJobRequest.java,product,application
+backend/src/main/java/com/serviceforge/dto/ReservationLineRequest.java,product,application
+backend/src/main/java/com/serviceforge/dto/ReserveRequest.java,product,application
+backend/src/main/java/com/serviceforge/dto/StrictIntegerDeserializer.java,product,application
+backend/src/main/java/com/serviceforge/exception/ConflictException.java,product,application
+backend/src/main/java/com/serviceforge/exception/InvalidRequestException.java,product,application
+backend/src/main/java/com/serviceforge/exception/NotFoundException.java,product,application
+backend/src/main/java/com/serviceforge/model/Job.java,product,application
+backend/src/main/java/com/serviceforge/model/JobStatus.java,product,application
+backend/src/main/java/com/serviceforge/model/Part.java,product,application
+backend/src/main/java/com/serviceforge/model/Reservation.java,product,application
+backend/src/main/java/com/serviceforge/model/ReservationResult.java,product,application
+backend/src/main/java/com/serviceforge/model/Technician.java,product,application
+backend/src/main/java/com/serviceforge/service/PartsReservationService.java,product,application
+backend/src/main/java/com/serviceforge/service/TechnicianAvailabilityService.java,product,application
+backend/src/main/resources/application.properties,product,application
+backend/src/test/java/com/serviceforge/controller/Adr005JacksonPremiseTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/ApiExceptionHandlerNotFoundConflictTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/BookingOverlapRegressionTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/Feature2NonFunctionalHttpTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/Feature2PartsHttpPart1Test.java,product,application
+backend/src/test/java/com/serviceforge/controller/Feature2RegressionHttpTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/Feature2RestartHttpTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/JobTimeRangeRegressionTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/PartsReservationAtomicityHttpTest.java,product,application
+backend/src/test/java/com/serviceforge/controller/ValidationErrorContractRegressionTest.java,product,application
+backend/src/test/java/com/serviceforge/dto/ReserveRequestTest.java,product,application
+backend/src/test/java/com/serviceforge/service/PartsReservationServiceTest.java,product,application
+backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java,product,application
+frontend/angular.json,product,application
+frontend/package-lock.json,product,application
+frontend/package.json,product,application
+frontend/src/app/app.component.css,product,application
+frontend/src/app/app.component.html,product,application
+frontend/src/app/app.component.ts,product,application
+frontend/src/app/app.module.ts,product,application
+frontend/src/app/models/job.model.ts,product,application
+frontend/src/app/models/part.model.ts,product,application
+frontend/src/app/models/technician.model.ts,product,application
+frontend/src/app/services/parts.service.ts,product,application
+frontend/src/app/services/technician.service.ts,product,application
+frontend/src/app/stock-view/stock-view.component.css,product,application
+frontend/src/app/stock-view/stock-view.component.html,product,application
+frontend/src/app/stock-view/stock-view.component.ts,product,application
+frontend/src/app/technician-calendar/technician-calendar.component.css,product,application
+frontend/src/app/technician-calendar/technician-calendar.component.html,product,application
+frontend/src/app/technician-calendar/technician-calendar.component.ts,product,application
+frontend/src/environments/environment.ts,product,application
+frontend/src/index.html,product,application
+frontend/src/main.ts,product,application
+frontend/src/styles.css,product,application
+frontend/tsconfig.app.json,product,application
+frontend/tsconfig.json,product,application
+package-lock.json,product,root lock file
+pipeline/ARCHITECTURE.md,framework,workflow definition
+pipeline/bugs/_template.md,framework,template
+pipeline/bugs/bug-001-booking-overlap.md,generated,bug record -> state/workflows/bug-NNN
+pipeline/bugs/bug-002-job-time-range-validation.md,generated,bug record -> state/workflows/bug-NNN
+pipeline/bugs/bug-003-validation-error-contract.md,generated,bug record -> state/workflows/bug-NNN
+pipeline/bugs/bug-004-non-scheduled-jobs-block-calendar.md,generated,bug record -> state/workflows/bug-NNN
+pipeline/decisions/adr/ADR-000-record-architecture-decisions.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-001-serialise-stock-changes-with-one-lock.md,generated,product ADR -> knowledge/architecture/decisions
+pipeline/decisions/adr/ADR-002-validate-everything-then-apply.md,generated,product ADR -> knowledge/architecture/decisions
+pipeline/decisions/adr/ADR-003-store-reservations-separately-from-jobs.md,generated,product ADR -> knowledge/architecture/decisions
+pipeline/decisions/adr/ADR-004-map-errors-to-apierror-in-one-place.md,generated,product ADR -> knowledge/architecture/decisions
+pipeline/decisions/adr/ADR-005-parse-quantity-strictly-on-the-reservation-request-only.md,generated,product ADR -> knowledge/architecture/decisions
+pipeline/decisions/adr/ADR-006-write-pipeline-tools-in-python.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-007-separate-product-pipeline-documents-and-tools.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-008-guard-irreversible-agent-actions-with-a-pretooluse-hook.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-009-measure-agent-runs-from-kiro-session-files.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-010-run-the-guard-in-copilot-cli.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-011-adopt-the-unified-ai-sdlc-as-target-architecture-by-additive-waves.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-012-separate-framework-generated-output-and-product-in-stages.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/ADR-013-retire-the-powershell-pipeline-scripts-before-the-layer-move.md,framework,framework decision; keeps its number
+pipeline/decisions/adr/_index.md,mixed,index lists framework and product ADRs; split into two indexes (DR-8)
+pipeline/decisions/adr/_template.md,framework,template
+pipeline/decisions/feature-1-decisions.md,generated,feature decision log -> state/workflows/feature-NNN
+pipeline/decisions/feature-2-decisions.md,generated,feature decision log -> state/workflows/feature-NNN
+pipeline/features/feature-1-technician-availability.md,generated,feature spec -> state/workflows/feature-NNN
+pipeline/features/feature-2-parts-reservation.md,generated,feature spec -> state/workflows/feature-NNN
+pipeline/guardrails/hook-probe-findings.md,framework,design evidence -> ai-sdlc/docs
+pipeline/memory/.gitignore,generated,ignore rules for memory data
+pipeline/memory/adr-memory-store.md,mixed,memory record about ADRs; check whether it is design evidence or store data
+pipeline/memory/hook-probe-findings.md,framework,design evidence -> ai-sdlc/docs
+pipeline/memory/memory-architecture.md,framework,design evidence -> ai-sdlc/docs
+pipeline/memory/memory-audit-report.md,framework,design evidence -> ai-sdlc/docs
+pipeline/memory/memory-audit-resolution.md,framework,design evidence -> ai-sdlc/docs
+pipeline/memory/memory_store.json,generated,memory data -> memory/
+pipeline/memory/store-comparison.md,framework,design evidence -> ai-sdlc/docs
+pipeline/memory/store-results.md,framework,design evidence -> ai-sdlc/docs
+pipeline/orchestration.md,framework,workflow definition
+pipeline/phases.md,framework,workflow definition
+pipeline/plans/_template.md,framework,template
+pipeline/plans/feature-2-plan.md,generated,feature plan -> state/workflows/feature-NNN
+pipeline/rules/api-error-contract.md,generated,product rule -> knowledge/development
+pipeline/rules/booking-conflicts.md,generated,product rule -> knowledge/development
+pipeline/rules/security-baseline.md,mixed,framework default baseline; project override goes to knowledge/security
+pipeline/runs/next-session-brief.md,generated,run brief -> state/
+scripts/_adr.ps1,framework,pipeline commands and tests
+scripts/check-gates.ps1,framework,pipeline commands and tests
+scripts/check-plan.ps1,framework,pipeline commands and tests
+scripts/check-push.ps1,framework,pipeline commands and tests
+scripts/check-traceability.ps1,framework,pipeline commands and tests
+scripts/guard-accepted-adr.ps1,framework,pipeline commands and tests
+scripts/pipeline-status.ps1,framework,pipeline commands and tests
+scripts/pipeline.py,framework,pipeline commands and tests
+scripts/pipeline_tools/__init__.py,framework,pipeline commands and tests
+scripts/pipeline_tools/adr_guard.py,framework,pipeline commands and tests
+scripts/pipeline_tools/common.py,framework,pipeline commands and tests
+scripts/pipeline_tools/gates.py,framework,pipeline commands and tests
+scripts/pipeline_tools/guard_protected.py,framework,pipeline commands and tests
+scripts/pipeline_tools/guard_selftest.py,framework,pipeline commands and tests
+scripts/pipeline_tools/guard_shell.py,framework,pipeline commands and tests
+scripts/pipeline_tools/plan.py,framework,pipeline commands and tests
+scripts/pipeline_tools/push.py,framework,pipeline commands and tests
+scripts/pipeline_tools/run_summary.py,framework,pipeline commands and tests
+scripts/pipeline_tools/status.py,framework,pipeline commands and tests
+scripts/pipeline_tools/traceability.py,framework,pipeline commands and tests
+scripts/tests/test_cli_and_parity.py,framework,pipeline commands and tests
+scripts/tests/test_guard_copilot.py,framework,pipeline commands and tests
+scripts/tests/test_guard_scope.py,framework,pipeline commands and tests
+scripts/tests/test_guard_selftest.py,framework,pipeline commands and tests
+scripts/tests/test_guard_shell.py,framework,pipeline commands and tests
+scripts/tests/test_pipeline_tools.py,framework,pipeline commands and tests
+scripts/tests/test_run_summary.py,framework,pipeline commands and tests
+scripts/tests/test_run_summary_extra.py,framework,pipeline commands and tests
+tools/mcp-server/.gitignore,product,ServiceForge dispatch MCP server
+tools/mcp-server/README.md,product,ServiceForge dispatch MCP server
+tools/mcp-server/mcp_http_commands.md,product,ServiceForge dispatch MCP server
+tools/mcp-server/pyproject.toml,product,ServiceForge dispatch MCP server
+tools/mcp-server/src/serviceforge_mcp/__init__.py,product,ServiceForge dispatch MCP server
+tools/mcp-server/src/serviceforge_mcp/client.py,product,ServiceForge dispatch MCP server
+tools/mcp-server/src/serviceforge_mcp/logic.py,product,ServiceForge dispatch MCP server
+tools/mcp-server/src/serviceforge_mcp/server.py,product,ServiceForge dispatch MCP server
+tools/mcp-server/tests/smoke_stdio.py,product,ServiceForge dispatch MCP server
+tools/mcp-server/tests/test_logic.py,product,ServiceForge dispatch MCP server
+tools/mcp-server/uv.lock,product,ServiceForge dispatch MCP server
+tools/memory_pipeline/.gitignore,framework,memory tool
+tools/memory_pipeline/chroma-smoke.mjs,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/data/extract-sources.json,generated,"project data (extract sources, replay seed) -> sdlc-docs/memory/config"
+tools/memory_pipeline/data/replay-seed.json,generated,"project data (extract sources, replay seed) -> sdlc-docs/memory/config"
+tools/memory_pipeline/experiments/README.md,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/experiments/floor.mjs,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/experiments/latency.mjs,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/experiments/queries.mjs,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/experiments/scaling.mjs,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/experiments/weights.mjs,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/package-lock.json,framework,memory tool
+tools/memory_pipeline/package.json,framework,memory tool
+tools/memory_pipeline/qdrant-smoke.mjs,framework,"tool experiments; carry ServiceForge sample data, scope-mark in Wave 1"
+tools/memory_pipeline/src/cli.mjs,framework,memory tool
+tools/memory_pipeline/src/config.mjs,mixed,"tool code, but hard-codes the ServiceForge namespace, replay constants and the pipeline/memory path; read them from project config (Wave 2 port)"
+tools/memory_pipeline/src/core.mjs,framework,memory tool
+tools/memory_pipeline/src/extract.mjs,framework,memory tool
+tools/memory_pipeline/src/filters.mjs,framework,memory tool
+tools/memory_pipeline/src/hook-launch.mjs,framework,memory tool
+tools/memory_pipeline/src/lock.mjs,framework,memory tool
+tools/memory_pipeline/src/open-store.mjs,framework,memory tool
+tools/memory_pipeline/src/record.mjs,framework,memory tool
+tools/memory_pipeline/src/retain.mjs,framework,memory tool
+tools/memory_pipeline/src/stores/chroma-store.mjs,framework,memory tool
+tools/memory_pipeline/src/stores/json-store.mjs,framework,memory tool
+tools/memory_pipeline/src/stores/qdrant-store.mjs,framework,memory tool
+tools/memory_pipeline/src/sync-run.mjs,framework,memory tool
+tools/memory_pipeline/src/sync.mjs,framework,memory tool
+tools/memory_pipeline/src/text.mjs,framework,memory tool
+tools/memory_pipeline/src/tokens.mjs,framework,memory tool
+tools/memory_pipeline/test/bugs.test.mjs,framework,memory tool
+tools/memory_pipeline/test/chroma.test.mjs,framework,memory tool
+tools/memory_pipeline/test/cli.test.mjs,framework,memory tool
+tools/memory_pipeline/test/contract.mjs,framework,memory tool
+tools/memory_pipeline/test/core.test.mjs,framework,memory tool
+tools/memory_pipeline/test/extract.test.mjs,framework,memory tool
+tools/memory_pipeline/test/hook.test.mjs,framework,memory tool
+tools/memory_pipeline/test/json.test.mjs,framework,memory tool
+tools/memory_pipeline/test/lock.test.mjs,framework,memory tool
+tools/memory_pipeline/test/qdrant.test.mjs,framework,memory tool
+tools/memory_pipeline/test/record.test.mjs,framework,memory tool

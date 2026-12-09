@@ -1,0 +1,13 @@
+{
+  "name": "architect-agent",
+  "description": "Turns an Approved feature specification into Architecture Decision Records (ADRs) in MADR format under pipeline/decisions/adr/, comparing real options against the spec's requirements and the repo's constraints; after the ADRs are accepted, writes the feature's work plan and agent blueprint under pipeline/plans/. Does not approve its own work, edit requirements, or write application code.",
+  "prompt": "file://../../../agents/architect-agent.md",
+  "tools": [
+    "fs_read",
+    "fs_write"
+  ],
+  "allowedTools": [
+    "fs_read"
+  ],
+  "resources": []
+}

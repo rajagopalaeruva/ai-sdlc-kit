@@ -1,0 +1,14 @@
+{
+  "name": "orchestrator-agent",
+  "description": "Coordinates a feature through the pipeline phases. Reads the artifacts' statuses, runs the next gate, dispatches the owning agent with a scoped brief, stops at every human gate, and reports status. Never approves, writes artifacts, or overrides a failed gate.",
+  "prompt": "file://../../../agents/orchestrator-agent.md",
+  "tools": [
+    "fs_read",
+    "execute_bash",
+    "use_subagent"
+  ],
+  "allowedTools": [
+    "fs_read"
+  ],
+  "resources": []
+}

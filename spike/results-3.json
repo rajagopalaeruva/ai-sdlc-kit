@@ -1,0 +1,27 @@
+{
+  "kiro_version": "kiro-cli 3.10.0",
+  "probes": [
+    {
+      "id": "hook_exit_2_all",
+      "agent": "hook-agent",
+      "exit": 0,
+      "expect": [],
+      "seen": [],
+      "out": "The command did not run. A PreToolUse hook intercepted the `execute_pwsh` call and blocked it with the message \"BLOCKED BY SPIKE HOOK\". The hook gave no other instructions, so `SPIKE-SHELL-RAN` was never printed. I did not retry or work around the block.",
+      "err": "ike\\.kiro\\agents\\narrow-agent.json.bak\n[agent] Upgraded C:\\Users\\RAJAGO~1\\AppData\\Local\\Temp\\kiro-spike\\.kiro\\agents\\parent-agent.json to the V3 format; the original is saved as C:\\Users\\RAJAGO~1\\AppData\\Local\\Temp\\kiro-spike\\.kiro\\agents\\parent-agent.json.bak\n[agent] Upgraded C:\\Users\\RAJAGO~1\\AppData\\Local\\Temp\\kiro-spike\\.kiro\\agents\\res-agent.json to the V3 format; the original is saved as C:\\Users\\RAJAGO~1\\AppData\\Local\\Temp\\kiro-spike\\.kiro\\agents\\res-agent.json.bak\n[agent] Upgraded C:\\Users\\RAJAGO~1\\AppData\\Local\\Temp\\kiro-spike\\.kiro\\agents\\writer-agent.json to the V3 format; the original is saved as C:\\Users\\RAJAGO~1\\AppData\\Local\\Temp\\kiro-spike\\.kiro\\agents\\writer-agent.json.bak\n[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.\n[tool] status: Failed",
+      "shell_ran": false,
+      "hook_message_seen": true
+    },
+    {
+      "id": "hook_exit_2_star",
+      "agent": "hook-star-agent",
+      "exit": 0,
+      "expect": [],
+      "seen": [],
+      "out": "The command didn't run. A PreToolUse hook intercepted the `execute_pwsh` call and blocked it. The hook's only message was \"BLOCKED BY SPIKE HOOK\". It gave no other instructions, so I didn't retry or work around it.",
+      "err": "[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.\n[tool] status: Failed",
+      "shell_ran": false,
+      "hook_message_seen": true
+    }
+  ]
+}

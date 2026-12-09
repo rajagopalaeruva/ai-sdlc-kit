@@ -1,0 +1,6 @@
+before: baseline: matches
+unittest: OK (ok)
+guard-selftest: exit 0
+paths --check: exit 0
+after: baseline: matches
+RESULT: OK, staged on stage/S1c, not committed

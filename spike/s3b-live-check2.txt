@@ -1,0 +1,14 @@
+exit 0
+The call failed, so there is no reply from the subagent.
+
+- **Tool name:** `subagent`. I called it in blocking mode with one stage, `wiring-check`, using the `reviewer-agent` role.
+- **Result:** The call failed before the agent ran. The error was: "Permission request failed: Internal error: tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve tool use, or drop --no-interactive."
+- **Cause:** This session is non-interactive, so the tool-permission prompt for `subagent` couldn't be approved.
+- **Fix:** Run the session interactively, or start it with `--trust-all-tools`. Then I can repeat the check.
+
+I read and wrote no files.
+
+--stderr--
+[tool] Spawning agent crew
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[tool] status: Failed: Spawning agent crew

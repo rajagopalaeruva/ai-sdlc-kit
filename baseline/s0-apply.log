@@ -1,0 +1,39 @@
+=== S0 apply 2026-12-09T19:13:35 ===
+baseline before:
+status f1          exit 0   0 FAIL line(s)                           ok
+gate f1            exit 1   2 FAIL line(s)                           ok
+plan f1            exit 1   1 FAIL line(s)                           ok
+traceability f1    exit 0   0 FAIL line(s)                           ok
+status f2          exit 0   0 FAIL line(s)                           ok
+gate f2            exit 1   1 FAIL line(s)                           ok
+plan f2            exit 0   0 FAIL line(s)                           ok
+traceability f2    exit 1   1 FAIL line(s)                           ok
+guard-selftest     exit 0   0 FAIL line(s)                           ok
+MATCHES BASELINE: yes
+tag pre-S0 at 560873a
+push tag: exit 0 To https://github.com/rajagopalaeruva/ServiceForge.git
+ * [new tag]         pre-S0 -> pre-S0
+git rm: 7 files
+edited 38 files, wrote 1 new
+unit tests after: exit 0, Ran 169 tests in 25.158s |  | OK
+baseline after:
+status f1          exit 0   0 FAIL line(s)                           ok
+gate f1            exit 1   2 FAIL line(s)                           ok
+plan f1            exit 1   1 FAIL line(s)                           ok
+traceability f1    exit 0   0 FAIL line(s)                           ok
+status f2          exit 0   0 FAIL line(s)                           ok
+gate f2            exit 1   1 FAIL line(s)                           ok
+plan f2            exit 0   0 FAIL line(s)                           ok
+traceability f2    exit 1   1 FAIL line(s)                           ok
+guard-selftest     exit 0   0 FAIL line(s)                           ok
+MATCHES BASELINE: yes
+PASS: grep allowlist 6 files, all allowlisted
+PASS: steering has no .ps1 ok
+PASS: git ls-files scripts/*.ps1 empty 
+PASS: pre-S0 tree lists scripts 
+PASS: remote tag pre-S0 
+PASS: ADR-014 launcher grep 1 
+PASS: ADR-014 launcher grep 2 empty 
+
+S0 RESULT: OK. Changes are staged on stage/S0, not committed.
+Next: review `git diff --cached --stat`, then commit on stage/S0 (owner).

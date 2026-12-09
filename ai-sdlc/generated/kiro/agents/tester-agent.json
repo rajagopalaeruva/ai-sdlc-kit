@@ -1,0 +1,27 @@
+{
+  "name": "tester-agent",
+  "description": "Writes and runs tests against feature Definitions of Done. Additionally reproduces bugs with failing regressions and verifies approved fixes against acceptance criteria.",
+  "prompt": "file://../../../agents/tester-agent.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash"
+  ],
+  "allowedTools": [
+    "fs_read"
+  ],
+  "resources": [
+    "file://AGENTS.md",
+    "file://pipeline/rules/",
+    "skill://.kiro/skills/test-verification-skill/SKILL.md"
+  ],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        "backend/src/test/**",
+        "frontend/src/**",
+        "pipeline/features/**"
+      ]
+    }
+  }
+}

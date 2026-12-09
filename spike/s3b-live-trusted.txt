@@ -1,0 +1,12 @@
+variant trusted-trust exit 0
+Subagent reply, verbatim: `REVIEWER-OK Reviewer Agent`
+
+Tool name used: `subagent`, with role `reviewer-agent` and one stage named `wiring-check`.
+
+The call succeeded. The pipeline reported 1 stage finished. I didn't read or write any files.
+
+--stderr--
+[tool] Spawning agent crew
+[tool] Summarizing
+[tool] status: Completed
+[tool] status: Completed
