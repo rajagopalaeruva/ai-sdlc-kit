@@ -1,0 +1,50 @@
+{
+  "base": "08c07df",
+  "files": {
+    "ai-sdlc/agents/architect-agent.md": {
+      "base_sha256": "240f35bfa7ab46d72a15bdbb2728e67f6e4e6e6b1ee3c047ebb2aafa1daef0c1",
+      "final_sha256": "a5c1cb559f7a6399e4a10717bc093c78ec7f84ab2bbcc68895f9584280b090d5"
+    },
+    "ai-sdlc/scripts/aisdlc.py": {
+      "base_sha256": "653cb6188b715e95493b14a16e741f04cc49dec1d3dd894d13371d7006b8876e",
+      "final_sha256": "fe733391a093a109e2d8ed458e8bde4d8e9a59b994ae5d0593bec4ddc5c518de"
+    },
+    "ai-sdlc/scripts/aisdlc_lib/discovery.py": {
+      "base_sha256": "f762f1fe1b692729fe933b935859ec193739383404c35c508c3c97d22cde7147",
+      "final_sha256": "cb4b395e8e9f01739d44ea167d0739b39bab72228bcaee91be89b71fa49bb3c3"
+    },
+    "ai-sdlc/scripts/tests/test_s4b.py": {
+      "base_sha256": "38940820b40074fd612f43e1a81e7c26de2fc9cc368d56d1a8f3339e7de03a9e",
+      "final_sha256": "6bc5b638b97ff2c18229ffbe7a3896024d597d02e097484875d045d50c464e55"
+    },
+    "ai-sdlc/scripts/tests/test_s4c_write_paths.py": {
+      "base_sha256": "f86cc6f197d0ec28ef77c6b6822b4fd44f77924b235df3b8c3f48a96b0e175b4",
+      "final_sha256": "49d0189c5491257887a4460053155afd8eb73e2008e0ace9d5d075589f1c9f93"
+    },
+    "ai-sdlc/scripts/tests/test_s4d_baseline.py": {
+      "base_sha256": null,
+      "final_sha256": "8898506a6e9b71b6ce07425132dfbc6f2011fe736f307d9f714699d4a498d8f2"
+    },
+    "ai-sdlc/scripts/tests/test_s4e_fixes.py": {
+      "base_sha256": null,
+      "final_sha256": "b331ccc6b3c711a7a074c6875ce9f2f51d430152fd1a1dbf047c9eaaeb830441"
+    },
+    "ai-sdlc/stages/common/tooling-and-integrations.md": {
+      "base_sha256": "33f13484cb093852066aa0cd47d99e933b9091e44f67031668ee25aecbfc19d8",
+      "final_sha256": "466aa7fc0a23e82975af826aefecd3317a149350bdc91a63183167e9857f7be9"
+    },
+    "ai-sdlc/stages/discovery/baseline-approval.md": {
+      "base_sha256": "9c79c3d986ae529f3af5b98f8db203f150f7ff2a247d4ce0ce8393f0c87ca516",
+      "final_sha256": "c1c231f99d8d8337d491fd12d66f1cf4426bc8c9ca60a4092fa1e9ed2af3ede0"
+    },
+    "ai-sdlc/stages/discovery/build-test-deploy.md": {
+      "base_sha256": "93f7a29bbe7168f86e4a3cbf5132cc289882de11501a3970fd1159ae09b8791c",
+      "final_sha256": "147cf6a7a0f550322af18f6729bce41a3b15bd6d5437c42aad0022e6b51e8049"
+    },
+    "ai-sdlc/stages/discovery/validation.md": {
+      "base_sha256": "7dd9dd2c44a1e2d5f932f72173f41b1bdb98e6c4517688226e8043b0b14cebff",
+      "final_sha256": "fc5aef266ed2739784ebc4e86fa25cda9a2d1557f30f38a1b731cb6d3a5d7494"
+    }
+  },
+  "final": "9e1d333"
+}

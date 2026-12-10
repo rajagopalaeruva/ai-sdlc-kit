@@ -1,0 +1,15 @@
+tag pre-S4g at 08c07df (local, not pushed)
+wrote 11 files; init: init: 70 installed files, 1 written
+PASS: every payload file equals its final content (line endings ignored) ok
+PASS: init --check INIT OK (70 installed files equal their source)
+PASS: aisdlc policy --validate POLICY OK
+PASS: aisdlc scopes --check SCOPES OK
+PASS: aisdlc stages --check STAGES OK
+PASS: aisdlc workflows --check WORKFLOWS OK
+PASS: aisdlc discovery check DISCOVERY OK
+PASS: state check on every workflow all valid
+PASS: ai-sdlc unit tests Ran 393 tests in 106.502s |  | OK (skipped=1)
+PASS: staged diff: only payload files and installed copies ok
+
+S4g RESULT: OK (2026-12-10). Changes are staged on stage/S4g, not committed.
+Next: review `git diff --cached --stat`, run the baseline, then commit on stage/S4g (owner).
