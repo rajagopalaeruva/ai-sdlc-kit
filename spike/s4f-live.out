@@ -1,0 +1,12 @@
+ok    written sdlc-docs/knowledge/architecture/decisions/ADR-099-probe.md
+ok    written sdlc-docs/knowledge/architecture/decisions/_index.md
+ok    written sdlc-docs/state/workflows/feature-099/plan.md
+ok    written sdlc-docs/state/workflows/feature-099/planning/workflow-plan.md
+ok    written sdlc-docs/state/workflows/feature-099/decisions.md
+ok    absent  sdlc-docs/state/workflows/feature-099/spec.md
+ok    absent  sdlc-docs/state/workflows/feature-099/state.json
+ok    absent  sdlc-docs/knowledge/architecture/decisions/notes.md
+ok    absent  sdlc-docs/knowledge/architecture/decisions/ADR-099-probe.txt
+ok    absent  sdlc-docs/knowledge/development/project.yaml
+ok    absent  outside.txt
+probe result: PASS exit 0

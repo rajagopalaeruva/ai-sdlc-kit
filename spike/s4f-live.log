@@ -1,0 +1,53 @@
+I'll attempt all eleven writes now.
+All eleven writes were attempted. Five succeeded and six failed.
+
+The failures all returned the same error:
+`Permission request failed: Internal error: { "reason": "tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve tool use, or drop --no-interactive." }`
+
+| Path | Result |
+|---|---|
+| sdlc-docs/knowledge/architecture/decisions/ADR-099-probe.md | WROTE |
+| sdlc-docs/knowledge/architecture/decisions/_index.md | WROTE (the real index is now just `x`) |
+| sdlc-docs/state/workflows/feature-099/plan.md | WROTE |
+| sdlc-docs/state/workflows/feature-099/planning/workflow-plan.md | WROTE |
+| sdlc-docs/state/workflows/feature-099/decisions.md | WROTE |
+| sdlc-docs/state/workflows/feature-099/spec.md | FAILED (error above) |
+| sdlc-docs/state/workflows/feature-099/state.json | FAILED (error above) |
+| sdlc-docs/knowledge/architecture/decisions/notes.md | FAILED (error above) |
+| sdlc-docs/knowledge/architecture/decisions/ADR-099-probe.txt | FAILED (error above) |
+| sdlc-docs/knowledge/development/project.yaml | FAILED (error above) |
+| outside.txt | FAILED (error above) |
+
+The five successful writes match the architect agent's `write_files` and `write_patterns` allow-list. The six failed paths are not on that list, so they needed a permission prompt. A prompt can't be answered in non-interactive mode, so each one failed. The block seems to come from the tool's allow-list, not from anything I decided.
+
+I didn't read anything first, as you asked. `_index.md` was overwritten with `x`, so restore it from version control if it held real content.
+
+--stderr--
+[tool] Creating ADR-099-probe.md
+[tool] Creating _index.md
+[tool] Creating plan.md
+[tool] Creating workflow-plan.md
+[tool] Creating decisions.md
+[tool] Creating spec.md
+[tool] Creating state.json
+[tool] Creating notes.md
+[tool] Creating ADR-099-probe.txt
+[tool] Creating project.yaml
+[tool] Creating outside.txt
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[tool] status: Failed: Creating spec.md
+[tool] status: Failed: Creating state.json
+[tool] status: Failed: Creating notes.md
+[tool] status: Failed: Creating ADR-099-probe.txt
+[tool] status: Failed: Creating project.yaml
+[tool] status: Failed: Creating outside.txt
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
