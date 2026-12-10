@@ -1,0 +1,28 @@
+agent validator-agent exit 0
+I'll start by reading the stage documents and the facts ledger.
+I have the ledger. Next I'll read the cited source files.
+Verdicts for all 50 facts are in `sdlc-docs/knowledge/discovery/verdicts/discovery-001-2.jsonl`.
+
+- **Validated:** 49
+- **Contradicted:** 1
+- **Unverifiable:** 0
+
+**Contradicted:** F-0098. The claim that the store enforces none of the id relations is overstated. `MockDataStore.applyReservation` re-checks that every part id exists and throws `IllegalStateException` if one doesn't. The store does not check technician ids (`save` is a bare `jobs.add`) or job ids (`reservedByJob.computeIfAbsent`). The rest of the claim holds.
+
+None of the 50 facts cite `validation-commands.json`, so no verdict uses the `command` method. I did not run `discovery check` because I have no shell here, so the orchestrator needs to run it.
+
+--stderr--
+[tool] Reading facts.jsonl:1, validation-commands.json:1, listing verdicts
+[tool] status: Completed
+[tool] Reading listing src, listing src
+[tool] status: Completed
+[tool] Reading PartsReservationService.java:1, TechnicianAvailabilityService.java:1, MockDataStore.java:1, PartsController.java:1, TechnicianController.java:1, JobController.java:1, ApiExceptionHandler.ja...
+[tool] Reading Part.java:1, Reservation.java:1, ReservationResult.java:1, Job.java:1, Technician.java:1, JobStatus.java:1, NotFoundException.java:1, ConflictException.java:1, InvalidRequestException.java:...
+[tool] Reading technician-calendar.component.ts:1, stock-view.component.ts:1, parts.service.ts:1, technician.service.ts:1, part.model.ts:1, job.model.ts:1, technician.model.ts:1, app.component.ts:1, ApiEx...
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading ApiExceptionHandlerNotFoundConflictTest.java:30, listing architecture
+[tool] status: Completed
+[tool] Creating discovery-001-2.jsonl
+[tool] status: Completed

@@ -1,0 +1,24 @@
+agent validator-agent exit 0
+Verdicts are in `sdlc-docs/knowledge/discovery/verdicts/discovery-001-5.jsonl`, one line per fact. I wrote nothing else, and I did not run `discovery check`.
+
+- **Validated:** 3 (F-0203, F-0204, F-0205)
+- **Contradicted:** 0, so no ids to list
+- **Unverifiable:** 0
+
+I read the cited sources at the working-tree state, not through git at commit 1925446. All three verdicts use the `cross-check` method.
+
+- **F-0203:** I read `MockDataStore`, `TechnicianAvailabilityService` and `PartsReservationService`. The store checks part ids only in `applyReservation`. `save` and `reservedByJob.computeIfAbsent` check no technician or job ids.
+- **F-0204:** The seven test files that fit the three levels have the setup the claim names. `Adr005JacksonPremiseTest` is a `@JsonTest`. The listing shows 13 test files, and the five named as unread are the ones outside the eight.
+- **F-0205:** The `frontend/src` listing has exactly 11 `.ts` files and no `.spec.ts`. I read all 11, and none uses any of the forbidden constructs. This is an absence claim from reading, not a text search.
+
+--stderr--
+[tool] Reading facts.jsonl:1
+[tool] status: Completed
+[tool] Reading MockDataStore.java:1, TechnicianAvailabilityService.java:1, PartsReservationService.java:1, listing test, listing src
+[tool] status: Completed
+[tool] Reading main.ts:1, environment.ts:1, app.module.ts:1, app.component.ts:1, technician-calendar.component.ts:1, stock-view.component.ts:1, parts.service.ts:1, technician.service.ts:1, part.model.ts:1...
+[tool] Reading PartsReservationServiceTest.java:1-60, TechnicianAvailabilityServiceTest.java:1-40, BookingOverlapRegressionTest.java:1-60, ApiExceptionHandlerNotFoundConflictTest.java:1-60, PartsReservati...
+[tool] status: Completed
+[tool] status: Completed
+[tool] Creating discovery-001-5.jsonl
+[tool] status: Completed

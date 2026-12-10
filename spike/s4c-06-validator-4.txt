@@ -1,0 +1,24 @@
+agent validator-agent exit 0
+I wrote 27 verdict lines to `sdlc-docs/knowledge/discovery/verdicts/discovery-001-4.jsonl`, one per fact in id order. I didn't run `discovery check`, because I have no shell.
+
+- **Validated:** 23
+- **Contradicted:** 1
+- **Unverifiable:** 3
+
+**Contradicted:** F-0176. The claim says 12 frontend `.ts` files, but there are 11, and F-0008 also counts 11. The no-unsafe-API part of the claim holds, so the maker only needs to restate the count.
+
+**Unverifiable:** F-0180, F-0181 and F-0182. The versions in the repository match the claims (Spring Boot 3.2.5, Angular ^17.3.0, Java 17). The support and end-of-life status is outside knowledge that the repository can't settle.
+
+**Not run:** I did not run git against the commit. F-0202 was checked against the working tree and `.gitignore`. F-0194 was checked only as the file reads here, so I couldn't tell an encoding fault from a read artefact.
+
+--stderr--
+[tool] Reading facts.jsonl:1
+[tool] status: Completed
+[tool] Reading listing src, listing frontend, listing pipeline, ServiceForgeApplication.java:1, JobController.java:1, TechnicianController.java:1, PartsController.java:1, MockDataStore.java:1, TechnicianA...
+[tool] status: Completed
+[tool] Reading BookJobRequest.java:1, ReserveRequest.java:1, ApiExceptionHandler.java:1, app.component.html:1, app.component.ts:1, app.module.ts:1, technician-calendar.component.html:1, technician-calenda...
+[tool] status: Completed
+[tool] Reading listing ., listing .github, ReservationLineRequest.java:1, Job.java:1, part.model.ts:1, job.model.ts:1, technician.model.ts:1
+[tool] status: Completed
+[tool] Creating discovery-001-4.jsonl
+[tool] status: Completed

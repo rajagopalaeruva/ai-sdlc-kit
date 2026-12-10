@@ -1,0 +1,30 @@
+agent validator-agent exit 0
+I'll start by reading the stage documents and the ledger.
+I'll read the cited sources, starting with the backend and frontend code and the command results.
+Verdicts for all 50 facts are in `sdlc-docs/knowledge/discovery/verdicts/discovery-001-3.jsonl`. I didn't run `discovery check`, because I have no shell.
+
+- **Validated:** 48
+- **Contradicted:** 1
+- **Unverifiable:** 1
+
+**Contradicted: F-0156.** The three-level split is right for seven of the test files. `Adr005JacksonPremiseTest` is a `@JsonTest` slice, which is a fourth kind. It is one of the eight files the fact counts as read, so "three levels" and "the other five are not placed" overstate.
+
+**Unverifiable: F-0160.** The pom supports the jar name `serviceforge-backend-0.1.0`. Whether `mvn package` builds an executable jar depends on the Spring Boot parent POM, which is outside the repository. No packaging command was run or recorded.
+
+**F-0134 caveat.** It is validated from directory listings of the repo root, `.github`, `backend`, `frontend`, `tools` and `ai-sdlc/tools`. I did not list `scripts/` or the rest of `ai-sdlc/`, and I did not run a git-wide search.
+
+--stderr--
+[tool] Reading facts.jsonl:1, listing discovery
+[tool] status: Completed
+[tool] Reading listing backend, listing frontend, validation-commands.json:1, stack-conventions.md:1, security-baseline.md:1, pom.xml:1, angular.json:1, package.json:1
+[tool] status: Completed
+[tool] Reading MockDataStore.java:1, PartsReservationService.java:1, TechnicianAvailabilityService.java:1, ApiExceptionHandler.java:1, PartsController.java:1, TechnicianController.java:1, JobController.ja...
+[tool] status: Completed
+[tool] Reading BookingOverlapRegressionTest.java:1-60, PartsReservationAtomicityHttpTest.java:1-75, Feature2NonFunctionalHttpTest.java:1-60, Feature2RestartHttpTest.java:1-70, Adr005JacksonPremiseTest.jav...
+[tool] status: Completed
+[tool] Reading listing ServiceForge, listing .github, Feature2NonFunctionalHttpTest.java:61, Feature2RestartHttpTest.java:69, PartsReservationAtomicityHttpTest.java:76-205, PartsReservationServiceTest.jav...
+[tool] status: Completed
+[tool] Reading listing tools, listing tools
+[tool] status: Completed
+[tool] Creating discovery-001-3.jsonl
+[tool] status: Completed

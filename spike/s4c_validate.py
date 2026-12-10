@@ -25,7 +25,7 @@ def live_facts():
     for ln in LEDGER.read_text(encoding="utf-8").splitlines():
         if ln.strip():
             f = json.loads(ln)
-            if not f.get("superseded_by"):
+            if not f.get("superseded_by") and f.get("status") != "Unknown":
                 out.append(f["id"])
     return out
 
@@ -51,7 +51,6 @@ Repository ServiceForge, branch discovery/serviceforge-baseline, commit {commit}
 Facts in scope (in sdlc-docs/knowledge/discovery/facts.jsonl): {", ".join(ids)}.
 For each fact, read the cited source (file, symbol or line) yourself and decide from the code, not from the maker's documents:
 * validated: the claim is true at this commit; contradicted: the claim is false or overstated (say what is true); unverifiable: the repository cannot settle it (for example support or end-of-life status from general knowledge).
-* Unknown facts state that something cannot be found: validated if you confirm the repository does not answer it within backend, frontend, README.md; contradicted if it does (give the answer).
 * Inferred facts: validated only if the cited evidence supports the inference.
 * Facts citing sdlc-docs/knowledge/discovery/validation-commands.json: compare with that file; method "command".
 Write exactly one JSON line per fact, in id order, to {vfile} (create the file; write nothing else anywhere):

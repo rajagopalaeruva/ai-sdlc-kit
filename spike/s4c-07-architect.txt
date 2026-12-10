@@ -1,0 +1,95 @@
+agent architect-agent exit 0
+I'll start by reading the stage guides, the verdicts, and the ledger.
+The first edit seems to have applied despite the error. Checking the other two lines.
+All three `superseded_by` fields are set, one per fact. Now I'll append the three new facts.
+Fact restatement and citing documents are done. Now the two reports.
+I've restated the three contradicted facts and written both reports. The validator still needs to check the three new facts before `discovery check --strict` can pass, because they have no verdict yet. I ran no commands.
+
+**New fact ids**
+- **F-0203** replaces F-0098. The store checks only that each part exists (`applyReservation` throws `IllegalStateException` for an unknown part id). It does not check technician ids (`save` is a bare `jobs.add`) or job ids (`computeIfAbsent`).
+- **F-0204** replaces F-0156. Eight test files were read, most only in their first 50 to 70 lines. Seven fit the three levels. `Adr005JacksonPremiseTest` is a `@JsonTest`, a fourth kind. The five unread files are not placed.
+- **F-0205** replaces F-0176. There are 11 frontend `.ts` files, not 12, and none uses the unsafe calls. There are no spec files.
+
+I read `MockDataStore.java`, `Adr005JacksonPremiseTest.java` and all 11 `.ts` files myself to confirm each claim. Each old fact now has `superseded_by` set, and the old facts are otherwise unchanged. Three details differ slightly from the brief:
+- I wrote the timestamp as `2026-12-10T07:15:00Z`, the same time with seconds added.
+- The commit is the short hash `1925446`, as given in the brief.
+- `derived_from` is the same as before for all three. The new F-0204 claim relies on F-0153, but adding it to `derived_from` would make the list wider than before. So F-0153 is named in the evidence instead.
+
+**Documents changed**
+- `discovery/facts.jsonl`: three `superseded_by` fields and three new lines.
+- `architecture/data-flow.md` and `architecture/database-inventory.md`: now cite F-0203.
+- `security/security-baseline.md`, row 8: now says 11 files and cites F-0205.
+- `testing/test-strategy.md`: now cites F-0204 in four places, and item 4 is relabelled as the Jackson slice test.
+- `discovery/confidence-and-gaps.md` and `discovery/discovery-report.md`: new.
+
+`debt-inventory.md` and `improvement-backlog.md` never cited F-0098, F-0156 or F-0176, so I didn't change them.
+
+**Counts after step 2** (199 facts)
+- **By status:** Validated 170, Inferred 7, Unknown 18, Superseded 4, Discovered 0, Human Approved 0. The 7 Inferred are the four unverifiable facts plus F-0203 to F-0205.
+- **By confidence:** high 116, medium 61, low 22. The 22 low are the 18 Unknown plus F-0158, F-0166, F-0182 and F-0186.
+- **Verdicts:** 177 facts checked in batches of 50, 50, 50 and 27. Results: 170 validated, 3 contradicted, 4 unverifiable.
+- **Reviewer items still open:** 12, all Minor, all first raised in Round 2:
+  - repository-discovery: RV-12 to RV-15
+  - code-analysis: RV-7 to RV-10
+  - build-test-deploy: RV-12 and RV-13
+  - debt-risk: RV-10 and RV-11
+
+Two of these open items have later notes, and I listed both as still open:
+- **repository-discovery RV-14:** the code-analysis review's Round 2 (its RV-4) records the timestamps as corrected.
+- **build-test-deploy RV-13:** the reading depth is now stated in F-0204, but no review has re-checked it.
+
+--stderr--
+[tool] Reading validation.md:1, ledger-format.md:1, listing discovery, validation-commands.json:1
+[tool] status: Completed
+[tool] Reading facts.jsonl:1
+[tool] Reading listing knowledge, listing discovery-001
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading discovery-001-1.jsonl:1, discovery-001-2.jsonl:1, discovery-001-3.jsonl:1, discovery-001-4.jsonl:1
+[tool] status: Completed
+[tool] Reading data-flow.md:1, database-inventory.md:1, security-baseline.md:1, test-strategy.md:1, debt-inventory.md:1, improvement-backlog.md:1
+[tool] Reading module-inventory.md:1, api-inventory.md:1, current-architecture.md:1, component-diagram.md:1, service-dependencies.md:1, integration-map.md:1, test-execution.md:1, deployment.md:1, dependen...
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading MockDataStore.java:1, listing src, Adr005JacksonPremiseTest.java:1-40
+[tool] Reading repository-discovery.md:1, code-analysis.md:1, architecture-runtime.md:1, build-test-deploy.md:1, debt-risk.md:1
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading main.ts:1, environment.ts:1, app.module.ts:1, app.component.ts:1, technician-calendar.component.ts:1, stock-view.component.ts:1, parts.service.ts:1, technician.service.ts:1, part.model.ts:1...
+[tool] status: Completed
+[tool] status: Failed
+[tool] status: Failed
+[tool] status: Failed
+[tool] status: Failed
+[tool] Reading facts.jsonl:94-95
+[tool] status: Completed
+[tool] Reading facts.jsonl:93-93
+[tool] status: Completed
+[tool] Reading facts.jsonl:152-152, facts.jsonl:172-172
+[tool] status: Completed
+[tool] Reading facts.jsonl:153-153, facts.jsonl:174-174
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] Reading facts.jsonl:197-201
+[tool] status: Completed
+[tool] Reading facts.jsonl:202-205
+[tool] status: Completed
+[tool] Editing data-flow.md
+[tool] Editing database-inventory.md
+[tool] Editing security-baseline.md
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Creating confidence-and-gaps.md
+[tool] status: Completed
+[tool] Creating discovery-report.md
+[tool] status: Completed

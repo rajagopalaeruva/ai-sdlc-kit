@@ -1,0 +1,30 @@
+agent validator-agent exit 0
+Verdicts for all 50 facts are in `sdlc-docs/knowledge/discovery/verdicts/discovery-001-1.jsonl`, one line each, in id order.
+
+- **Validated:** 50
+- **Contradicted:** 0 (no ids)
+- **Unverifiable:** 0
+
+Caveats on four facts that I validated:
+- **F-0006:** I checked the file counts (37 backend, 24 frontend, README = 62). I did not run git, so the branch and commit are unchecked. I relied on your statement that the product code matches 08c07df.
+- **F-0010:** "15 dependencies" is correct only as 11 `dependencies` plus 4 `devDependencies`. I noted this in the evidence.
+- **F-0044:** I did not open the 103-byte `JobStatus` enum. All other main Java files have no `@Value`, `@ConfigurationProperties` or `Environment` use.
+- **F-0059:** The rule text and the missing handlers are confirmed. The claim that Spring returns its default error body for 405, 415 and unknown routes comes from framework behaviour. Nobody observed it, and the fact says so.
+
+None of the 50 facts cites `validation-commands.json`, so I used no `command` verdicts. I wrote no other files and did not run `discovery check`.
+
+--stderr--
+[tool] Reading facts.jsonl:1, validation-commands.json:1
+[tool] status: Completed
+[tool] Reading listing backend, listing frontend, README.md:1, pom.xml:1, package.json:1, application.properties:1
+[tool] status: Completed
+[tool] Reading ServiceForgeApplication.java:1, TechnicianController.java:1, JobController.java:1, PartsController.java:1, ApiExceptionHandler.java:1, MockDataStore.java:1, PartsReservationService.java:1, ...
+[tool] Reading main.ts:1, app.module.ts:1, app.component.ts:1, app.component.html:1, environment.ts:1, technician.service.ts:1, parts.service.ts:1, angular.json:1, technician-calendar.component.ts:1, stoc...
+[tool] Reading BookJobRequest.java:1, ReserveRequest.java:1, ReservationLineRequest.java:1
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading Part.java:1, Reservation.java:1, ReservationResult.java:1, Job.java:1, Technician.java:1, ApiError.java:1, StrictIntegerDeserializer.java:1, InvalidRequestException.java:1, NotFoundExceptio...
+[tool] status: Completed
+[tool] Creating discovery-001-1.jsonl
+[tool] status: Completed
