@@ -1,0 +1,5 @@
+Rework brief from the orchestrator (workflow discovery-001, stage debt-risk, you are the maker; round 2).
+The reviewer-agent returned NEEDS_CHANGES: read sdlc-docs/state/workflows/discovery-001/reviews/debt-risk.md (RV-1 to RV-9, each with a fix). Fix all of them in the four documents and your facts F-0167 to F-0198.
+For RV-3: the push scanner files (.githooks/, .pushscan-allow, the pipeline scripts) are outside the discovery roots and belong to the framework, not the product; you may mention that the repository has a framework-level pre-push secret scan as context, but cite only what you read and keep it out of the product's security findings if you cannot cite it within the roots.
+Correct facts in place (keep ids) or append new ones from F-0199; re-read the source first; new facts at commit 9d20279710f09c16a78b1683868b22a0dee4685f, real UTC (now about 2026-12-10T06:18Z). Allowed ledger fields only; a symbol must be text that occurs in the cited file. Do not edit scan facts, rule files or the review file.
+Reply with one line per finding: RV-n, fixed or not, what changed.

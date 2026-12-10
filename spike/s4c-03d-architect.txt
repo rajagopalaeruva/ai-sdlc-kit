@@ -1,0 +1,57 @@
+agent architect-agent exit 0
+- **RV-1:** Fixed. `component-diagram.md` now has `ApiExceptionHandler` edges to `JC` and `TC` as well as `PC`, cited F-0029 and F-0052. A note says it is a global `@RestControllerAdvice` and also produces the 400s for `POST /api/jobs` and the `/api/technicians/{id}` type mismatch.
+- **RV-2:** Fixed. `data-flow.md` has the `startReserve` → `PartsService.getParts` → `GET /api/parts` call in the reserve sequence and a new read-flow row for the reserve form. New fact F-0130 names both callers, and F-0120 now has `superseded_by: F-0130`. The `[F-0120]` citations in `data-flow.md` and `current-architecture.md` now point to F-0130.
+- **RV-3:** Fixed. Startup node C reads "seedParts() (5 parts) first, then 3 technicians and 3 jobs", checked against `MockDataStore.seed()`.
+- **RV-4:** Fixed. The `integration-map.md` edge label is now "5 of 7 endpoints". The table says components call five and the services expose six, because `PartsService.getJobReservations` has no caller. I did not edit `api-inventory.md`, since I only touched the five architecture documents. Its "six" counts service methods, and the integration-map table now says so.
+- **RV-5:** Fixed. `current-architecture.md` cites F-0013 and F-0115 for port 4200 and says `angular.json` sets no port. New fact F-0131 (Inferred, medium) says no proxy is configured, so calls go directly and cross-origin. I re-read `angular.json` and the frontend directory listing for it. F-0131 is also stated in `current-architecture.md` and `integration-map.md`.
+- **RV-6:** Fixed. `component-diagram.md` has a `ServiceForgeApplication` node (entry point and CORS config) with CORS edges to the three controllers. F-0116 is reworded and now derives from F-0017.
+- **RV-7:** Fixed. `data-flow.md` Errors now lists the `IllegalArgumentException` in `reserve` and the `IllegalStateException` in `applyReservation` as having no handler. Their body is Unknown. New fact F-0132 covers it and cites F-0061, F-0089 and F-0102. F-0132 also cites F-0060, and I did not check that fact. I did not re-read `PartsController` for it, and the fact says so.
+- **RV-8:** Fixed. F-0124 is reworded to "no file read or write was found in the main classes read, and file I/O calls were not searched for". Assumption 3 in `current-architecture.md` matches.
+- **RV-9:** Fixed. F-0126 now says the calendar component joins the two features in the reservation workflow and `AppComponent` only relays the refresh. F-0110 is added to its `derived_from`. Assumption 4 in `current-architecture.md` is updated to match.
+- **RV-10:** Fixed. `data-flow.md` now cites F-0121 and F-0088 for "Reservations start empty".
+
+I did not run `discovery check`. The new facts F-0130 to F-0132 use commit 3bf6783 and timestamp 2026-12-10T05:32:00Z. I did not touch F-0006 to F-0010, the rule files or the review file.
+
+--stderr--
+[tool] Reading architecture-runtime.md:1, listing architecture
+[tool] status: Completed
+[tool] Reading component-diagram.md:1, data-flow.md:1, integration-map.md:1, current-architecture.md:1, service-dependencies.md:1, facts.jsonl:111
+[tool] status: Completed
+[tool] Reading MockDataStore.java:1, ServiceForgeApplication.java:1, ApiExceptionHandler.java:1, technician-calendar.component.ts:1, PartsReservationService.java:1, listing frontend
+[tool] status: Completed
+[tool] Reading angular.json:1
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing component-diagram.md
+[tool] Editing data-flow.md
+[tool] Editing data-flow.md
+[tool] Editing data-flow.md
+[tool] Editing data-flow.md
+[tool] Editing data-flow.md
+[tool] Editing integration-map.md
+[tool] Editing integration-map.md
+[tool] Editing current-architecture.md
+[tool] Editing current-architecture.md
+[tool] Editing current-architecture.md
+[tool] Editing current-architecture.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed

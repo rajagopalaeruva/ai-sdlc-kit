@@ -1,0 +1,10 @@
+Review brief from the orchestrator (workflow discovery-001, stage debt-risk; you are the checker, the maker was architect-agent).
+You have no discovery mode; use this checklist. Read ai-sdlc/stages/discovery/debt-risk.md, ai-sdlc/stages/discovery/ledger-format.md and ai-sdlc/config/security-baseline.md first.
+Artifacts: sdlc-docs/knowledge/security/security-baseline.md, security/dependency-risks.md, technical-debt/debt-inventory.md, technical-debt/improvement-backlog.md, and the facts they cite (new facts F-0167 to F-0198, plus earlier facts cited). `discovery check` exits 0. No dependency scan was run.
+Check:
+1. Every claim, risk, debt item and backlog item is followed by a fact citation that says the same thing; every backlog item links to the debt or risk fact it addresses.
+2. Every risk and debt item is real: open the cited code (controllers, services, MockDataStore, ApiExceptionHandler, ServiceForgeApplication, application.properties, pom.xml, package.json, frontend services/components) and confirm. Severity and confidence are not inflated.
+3. No vulnerability claimed without a source; support or end-of-life status only as Inferred with medium or low confidence and labelled as general knowledge; Unknown where the repository does not say.
+4. Each item of ai-sdlc/config/security-baseline.md is addressed in security-baseline.md (met, not met, or Unknown, with a fact).
+5. The backlog proposes without dates, owners or schedules. Spot-check at least 12 facts, favouring Inferred.
+Do not edit documents or ledger. Write the review to sdlc-docs/state/workflows/discovery-001/reviews/debt-risk.md: findings RV-1 ... (Blocker, Major, Minor; fact id or document line; fix), the facts spot-checked with result, last line `Verdict: APPROVED` or `Verdict: NEEDS_CHANGES` (approve only if no Blocker or Major). Reply with verdict and counts only.

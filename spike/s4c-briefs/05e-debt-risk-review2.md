@@ -1,0 +1,4 @@
+Re-review brief from the orchestrator (workflow discovery-001, stage debt-risk; you are the checker; round 2).
+The maker reports RV-1 to RV-9 in sdlc-docs/state/workflows/discovery-001/reviews/debt-risk.md fixed. For RV-3 the orchestrator told the maker that the pre-push scanner files are framework, outside the discovery roots, so they may appear only as context. `discovery check` exits 0.
+For each RV-n check the fix in the documents and ledger, opening the source for every changed or new fact; then re-read the four documents once for new problems.
+Do not edit documents or ledger. Append "## Round 2" to the same review file: one row per RV-n (resolved or open, why), new findings from RV-10, last line `Verdict: APPROVED` or `Verdict: NEEDS_CHANGES` (approve if no Blocker or Major is open). Reply with verdict and counts only.

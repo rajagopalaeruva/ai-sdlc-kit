@@ -1,0 +1,9 @@
+Dispatch brief from the orchestrator (workflow discovery-001, stage architecture-runtime, you are the maker).
+Role: architect-agent. Read and write only, no shell. Do not ask questions in chat; record what you cannot find out as an Unknown fact.
+Read first: ai-sdlc/stages/discovery/architecture-runtime.md (follow its steps), ai-sdlc/stages/discovery/ledger-format.md, .kiro/skills/discovery-skill/SKILL.md.
+Context: stage 1 and 2 documents in sdlc-docs/knowledge/ (project-overview, technology-stack, repository-structure, development/coding-standards, development/design-patterns, architecture/module-inventory, api-inventory, database-inventory). Reuse their facts by citation rather than restating them as new facts.
+Provenance for new facts: repo ServiceForge, branch discovery/serviceforge-baseline, commit 3bf67833920f2ee4e84bfb3364ef7b932590b89c (product code identical to 08c07df and 526aa8d). Timestamps real UTC, now about 2026-12-10T05:26Z.
+Ledger: facts up to F-0114 exist; append from F-0115. Do not edit facts of earlier stages unless the code proves one wrong (then say so). Cite only committed files; do not cite sdlc-docs/knowledge/discovery/validation-commands.json.
+Write exactly: sdlc-docs/knowledge/architecture/current-architecture.md, component-diagram.md, service-dependencies.md, data-flow.md, integration-map.md (all under sdlc-docs/knowledge/architecture/). Diagrams are Mermaid text; each node and edge is followed by a fact citation. Do not write target-architecture.md. Mark every architecture assumption that is not read directly from code as Inferred.
+Write nothing else; other writes are refused.
+Report (short): facts added by status and confidence, the five documents, Inferred assumptions a human should check, Unknowns.

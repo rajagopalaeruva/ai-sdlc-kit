@@ -1,0 +1,4 @@
+Re-review brief from the orchestrator (workflow discovery-001, stage code-analysis; you are the checker; round 2).
+The maker reports RV-1 to RV-6 in sdlc-docs/state/workflows/discovery-001/reviews/code-analysis.md fixed. RV-5: the orchestrator ran `git diff --stat 08c07df 526aa8d -- backend frontend README.md`; the output is empty, so both commits hold the same product code. `discovery check` exits 0.
+For each RV-n check the fix in the documents and the ledger, opening the source for every changed or new fact; then re-read the five documents once for new problems.
+Do not edit documents or ledger. Append "## Round 2" to the same review file: one row per RV-n (resolved or open, why), new findings from RV-7, last line `Verdict: APPROVED` or `Verdict: NEEDS_CHANGES` (approve if no Blocker or Major is open). Reply with verdict and counts only.

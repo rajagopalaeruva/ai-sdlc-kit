@@ -1,0 +1,4 @@
+Rework brief from the orchestrator (workflow discovery-001, stage architecture-runtime, you are the maker; round 2).
+The reviewer-agent returned NEEDS_CHANGES: read sdlc-docs/state/workflows/discovery-001/reviews/architecture-runtime.md (RV-1 to RV-10, each with a fix). Fix all ten in the five architecture documents and your facts from F-0115 (or earlier facts of yours where a finding names them).
+Nothing is validated yet: correct facts in place (keep ids) or append new ones from F-0130. Re-read the source before correcting or adding a fact; new facts at commit 3bf67833920f2ee4e84bfb3364ef7b932590b89c, real UTC timestamps (now about 2026-12-10T05:31Z). Do not edit scan facts F-0006 to F-0010, rule files, or the review file.
+Reply with one line per finding: RV-n, fixed or not, what changed.

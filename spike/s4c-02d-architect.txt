@@ -1,0 +1,62 @@
+agent architect-agent exit 0
+Now append the two absence facts (F-0113, F-0114).
+- **RV-1:** Fixed. I re-read `TechnicianAvailabilityServiceTest` and `ApiExceptionHandlerNotFoundConflictTest`. F-0079 now covers only those two files, of 13. The Feature 1 service test uses plain method names, and the ADR-004 handler test uses standalone MockMvc with the `F2U_ADR004_` prefix. The Tests bullet in `coding-standards.md` says the same and states that the other eleven files are unread.
+- **RV-2:** Fixed. I dropped the model row from the `coding-standards.md` table and replaced it with a note that "any model added later" already covers the three Feature 2 models. In `database-inventory.md` that bullet became "no difference found". The concurrency row is now "possible difference" in both documents, and notes that the rule's own example is ADR-001 (Feature 2). F-0067 and F-0069 now carry the same caveats.
+- **RV-3:** Fixed. New fact F-0113 (medium confidence) records the absence of message handlers, listeners and scheduled jobs. Its method is a read of the application class, the controllers, the exception handler, both services and `MockDataStore`, plus the pom and package listings. `module-inventory.md` cites F-0113 instead of F-0020, F-0103 and F-0104.
+- **RV-4:** Fixed. The timestamp of F-0029, F-0044, F-0046, F-0047 and F-0048 is now `2026-12-10T05:02:00Z`. F-0113 and F-0114 use `2026-12-10T05:18:00Z`.
+- **RV-5:** Fixed. The header note of `api-inventory.md` now says `git diff --stat 08c07df 526aa8d -- backend frontend README.md` is empty and that both commits describe the same product code. I added no fact.
+- **RV-6:** Fixed. New fact F-0114 (Inferred, medium) says no authentication or authorization was found on any of the seven endpoints. It rests on the controllers, the application class, the pom (no security starter) and the controller package listing. `api-inventory.md` has a new "Access control" section citing F-0114 and F-0017, and it names the two data-changing endpoints.
+
+I did not run `discovery check`, because I have no shell here. The orchestrator should re-run it.
+
+I left F-0006 to F-0010, the rule files and the review file untouched.
+
+--stderr--
+[tool] Reading code-analysis.md:1
+[tool] status: Completed
+[tool] Reading listing knowledge, listing discovery-001
+[tool] status: Completed
+[tool] Reading coding-standards.md:1, module-inventory.md:1, database-inventory.md:1, api-inventory.md:1, design-patterns.md:1
+[tool] Reading listing test
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading facts.jsonl:1
+[tool] status: Completed
+[tool] Reading TechnicianAvailabilityServiceTest.java:1, ApiExceptionHandlerNotFoundConflictTest.java:1-70
+[tool] Reading stack-conventions.md:1, data-model-conventions.md:1
+[tool] Reading listing main
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading ServiceForgeApplication.java:1, ApiExceptionHandler.java:1, PartsController.java:1, TechnicianController.java:1, JobController.java:1, MockDataStore.java:1, TechnicianAvailabilityService.ja...
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Reading facts.jsonl:113-115
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing coding-standards.md
+[tool] Editing coding-standards.md
+[tool] Editing coding-standards.md
+[tool] Editing module-inventory.md
+[tool] Editing database-inventory.md
+[tool] Editing api-inventory.md
+[tool] Editing api-inventory.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading facts.jsonl:107-116
+[tool] status: Completed

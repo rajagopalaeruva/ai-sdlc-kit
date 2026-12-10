@@ -1,0 +1,4 @@
+Rework brief from the orchestrator (workflow discovery-001, stage build-test-deploy, you are the maker; round 2).
+The reviewer-agent returned NEEDS_CHANGES: read sdlc-docs/state/workflows/discovery-001/reviews/build-test-deploy.md (RV-1 to RV-11, each with a fix). Fix all of them in the four documents and your facts F-0133 to F-0165.
+Correct facts in place (keep ids) or append new ones from F-0166; re-read the source first; new facts at commit b640c4983bc7a080f54db18f1e83fb267d0aa1a6, real UTC (now about 2026-12-10T05:45Z). Allowed ledger fields only (no 'supersedes'); a symbol must be text that occurs in the cited file. Do not edit scan facts, rule files or the review file.
+Reply with one line per finding: RV-n, fixed or not, what changed.

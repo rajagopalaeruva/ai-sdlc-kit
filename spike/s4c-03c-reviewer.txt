@@ -1,0 +1,26 @@
+agent reviewer-agent exit 0
+Verdict: NEEDS_CHANGES. The review found 0 Blocker, 2 Major and 8 Minor findings.
+
+The two Major findings:
+- **RV-1:** The component diagram draws `ApiExceptionHandler` acting on `PartsController` only. It is a global `@RestControllerAdvice`, so the edges to `JobController` and `TechnicianController` are missing.
+- **RV-2:** `TechnicianCalendarComponent.startReserve` calls `GET /api/parts`, but the data-flow reserve sequence and read-flow table omit it. F-0120 says the parts list is read from `StockViewComponent` only.
+
+I did not run `discovery check` myself, and I ran nothing from the code.
+
+The review is in `sdlc-docs/state/workflows/discovery-001/reviews/architecture-runtime.md`.
+
+--stderr--
+[tool] Reading architecture-runtime.md:1, ledger-format.md:1, listing architecture, listing discovery-001
+[tool] status: Completed
+[tool] Reading current-architecture.md:1, component-diagram.md:1, service-dependencies.md:1, data-flow.md:1, integration-map.md:1, facts.jsonl:1
+[tool] Reading listing backend, listing frontend
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading ServiceForgeApplication.java:1, TechnicianController.java:1, JobController.java:1, PartsController.java:1, ApiExceptionHandler.java:1, TechnicianAvailabilityService.java:1, PartsReservation...
+[tool] Reading app.module.ts:1, app.component.ts:1, app.component.html:1, technician-calendar.component.ts:1, stock-view.component.ts:1, parts.service.ts:1, technician.service.ts:1, environment.ts:1, pack...
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading module-inventory.md:1, api-inventory.md:1, database-inventory.md:1, ReservationLineRequest.java:1, BookJobRequest.java:1, ReserveRequest.java:1, StrictIntegerDeserializer.java:1, Job.java:1...
+[tool] status: Completed
+[tool] Creating architecture-runtime.md
+[tool] status: Completed

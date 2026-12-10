@@ -1,0 +1,69 @@
+agent architect-agent exit 0
+I'll start with the review file.
+RV-1: Fixed. `security-baseline.md` now has a Status column on all 11 invariant rows. Row 5 reads "Not met as far as the code shows" and row 6 "Met, with a wider method list". The other rows use words like Met, Partly met and Unknown.
+
+RV-2: Fixed. Row 4 now says the Javadoc states the intent [F-0077]. The booking-path messages name ids, fields and a technician name, with no class, path or stack text (new F-0199). `JobController` passing any `IllegalArgumentException` message to the client is linked to the row through F-0191.
+
+RV-3: Fixed, kept as framework context. New F-0200 cites only the baseline's own "Before any git push" text. New F-0201 is an Unknown fact covering whether the hook is enabled, what the check covers and what it found. Rows 1 and 2 cite both as context, and the Unknowns list notes the push check. I did not open `.githooks/`, `.pushscan-allow` or the scripts. B-05 now reads "run the framework's push check or another scan over the repository and history".
+
+RV-4: Fixed. `debt-inventory.md` has a new section, "Capabilities not built yet (gaps, not defects)". The job-status row now reads "No code changes a job's status; how it should change is Unknown". F-0193 is restated in place. It now says no cancelled job can exist today, so the release question only arises if cancellation is added. B-18 has the same caveat.
+
+RV-5: Fixed. F-0048, F-0042 and the five-of-13 test files row (F-0166, F-0143) moved to a new "Unknowns and gaps in discovery (not debt)" section. The F-0191 row moved to a new "Code quality" table with a note that `api-error-contract.md` leaves the local mappings unchanged. I also removed F-0048 from B-20.
+
+RV-6: Fixed. F-0187 is restated in place as "no automated test; UI criteria are reported as not verified under the project rules; no fact shows whether anyone checks by hand". The debt row matches and also cites F-0148.
+
+RV-7: Fixed. B-01 and B-02 are lowered to medium, with a one-line reason for each under the backlog table.
+
+RV-8: Fixed.
+- **F-0176:** restated in place as Inferred, medium, at commit 9d20279. I read all 12 frontend `.ts` files in full, including `main.ts` and the models. None uses `bypassSecurityTrust`, `eval`, `document.write` or `innerHTML`. Row 8 is updated and F-0176 is removed from the Unknowns list.
+- **F-0071:** left as it is. New F-0202 (Inferred) records that the working-tree `pipeline/` folder holds only `memory` and `validation` and that `.gitignore` lists `/pipeline/`. The cited paths are therefore probably dead. I could not list the commit with git, so I say so in the evidence. The debt row and B-21 cite F-0202.
+
+RV-9: Fixed. The "Secrets in the files read" row now cites F-0168 along with F-0090.
+
+I did not run `discovery check`, so the new facts and the edited F-0176, F-0187 and F-0193 are unchecked by the tool.
+
+--stderr--
+[tool] Reading debt-risk.md:1
+[tool] status: Completed
+[tool] Reading listing knowledge, listing discovery-001
+[tool] status: Completed
+[tool] Reading security-baseline.md:1, dependency-risks.md:1, debt-inventory.md:1, improvement-backlog.md:1, ledger-format.md:1
+[tool] status: Completed
+[tool] Reading facts.jsonl:161
+[tool] status: Completed
+[tool] Reading security-baseline.md:1, listing src, TechnicianAvailabilityService.java:1, JobController.java:1, InvalidRequestException.java:1, api-error-contract.md:1
+[tool] status: Completed
+[tool] Reading main.ts:1, part.model.ts:1, technician.model.ts:1, job.model.ts:1, app.module.ts:1, app.component.ts:1, technician-calendar.component.ts:1, stock-view.component.ts:1, parts.service.ts:1, te...
+[tool] status: Completed
+[tool] Reading facts.jsonl:67-80, facts.jsonl:97-104, listing pipeline, .gitignore:1, listing .githooks
+[tool] status: Completed
+[tool] Reading facts.jsonl:66-66, facts.jsonl:96-96, facts.jsonl:85-85, facts.jsonl:43-43, facts.jsonl:37-37, facts.jsonl:141-146
+[tool] status: Completed
+[tool] Reading MockDataStore.java:1
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing security-baseline.md
+[tool] Editing security-baseline.md
+[tool] Editing security-baseline.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing debt-inventory.md
+[tool] Editing debt-inventory.md
+[tool] Editing improvement-backlog.md
+[tool] Editing improvement-backlog.md
+[tool] Editing improvement-backlog.md
+[tool] Editing improvement-backlog.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed

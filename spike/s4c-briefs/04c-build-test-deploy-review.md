@@ -1,0 +1,10 @@
+Review brief from the orchestrator (workflow discovery-001, stage build-test-deploy; you are the checker, the maker was architect-agent).
+You have no discovery mode; use this checklist. Read ai-sdlc/stages/discovery/build-test-deploy.md and ai-sdlc/stages/discovery/ledger-format.md first.
+Artifacts: sdlc-docs/knowledge/development/build-instructions.md, testing/test-strategy.md, testing/test-execution.md, operations/deployment.md, and the facts they cite (new facts F-0133 to F-0165). `discovery check` exits 0. The orchestrator ran both validation commands (results in sdlc-docs/knowledge/discovery/validation-commands.json, run at commit 08c07df, product code unchanged since) and confirmed by git ls-files that there are no CI, container, compose, Maven wrapper or .nvmrc files.
+Check:
+1. Every claim is followed by a fact citation that says the same thing.
+2. Every build, run and test command is real: it appears in pom.xml, package.json, angular.json or the README as cited, with the right working directory.
+3. Test counts and test kinds against the test folders (open backend/src/test and frontend/src); command results match validation-commands.json exactly (exit codes, durations, what the tail shows).
+4. Spot-check at least 10 facts, favouring Inferred and Unknown; deployment and coverage claims say Unknown where nothing exists, without guessing.
+5. The guide's required content is present; test-coverage.md is absent unless a coverage figure exists.
+Do not edit documents or ledger. Write the review to sdlc-docs/state/workflows/discovery-001/reviews/build-test-deploy.md: findings RV-1 ... (Blocker, Major, Minor; fact id or document line; fix), the facts spot-checked with result, last line `Verdict: APPROVED` or `Verdict: NEEDS_CHANGES` (approve only if no Blocker or Major). Reply with verdict and counts only.

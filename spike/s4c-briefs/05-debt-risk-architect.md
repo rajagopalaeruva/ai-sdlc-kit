@@ -1,0 +1,10 @@
+Dispatch brief from the orchestrator (workflow discovery-001, stage debt-risk, you are the maker).
+Role: architect-agent. Read and write only, no shell, no web. No questions in chat; record what you cannot find out as an Unknown fact.
+Read first: ai-sdlc/stages/discovery/debt-risk.md (follow its steps), ai-sdlc/stages/discovery/ledger-format.md, .kiro/skills/discovery-skill/SKILL.md, ai-sdlc/config/security-baseline.md.
+Context: all earlier stage documents in sdlc-docs/knowledge/ (reuse their facts by citation, especially the rule-versus-code differences of stage 2 and the test facts of stage 4). Project rules in sdlc-docs/knowledge/development/ are human-written: read, never edit.
+Provenance for new facts: repo ServiceForge, branch discovery/serviceforge-baseline, commit 9d20279710f09c16a78b1683868b22a0dee4685f (product code identical to 08c07df). Real UTC timestamps, now about 2026-12-10T05:49Z.
+Ledger: facts up to F-0166 exist; append from F-0167. Allowed fields only (no 'supersedes'); a symbol must be text that occurs in the cited file.
+Versions: you can show versions from pom.xml and package.json. Support or end-of-life status of a version is not in the repository: state it only as Inferred with confidence medium or low and say it comes from general knowledge as of your training data, never as Discovered. Do not claim a vulnerability (CVE) without a source in the repository; if none, say Unknown and that a dependency scan was not run.
+Write exactly: sdlc-docs/knowledge/security/security-baseline.md, security/dependency-risks.md, sdlc-docs/knowledge/technical-debt/debt-inventory.md, technical-debt/improvement-backlog.md. Every debt item and risk is a fact with source and confidence. The backlog proposes items, each linked to the debt or risk fact it addresses, with no dates, owners or priorities beyond high/medium/low.
+Write nothing else; other writes are refused.
+Report (short): facts added by status and confidence, documents written, the top five risks, Unknowns.

@@ -1,0 +1,5 @@
+Rework brief from the orchestrator (workflow discovery-001, stage code-analysis, you are the maker; round 2).
+The reviewer-agent returned NEEDS_CHANGES: read sdlc-docs/state/workflows/discovery-001/reviews/code-analysis.md (RV-1 to RV-6, each with a fix).
+Fix RV-1, RV-2, RV-3 and RV-6 in the five documents and your facts. Fix RV-4: set the timestamp of F-0029, F-0044, F-0046, F-0047 and F-0048 to 2026-12-10T05:02:00Z (they are your stage 1 facts; local time had been written with Z). RV-5 is answered by the orchestrator: `git diff --stat 08c07df 526aa8d -- backend frontend README.md` is empty (the second commit only added sdlc-docs files), so both commits describe the same product code; add one sentence saying so to the header note of api-inventory.md, no fact needed.
+Nothing is validated yet, so correct facts in place (keep ids) or append new ones from F-0113. Re-read the source before correcting a fact. Do not edit scan facts F-0006 to F-0010, the project rule files, or the review file. Timestamps must be real UTC (now about 2026-12-10T05:18Z).
+Reply with one line per finding: RV-n, fixed or not, what changed.

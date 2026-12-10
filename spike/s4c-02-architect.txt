@@ -1,0 +1,62 @@
+agent architect-agent exit 0
+Stage code-analysis is written. I haven't run `discovery check`, because I have no shell, so please run it and send back any findings.
+
+**Facts added:** F-0049 to F-0112, 64 in total, all at commit 526aa8dd with timestamp 2026-12-10T05:09:00Z.
+- **Discovered:** 46 (high 38, medium 8).
+- **Inferred:** 16 (high 2, medium 14).
+- **Unknown:** 2 (F-0101, F-0102).
+- No stage 1 fact turned out to be wrong, so I edited none.
+- Older facts cite commit 08c07dfce2. I used 526aa8dd for the new ones, as the brief said.
+
+**Documents written:**
+- `development/coding-standards.md`
+- `development/design-patterns.md`
+- `architecture/module-inventory.md`
+- `architecture/api-inventory.md`, with all seven endpoints, each with its own fact (F-0049 to F-0056)
+- `architecture/database-inventory.md`, which states there is no database (F-0028, F-0090, F-0091) and describes the in-memory store
+
+**Rule versus code differences:**
+- **4xx bodies (F-0059):** `api-error-contract.md` says every 4xx carries an `ApiError`. `ApiExceptionHandler` has no handler for 405, 415 or unknown routes (F-0058), so those probably return Spring's default body. I inferred this from the code and haven't run it.
+- **Defensive 400 (F-0060, F-0061):** `reserve` throws `IllegalArgumentException` as a "400 defensive check", but nothing maps it. Bean validation catches the same inputs first, so it is probably unreachable over HTTP.
+- **Locking (F-0066, F-0067):** `stack-conventions.md` says concurrently changed state goes through one guarded component. Feature 1 `bookJob` and `MockDataStore.save` have no lock, while `PartsReservationService` reads the same `jobs` list under its own lock.
+- **Package list (F-0068):** `stack-conventions.md` omits the `exception` package.
+- **Model list (F-0069):** `data-model-conventions.md` lists three models, and the code has three more.
+- **Broken links (F-0070):** relative links in the rule files (`../decisions/adr/`, `../bugs/`) point to folders that aren't under `sdlc-docs/knowledge`.
+- **Business logic in a component (F-0083):** `AGENTS.md` says components hold no business logic, but `TechnicianCalendarComponent` holds form state and a `canReserve` status check.
+- **Agreements (F-0062, F-0064):** the booking interval and 45-minute buffer match `booking-conflicts.md`. The controller-local 404/409 handling that `api-error-contract.md` says to leave in place is still there.
+
+**Interfaces I could not fully trace:**
+- **No frontend caller (F-0057):** `GET /api/technicians/{id}` has no caller. `PartsService.getJobReservations` exists, but no component calls it.
+- **Not verified (F-0071):** I didn't check whether the `pipeline/` paths cited in Javadoc exist.
+- **Tests (F-0079):** I read only two of the 13 test files.
+
+**Unknowns:**
+- **F-0101:** nothing in the code moves a job out of `SCHEDULED`.
+- **F-0102:** I never observed the real responses to unhandled errors.
+- **Already recorded:** F-0042 (ownership) and F-0043 (deployment) still apply.
+
+--stderr--
+[tool] Reading code-analysis.md:1, ledger-format.md:1, SKILL.md:1
+[tool] status: Completed
+[tool] Reading facts.jsonl:1, listing backend, listing knowledge
+[tool] status: Completed
+[tool] Reading api-error-contract.md:1, booking-conflicts.md:1, data-model-conventions.md:1, stack-conventions.md:1, project.yaml:1, ApiExceptionHandler.java:1, PartsController.java:1, TechnicianControlle...
+[tool] Reading ApiError.java:1, BookJobRequest.java:1, ReserveRequest.java:1, ReservationLineRequest.java:1, StrictIntegerDeserializer.java:1, Job.java:1, Technician.java:1, Part.java:1, Reservation.java:...
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading listing app, technician.service.ts:1, parts.service.ts:1, app.component.ts:1, ApiExceptionHandlerNotFoundConflictTest.java:1-60, TechnicianAvailabilityServiceTest.java:1-40
+[tool] status: Completed
+[tool] Reading ApiExceptionHandlerNotFoundConflictTest.java:61, job.model.ts:1, part.model.ts:1, technician.model.ts:1, stock-view.component.ts:1, technician-calendar.component.ts:1
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] Creating api-inventory.md
+[tool] Creating database-inventory.md
+[tool] Creating module-inventory.md
+[tool] Creating coding-standards.md
+[tool] Creating design-patterns.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed

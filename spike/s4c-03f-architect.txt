@@ -1,0 +1,12 @@
+agent architect-agent exit 0
+I removed `supersedes` from F-0130 (facts.jsonl line 127) and kept F-0120 `superseded_by` F-0130. The citations in current-architecture.md stay as they are.
+I set F-0131's symbol to `serve`. I didn't confirm that it occurs in frontend/angular.json.
+I haven't re-run `discovery check` and changed nothing else. I didn't re-read the ledger-format file's field list beyond what the `read` showed.
+
+--stderr--
+[tool] Reading ledger-format.md:1, facts.jsonl:115-130
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] status: Completed

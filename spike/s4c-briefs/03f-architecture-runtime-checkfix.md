@@ -1,0 +1,6 @@
+Rework brief from the orchestrator (workflow discovery-001, stage architecture-runtime, you are the maker; round 2b). `discovery check` after your round 2 fixes reports:
+  facts.jsonl line 127 (F-0130): unknown field ['supersedes']   (the ledger format has no 'supersedes'; only the old fact carries superseded_by)
+  facts.jsonl line 116 (F-0120): superseded_by 'F-0130' is not another fact in the ledger   (follows from the error above: F-0130 is rejected)
+  F-0131: symbol 'architect.serve' not found in frontend/angular.json at 3bf67833920f2ee4e84bfb3364ef7b932590b89c   (the symbol must be text that appears in the file, for example "serve" or the exact property name)
+  current-architecture.md: cites F-0130, which is not in the ledger   (follows from the first error)
+Fix: remove the 'supersedes' field from F-0130 (keep F-0120 superseded_by F-0130, or, since nothing is validated yet, fold the correction into F-0120 in place and delete F-0130 and its citations: your choice, say which). Set F-0131's symbol to text that occurs in frontend/angular.json. Re-read ai-sdlc/stages/discovery/ledger-format.md for the allowed fields. Change nothing else. Reply in three lines.

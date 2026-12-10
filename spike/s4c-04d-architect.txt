@@ -1,0 +1,62 @@
+agent architect-agent exit 0
+- RV-1: Fixed. In `test-execution.md` I removed the claim that fresh contexts cause the 45 s. The document now says 45.0 s is the whole `mvn -q -B test` run, including Maven start-up and compilation, and the cause is Unknown.
+- RV-2: Fixed. `test-strategy.md` now cites F-0079 for JUnit 5 and keeps F-0144 for `spring-boot-starter-test`.
+- RV-3: Fixed. I added F-0166 (Inferred, low), which records what the names of the five unread files suggest. The coverage section now has two parts. One covers what the headers read show. The other covers what only file names suggest, citing F-0166. "Bug regressions" is dropped, and whether any test was written as a bug regression is stated as Unknown.
+- RV-4: Fixed. "Eight files read" now reads "headers and set-up of eight files (mostly the first 50 to 70 lines)". The concurrent-booking Unknown now gives both reasons: five files unread and the other eight read only in part.
+- RV-5: Fixed. The plain-names point is limited to the one Feature 1 file whose names were read. The fresh-context point is limited to the three full-context files read.
+- RV-6: Fixed. The Maven claim is now "The exit code is 0. The number of tests run and their individual outcomes are Unknown." I also reworded F-0158 so it no longer says the timed test passed. Its claim and evidence now say only that the suite exited 0 and that this test's own outcome is Unknown.
+- RV-7: Fixed. `test-execution.md` and `build-instructions.md` each have a note that the rule-form commands and the 8089 start come from `stack-conventions.md`, not from the build files.
+- RV-8: Fixed. The prerequisites table now says "A Maven installation is needed (no wrapper)" and "Needed to run the npm scripts" for Node and npm. It no longer says "on PATH".
+- RV-9: Fixed. "Infrastructure file" is gone from `deployment.md`, and the document says no search for other infrastructure files is recorded. In F-0165 I changed the note to "no CI definition, Dockerfile or compose file (F-0134)". F-0134 itself is unchanged.
+- RV-10: Fixed. `deployment.md` now cites F-0007 and F-0090 for the absence of a logging configuration file, since the backend's only `.xml` is `pom.xml`. It also says logging calls inside classes were not searched.
+- RV-11: Fixed. The backend half now cites F-0017 and F-0044. It says the origin is written in code and the CORS property is unused.
+
+I did not re-run `discovery check`. The ledger edits were F-0158, F-0165 and a new F-0166, all at commit b640c4983bc7a080f54db18f1e83fb267d0aa1a6. F-0166 is timestamped 2026-12-10T05:45:00Z. F-0158 and F-0165 keep their earlier 05:37:00Z timestamps.
+
+--stderr--
+[tool] Reading build-test-deploy.md:1
+[tool] status: Completed
+[tool] Reading listing knowledge, listing discovery-001
+[tool] status: Completed
+[tool] Reading test-strategy.md:1, test-execution.md:1, deployment.md:1, build-instructions.md:1
+[tool] Reading facts.jsonl:133
+[tool] status: Completed
+[tool] status: Completed
+[tool] Reading facts.jsonl:128-133
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] Editing test-strategy.md
+[tool] Editing test-execution.md
+[tool] Editing test-execution.md
+[tool] Editing test-execution.md
+[tool] Editing build-instructions.md
+[tool] Editing build-instructions.md
+[tool] Editing deployment.md
+[tool] Editing deployment.md
+[tool] Editing deployment.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
