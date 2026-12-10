@@ -1,0 +1,18 @@
+agent architect-agent exit 0
+I removed F-0041 and the one sentence that cited it. I couldn't re-run `discovery check` because I have no shell, so please run it.
+
+- **`sdlc-docs/knowledge/discovery/facts.jsonl`:** I deleted the F-0041 line. No other fact was changed or renumbered.
+- **`sdlc-docs/knowledge/project-overview.md`:** In "Health at this commit", I deleted the bullet "Backend `mvn -q -B test` exited 0 and frontend `npm run build` exited 0 [F-0041]." The remaining bullet about test file counts stays.
+- **`technology-stack.md` and `repository-structure.md`:** Neither cited F-0041, so I left both unchanged.
+
+The F-0041 line is also gone from `facts.jsonl`, so no document cites it.
+
+--stderr--
+[tool] Reading facts.jsonl:1
+[tool] status: Completed
+[tool] Reading project-overview.md:1, technology-stack.md:1, repository-structure.md:1
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing project-overview.md
+[tool] status: Completed
+[tool] status: Completed

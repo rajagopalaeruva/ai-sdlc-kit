@@ -1,0 +1,21 @@
+agent reviewer-agent exit 0
+Verdict: NEEDS_CHANGES
+
+Findings: Blocker 0, Major 2, Minor 9.
+
+- **RV-1 (Major):** F-0029 and the `ApiExceptionHandler` row in `repository-structure.md` say it maps errors for the parts endpoints. It is a global handler for every controller.
+- **RV-2 (Major):** The Data flow sentence says "Controllers answer from the in-memory store". F-0024 doesn't support that, and no fact covers the services.
+
+I read file content from the working tree, not from the commit, because I have no shell. I didn't re-run `discovery check`.
+
+The review is at `sdlc-docs/state/workflows/discovery-001/reviews/repository-discovery.md`.
+
+--stderr--
+[tool] Reading repository-discovery.md:1, ledger-format.md:1, project-overview.md:1, technology-stack.md:1, repository-structure.md:1, facts.jsonl:1
+[tool] status: Completed
+[tool] Reading MockDataStore.java:1, PartsController.java:1, JobController.java:1, ServiceForgeApplication.java:1, application.properties:1, package.json:1, app.module.ts:1, app.component.ts:1, README.md:...
+[tool] status: Completed
+[tool] Reading listing backend, pom.xml:1, ApiExceptionHandler.java:1, TechnicianController.java:1, angular.json:1, app.component.html:1, environment.ts:1, parts.service.ts:1, technician.service.ts:1, mai...
+[tool] status: Completed
+[tool] Creating repository-discovery.md
+[tool] status: Completed

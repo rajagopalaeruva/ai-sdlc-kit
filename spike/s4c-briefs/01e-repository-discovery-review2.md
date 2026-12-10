@@ -1,0 +1,4 @@
+Re-review brief from the orchestrator (workflow discovery-001, stage repository-discovery; you are the checker; round 2).
+The maker reports that RV-1 to RV-11 in sdlc-docs/state/workflows/discovery-001/reviews/repository-discovery.md are fixed (new facts F-0046 to F-0048; F-0029, F-0032, F-0039, F-0044 corrected in place). `discovery check` exits 0. Commit 08c07dfce2f64e023c1b1a4ee497620b360074f9.
+For each RV-n, check the fix in the three documents and the ledger and open the source file for every changed or new fact. Then re-read the three documents once for any new problem the fixes introduced.
+Do not edit the documents or the ledger. Append to the same review file a section "## Round 2" with one row per RV-n (resolved or open, with the reason), any new findings RV-12 onward, and a last line `Verdict: APPROVED` or `Verdict: NEEDS_CHANGES` (approve if no Blocker or Major is open). Reply with the verdict and counts only.

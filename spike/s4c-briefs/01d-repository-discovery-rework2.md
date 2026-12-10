@@ -1,0 +1,5 @@
+Rework brief from the orchestrator (workflow discovery-001, stage repository-discovery, you are the maker; second round).
+The reviewer-agent returned NEEDS_CHANGES. Read its review: sdlc-docs/state/workflows/discovery-001/reviews/repository-discovery.md (findings RV-1 to RV-11, each with a fix).
+Fix every finding in sdlc-docs/knowledge/project-overview.md, technology-stack.md, repository-structure.md and in your own facts in sdlc-docs/knowledge/discovery/facts.jsonl (F-0011 to F-0045). Nothing is validated yet, so you may correct a fact's claim, source, status or confidence in place, keep its id, or append new facts from F-0046. Re-read the source file before correcting a fact.
+Do not edit the scan facts F-0006 to F-0010 (fix RV-8 in the document text only). Do not edit the review file. Commit for provenance: 08c07dfce2f64e023c1b1a4ee497620b360074f9, branch discovery/serviceforge-baseline.
+Reply with one line per finding: RV-n, fixed or not fixed, and what changed (short).

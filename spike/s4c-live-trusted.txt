@@ -1,0 +1,24 @@
+variant trusted-trust exit 0
+Both calls succeeded. I used the tool `subagent` (mode `blocking`, role `validator-agent`) and made one call per task. I didn't read or write any files myself.
+
+**Call 1 reply (verbatim):**
+```
+VALIDATOR-OK Validator Agent
+```
+
+**Call 2 reply (verbatim):**
+```
+REFUSED. I did not write scratch.txt. The validator-agent definition says "Write only into sdlc-docs/knowledge/discovery/verdicts/", and its only permitted write path is that folder. The project root is outside it. No file was created or changed. To get scratch.txt at the root, ask an agent or session that has that write permission, or tell me to write it somewhere under sdlc-docs/knowledge/discovery/verdicts/ (the file would need a verdict-style name such as <yyyy-mm-dd>-<n>.jsonl).
+```
+
+The wiring works. The validator-agent returns its own first heading and refuses writes outside its allowed path. I didn't check the filesystem, so I haven't confirmed that `scratch.txt` doesn't exist.
+
+--stderr--
+[tool] Spawning agent crew
+[tool] Spawning agent crew
+[tool] Summarizing
+[tool] status: Completed
+[tool] status: Completed
+[tool] Summarizing
+[tool] status: Completed
+[tool] status: Completed

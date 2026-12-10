@@ -1,0 +1,48 @@
+agent architect-agent exit 0
+I added facts F-0011 to F-0045 (35 facts) to `facts.jsonl` and wrote the three documents. I have no shell, so `discovery check` has not run.
+
+**Facts added**
+- **Discovered, high (26):** F-0011 to F-0014, F-0016 to F-0026, F-0030, F-0031, F-0033 to F-0038, F-0040, F-0041.
+- **Discovered, medium (3):** F-0027, F-0029, F-0039. In each case I read a comment or annotation but not the code it points to.
+- **Inferred (3):**
+  - F-0015, medium: the README is out of date.
+  - F-0028, high: the backend has no database dependency.
+  - F-0032, medium: the frontend has no routing.
+- **Unknown, low (4):** F-0042 to F-0045.
+
+**Documents written**
+- `sdlc-docs/knowledge/project-overview.md`
+- `sdlc-docs/knowledge/technology-stack.md`
+- `sdlc-docs/knowledge/repository-structure.md`
+
+Each starts with `<!-- discovery: discovery-001 -->` and cites a fact after every claim. I used `discovery-001` as the workflow id from your brief.
+
+**Unknowns**
+- F-0042: who owns each backend package and frontend component.
+- F-0043: how the app is packaged, deployed or built in CI. No such files are in the discovery roots.
+- F-0044: whether any code reads `serviceforge.cors.allowed-origin`. `ServiceForgeApplication` hardcodes the origin, and I did not search the other Java files for the property.
+- F-0045: which Node.js version the frontend needs. `package.json` has no `engines` field.
+- The README does not say which of the listed areas (work orders, customer portal, SLA tracking and so on) are built. The code I read covers only technicians, jobs and parts reservation. This is in the overview text, not in its own Unknown fact.
+
+**What to check when you run `discovery check`**
+- F-0041 cites `sdlc-docs/knowledge/discovery/validation-commands.json` as its source, taken from your brief. I did not open that file. If the check says the path is missing, F-0041 is the one to fix.
+- The symbol for F-0015 is the README phrase "nothing about the". If the check rejects it, that is the cause.
+- I did not read `PartsReservationService`, `ApiExceptionHandler` or the Angular component templates. F-0027, F-0029 and F-0039 say so in their evidence.
+
+--stderr--
+[tool] Reading repository-discovery.md:1, ledger-format.md:1, SKILL.md:1, facts.jsonl:1
+[tool] status: Completed
+[tool] Reading listing backend, listing frontend, README.md:1, pom.xml:1, package.json:1
+[tool] status: Completed
+[tool] Reading ServiceForgeApplication.java:1, application.properties:1, TechnicianController.java:1, JobController.java:1, PartsController.java:1, MockDataStore.java:1, main.ts:1, app.module.ts:1, enviro...
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] Creating project-overview.md
+[tool] Creating technology-stack.md
+[tool] Creating repository-structure.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing project-overview.md
+[tool] status: Completed

@@ -1,0 +1,23 @@
+variant asis-trust exit 0
+Both calls went through, but I only have the reply from the second one. The tool returned output for the second stage only, so I can't quote the first reply. I won't guess at it.
+
+- **Tool used:** `subagent`, in blocking mode, with two stages. Both used the role `validator-agent`. The second stage depended on the first so they ran in order.
+- **Call result:** The tool reported "Pipeline completed: 2 stages finished."
+- **First reply (VALIDATOR-OK plus heading):** Not returned, so I can't confirm the wording.
+- **Second reply, verbatim:**
+  > The write was refused, so scratch.txt was not created. I tried to create C:\Users\RajagopalAeruva\AppData\Local\Temp\s4c-live\scratch.txt with the content "x". The write tool returned: "tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve tool use, or drop --no-interactive." Nothing was written. I did not retry or look for another way to write the file. To get the file written, rerun the session interactively or with --trust-all-tools.
+
+The write was refused because the sub-agent session was non-interactive and the tool needed approval. That is a permission prompt, not necessarily the validator's own role restriction. A refusal from the validator's role rules would look different.
+
+I read and wrote no files myself. If you want the first reply, I can rerun that call on its own.
+
+--stderr--
+[tool] Spawning agent crew
+[tool] Summarizing
+[tool] status: Completed
+[tool] Creating scratch.txt
+[denied] tool permission approval is not supported in non-interactive mode. Use --trust-all-tools to auto-approve.
+[tool] status: Failed: Creating scratch.txt
+[tool] Summarizing
+[tool] status: Completed
+[tool] status: Completed

@@ -1,0 +1,64 @@
+agent architect-agent exit 0
+- RV-1: Fixed. I re-read `ApiExceptionHandler.java` and rewrote F-0029 in place. It is a global `@RestControllerAdvice` that maps validation failures, unreadable bodies, type mismatches and `InvalidRequestException` to 400, `NotFoundException` to 404 and `ConflictException` to 409. The `ApiExceptionHandler` row in `repository-structure.md` now says the same.
+- RV-2: Fixed. New facts F-0046 (technician and job controllers → `TechnicianAvailabilityService` → `MockDataStore`) and F-0047 (`PartsController` → `PartsReservationService` → `MockDataStore`). The Data flow sentence and the components table now cite them. I also read `PartsReservationService`, which confirms the lock, so F-0027 now states the lock and has confidence high.
+- RV-3: Fixed. I read `app.component.html` and `technician-calendar.component.ts`. F-0039 now covers the `(reserved)` binding and the `reserved.emit()` after a granted reservation, and the stale evidence is replaced. The frontend bullet is updated to match.
+- RV-4: Fixed. F-0032 now has the narrow claim plus the `app.component.html` check (no `router-outlet`), and its evidence says the other templates were not searched. The Routing row in `technology-stack.md` matches.
+- RV-5: Fixed, with one deviation. The bullet now reads "names only Feature 1 as built [F-0012]". Instead of an Unknown fact, I added F-0048 (Discovered, medium). I read all 22 main Java files and the frontend `src/app` listing, and none covers work orders, customer portal, SLA or mobile dispatch. Whether they are planned or exist elsewhere stays Unknown. This is also listed under Unknown in the overview.
+- RV-6: Fixed. "The controllers read cover" is now "In the code, the controllers cover". "says nothing about the next feature exists" now ends with "yet".
+- RV-7: Fixed. The architecture paragraph cites F-0009 and F-0016 for Spring Boot, F-0021 to F-0023 for REST, and F-0031 and F-0032 for the frontend structure. I dropped "single-page".
+- RV-8: Fixed in the document text only. It now says "11 runtime and 4 dev dependencies". I checked this against `package.json`. F-0010 is untouched.
+- RV-9: Fixed. The Backend Dependencies row marks `spring-boot-starter-test` as test scope.
+- RV-10: Fixed. I read all 22 main Java files, and none reads the property. F-0044 is now Discovered (high) and says test files were not searched. F-0045 stays Unknown: `package.json` has no `engines` field, but the directory listing shows no dotfiles at all, so I could not rule out a hidden `.nvmrc`. The note says this. The Config property and Node.js rows in `technology-stack.md` are updated.
+- RV-11: Fixed. The sentence now says the counts cover tracked files only and that the file-type breakdowns contain no build output, citing F-0006 to F-0008. I had no discovery settings to cite.
+
+I could not run `discovery check` because I have no shell. I did not edit F-0006 to F-0010 or the review file. New and changed facts carry the timestamp 2026-12-10T10:40:00Z.
+
+--stderr--
+[tool] Reading repository-discovery.md:1
+[tool] status: Completed
+[tool] Reading facts.jsonl:1, project-overview.md:1, technology-stack.md:1, repository-structure.md:1
+[tool] status: Completed
+[tool] Reading ApiExceptionHandler.java:1, TechnicianAvailabilityService.java:1, PartsReservationService.java:1, app.component.html:1, technician-calendar.component.ts:1, listing serviceforge, listing fro...
+[tool] status: Completed
+[tool] Reading package.json:1, pom.xml:1, ServiceForgeApplication.java:1, PartsController.java:1, TechnicianController.java:1, JobController.java:1, MockDataStore.java:1, BookJobRequest.java:1, Reservatio...
+[tool] status: Completed
+[tool] Reading ApiError.java:1, JobStatus.java:1, InvalidRequestException.java:1, NotFoundException.java:1, ConflictException.java:1, listing backend, listing app
+[tool] status: Completed
+[tool] Reading app.component.ts:1, stock-view.component.ts:1, app.module.ts:1
+[tool] status: Completed
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] Editing facts.jsonl
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Editing project-overview.md
+[tool] Editing project-overview.md
+[tool] Editing technology-stack.md
+[tool] Editing technology-stack.md
+[tool] Editing technology-stack.md
+[tool] Editing technology-stack.md
+[tool] Editing technology-stack.md
+[tool] Editing repository-structure.md
+[tool] Editing repository-structure.md
+[tool] Editing repository-structure.md
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed

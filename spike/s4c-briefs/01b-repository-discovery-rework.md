@@ -1,0 +1,5 @@
+Rework brief from the orchestrator (workflow discovery-001, stage repository-discovery, you are the maker).
+`discovery check` reports one finding:
+  sdlc-docs/knowledge/discovery/facts.jsonl F-0041: sdlc-docs/knowledge/discovery/validation-commands.json does not exist at commit 08c07dfce2f64e023c1b1a4ee497620b360074f9
+The command results are not committed, so they cannot be cited yet; they belong to the build-test-deploy stage.
+Fix: remove the F-0041 line from sdlc-docs/knowledge/discovery/facts.jsonl (nothing has been validated yet, so removal is allowed) and remove or reword every sentence in sdlc-docs/knowledge/project-overview.md, technology-stack.md and repository-structure.md that cites [F-0041], so that no document cites F-0041. Change nothing else. Do not renumber other facts. Report the lines you changed in one short list.
