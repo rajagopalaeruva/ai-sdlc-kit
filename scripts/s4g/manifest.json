@@ -31,7 +31,7 @@
     },
     "ai-sdlc/stages/common/tooling-and-integrations.md": {
       "base_sha256": "33f13484cb093852066aa0cd47d99e933b9091e44f67031668ee25aecbfc19d8",
-      "final_sha256": "466aa7fc0a23e82975af826aefecd3317a149350bdc91a63183167e9857f7be9"
+      "final_sha256": "1b267f1ee176ed8506ef06eb4c605d9c2f52c3d5438da0cb1f977235ac62108a"
     },
     "ai-sdlc/stages/discovery/baseline-approval.md": {
       "base_sha256": "9c79c3d986ae529f3af5b98f8db203f150f7ff2a247d4ce0ce8393f0c87ca516",
@@ -46,5 +46,5 @@
       "final_sha256": "fc5aef266ed2739784ebc4e86fa25cda9a2d1557f30f38a1b731cb6d3a5d7494"
     }
   },
-  "final": "9e1d333"
+  "final": "81a1d1e"
 }

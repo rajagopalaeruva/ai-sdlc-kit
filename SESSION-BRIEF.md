@@ -205,3 +205,5 @@ Limits: the older payload dirs (s1 to s4b) still hold their stage-time content o
 
 ## Update (after S4g, 2026-12-10): open items triaged
 (a) push: skipped by the owner for now. (b) done (S4g). (c) deferred to the new-feature demonstration; add write_patterns for the agents that run non-interactively there. (d) waits for the next `scan --refresh`. (e) triaged: all 12 accepted for baseline 1, corrected at baseline 2 (note under "Reviewer items still open" in confidence-and-gaps.md). (f) tested: `kiro-cli chat --no-interactive` ran a 45 s command in the foreground without a cut-off; the detached-process rule stays. ServiceForge has two uncommitted edits for (e) and (f) (confidence-and-gaps.md, tooling-and-integrations.md). Because of the (f) edit, s4g payload tooling-and-integrations.md is one sentence behind main; regenerate with make_payload.py after committing ServiceForge if wanted.
+
+S4g payload regenerated against ServiceForge 81a1d1e (adds the tooling-guide note from open item f; ServiceForge commits 2 edits for items e and f). Trial on a copy of 08c07df re-run: all checks pass, 393 tests OK.

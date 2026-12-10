@@ -1,5 +1,5 @@
-#!/usr/bin/env python
-"""Stage S4g: bring the framework from the S4c-fix state (ServiceForge 08c07df) to the S4f state (9e1d333).
+﻿#!/usr/bin/env python
+"""Stage S4g: bring the framework from the S4c-fix state (ServiceForge 08c07df) to the S4f state plus one later tooling-guide note (ServiceForge 81a1d1e; S4f itself is 9e1d333).
 Covers S4d (discovery baseline), S4e (dry-run, state check, slug and timestamp fixes) and S4f (architect write_patterns,
 long-command guidance). 11 files under ai-sdlc/, full contents from the payload (scripts/s4g/payload), built by
 scripts/s4g/make_payload.py. Each file is only replaced if it still equals its S4c-fix content (manifest.json), so a
