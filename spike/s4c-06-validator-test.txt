@@ -1,0 +1,18 @@
+agent validator-agent exit 0
+Validated: 4 (F-0006, F-0007, F-0008, F-0009). Contradicted: 1. Unverifiable: 0.
+
+Contradicted: F-0010. `frontend/package.json` has 11 entries under `dependencies`, not 15. The count of 15 only works if you add the 4 `devDependencies`. The package name, scripts and `@angular/core ^17.3.0` are correct.
+
+For F-0006, I could not check the commit hash `08c07dfce2` with git. I relied on your brief saying the product code is identical to it. The branch name and the count of 62 files do match what I read. I read the file count from directory listings and excluded the `.angular` cache, so I did not confirm tracked status with `git ls-files`.
+
+Verdicts are in `sdlc-docs/knowledge/discovery/verdicts/discovery-001-test.jsonl`. I did not run `discovery check`.
+
+--stderr--
+[tool] Reading facts.jsonl:1, validation-commands.json:1
+[tool] status: Completed
+[tool] Reading listing backend, listing frontend, pom.xml:1, package.json:1
+[tool] status: Completed
+[tool] Reading HEAD:1
+[tool] status: Completed
+[tool] Creating discovery-001-test.jsonl
+[tool] status: Completed
