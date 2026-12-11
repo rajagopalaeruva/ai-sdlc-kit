@@ -1,4 +1,6 @@
-# Session brief (2026-12-09). Read this first in a new session.
+# SUPERSEDED on 2026-12-10. Do not read this file to resume. Read `handoff/FRAMEWORK-STATE.md` or `handoff/PRODUCT-STATE.md`. A copy is in `archive/`.
+
+# Session brief (2026-12-09). History only.
 
 **Latest state and what to do next: see the last two sections (State after S2, Next session: start here). Older sections are history.**
 
