@@ -13,7 +13,7 @@ Updated: 2026-12-10 (re-plan). Plan: `../PLAN.md`.
 - feature-003 (job status change, branch `demo/job-status-change`, PR #1 merged on origin) was a rehearsal. Its findings are in the framework catalogue (73 ids).
 
 ## Next
-1. Wait for the owner to tag the framework (`fw-run1`) and for `RUN-PLAN-1.md`.
+1. `RUN-PLAN-1.md` is READY and tag `fw-run2` exists (on `faa45f6`). Read the plan, then create `demo/sla-tracking` with `git switch -c demo/sla-tracking fw-run2` in `ServiceForge/`.
 2. Start from the product session checks: `git status`, `git log -1`, `python ai-sdlc/scripts/pipeline.py guard-selftest`, `python ai-sdlc/scripts/aisdlc.py init --check`.
 3. Run the scenario in the run plan. Record each finding in `FINDINGS-1.md` as it happens.
 
