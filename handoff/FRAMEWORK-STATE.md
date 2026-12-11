@@ -16,13 +16,13 @@ Updated: 2026-12-10 (re-plan). Plan: `../PLAN.md`.
 ## Next (stop for owner approval between steps)
 1. (Done 2026-12-10: merged. Tag deferred to after the loop 1 fixes.) The product session must not start before that tag. Do the framework work on a new branch from `main` (name to agree with the owner), not on `main`.
 2. Check that a kit-opened session can edit `ServiceForge/ai-sdlc` and how protected files are changed (owner edits in `%TEMP%\kadr006-owner-edits.md`: `resolver.py` DEFAULT_PROTECTED, `guard_selftest.py`, `.githooks/pre-push`).
-3. Flow 1 fixes: delivery stage KADR-003 (WF-1, WF-5), spec change and rework cap KADR-007 (group 5), `metrics.md` writer (ST-6), group 4 finish.
+3. Flow 1 fixes: delivery stage KADR-003 (WF-1, WF-5), spec change and rework cap KADR-007 (group 5), `metrics.md` writer (ST-6), and the KADR-006 close-out (apply the owner edits, guard-selftest, the two remaining KADR-006 tests, known-limits note, evidence GD-3 marked done). GD-8 and the other GD-3 review leftovers are deferred (PLAN section 5), including the KADR-006 WARN wording change, so that OK is not needed now.
 4. Write `RUN-PLAN-1.md` (skeleton exists) for the feature scenario.
 
 ## Blocked or waiting for the owner
-- Name of the loop 1 working branch (step 1).
-- Whether the product session may write `handoff/` from `ServiceForge/` (test needed, see PRODUCT-STATE).
-- KADR-006 wording change (WARN text) needs the owner's OK because KADR-006 is accepted.
+- Name of the loop 1 working branch (step 1). Suggested: `framework/loop1-flow1`.
+- Product session write access to `handoff/` is a test to run in a product session, not an owner decision (see PRODUCT-STATE).
+- KADR-006 WARN wording change is deferred. It needs the owner's OK when taken up, because KADR-006 is accepted.
 
 ## Deferred
 See `../PLAN.md` section 5.

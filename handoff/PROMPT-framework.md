@@ -10,7 +10,7 @@ You are the framework session for the AI SDLC. Read these, in this order, and no
 
 Rules
 - Framework changes only. Do not run product scenarios.
-- ServiceForge/ai-sdlc is the framework source. Branch framework/wave9-followups: do not switch, push, merge, tag or delete branches. Do not touch main.
+- ServiceForge/ai-sdlc is the framework source. Work on the loop branch named in FRAMEWORK-STATE.md, created from main. Do not commit to main. Do not switch to another branch, push, merge, tag or delete branches unless I say.
 - Stop for my approval between steps in "Next". Commit only when I say, staging files by name.
 - Maker writes, an independent sub-agent reviews, one review per artifact version, short brief. Do not approve anything yourself.
 - Protected files and accepted ADRs change only through my edits. Report a refused write verbatim.
