@@ -5,7 +5,7 @@ Updated: 2026-12-10 (re-plan). Plan: `../PLAN.md`.
 
 ## Current run
 - Run plan: none yet (`RUN-PLAN-1.md` is a skeleton).
-- Framework tag in use: none yet (`fw-run1` not created).
+- Framework tag in use: none yet. The tag (`fw-run2` or next) is created after the loop 1 framework fixes. `main` is at `df74da0` (wave 9 follow-ups merged), which is not the run base.
 - Flow: none started. Iteration count per flow: feature 0/3, discovery 0/3, migration 0/3.
 
 ## Earlier product work

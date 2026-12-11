@@ -5,7 +5,8 @@ Updated: 2026-12-10 (re-plan). Plan: `../PLAN.md`.
 
 ## Where things are
 - Framework source: `ServiceForge/ai-sdlc/` (own repo `ServiceForge/`). Kit repo: `ai-sdlc-kit/` (stage scripts, drafts, reviews, handoff).
-- ServiceForge branch `framework/wave9-followups`, HEAD `df74da0`, 10 commits ahead of local `main` (`cae1c8c`). Local `main` is 1 ahead of `origin/main` (`c14e887`). Nothing pushed. Tree was clean at the last check.
+- ServiceForge: `framework/wave9-followups` was fast-forward merged into local `main` on 2026-12-10. `main` is at `df74da0`, 11 commits ahead of `origin/main` (`c14e887`). Nothing pushed. Tree clean. The branch still exists. `main` is checked out.
+- Owner decision 2026-12-10: no `fw-run1` tag. Tag `fw-run2` (or the next name) after the loop 1 fixes, and the product session runs flow 1 on that tag.
 - Catalogue of framework problems (73 ids, decisions, probes, review tables): `ServiceForge/ai-sdlc/docs/evidence/wave9-rehearsal-1-framework-problems.md`.
 
 ## Done
@@ -13,13 +14,13 @@ Updated: 2026-12-10 (re-plan). Plan: `../PLAN.md`.
 - Wave 9 follow-ups committed: GD-1 (`adr_guard.py`), GD-2, GD-3 (`push.py`, KADR-006 accepted), TL-1 (`.gitignore`), OP-3 (cost lessons recorded).
 
 ## Next (stop for owner approval between steps)
-1. Owner decides: merge `framework/wave9-followups` to `main`, tag `fw-run1`. Until then the product session must not start.
+1. (Done 2026-12-10: merged. Tag deferred to after the loop 1 fixes.) The product session must not start before that tag. Do the framework work on a new branch from `main` (name to agree with the owner), not on `main`.
 2. Check that a kit-opened session can edit `ServiceForge/ai-sdlc` and how protected files are changed (owner edits in `%TEMP%\kadr006-owner-edits.md`: `resolver.py` DEFAULT_PROTECTED, `guard_selftest.py`, `.githooks/pre-push`).
 3. Flow 1 fixes: delivery stage KADR-003 (WF-1, WF-5), spec change and rework cap KADR-007 (group 5), `metrics.md` writer (ST-6), group 4 finish.
 4. Write `RUN-PLAN-1.md` (skeleton exists) for the feature scenario.
 
 ## Blocked or waiting for the owner
-- Merge and tag decision (step 1).
+- Name of the loop 1 working branch (step 1).
 - Whether the product session may write `handoff/` from `ServiceForge/` (test needed, see PRODUCT-STATE).
 - KADR-006 wording change (WARN text) needs the owner's OK because KADR-006 is accepted.
 
