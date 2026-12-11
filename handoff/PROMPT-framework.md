@@ -17,6 +17,10 @@ Rules
 - Cost: no polling loops, run long commands detached and read the result once (at most 3 no-wait checks), no Start-Sleep, edit with str_replace, read with offset and limit, targeted tests first, full suite once before a commit.
 - Never use port 8080.
 
-At the end of the session update handoff/FRAMEWORK-STATE.md (done, next, blocked) and, if the product is to run next, write or update handoff/RUN-PLAN-<n>.md.
+State discipline (the chat may close at any time)
+- Update handoff/FRAMEWORK-STATE.md (done, next, blocked) after each step I approve and after each commit, not only at the end.
+- When I give a decision in chat, record it in FRAMEWORK-STATE.md in the same turn.
+- After about 60 tool calls, or when a loop ends, write the state and tell me to open a new chat.
+- If the product is to run next, write or update handoff/RUN-PLAN-<n>.md.
 First reply: the current state in 5 lines and the first step in "Next". Wait for my go.
 ```

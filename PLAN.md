@@ -71,6 +71,7 @@ The final claim for goals 6, 7 and 10 is "designed and partly implemented", not 
 ## 6. Working rules (cost and safety)
 
 - Each tool call re-reads the chat. Keep chats short: one committed group or one loop, then a new chat from the state file.
+- A chat can close at any time. Update the state file after each approved step, commit or stage gate, record chat decisions in it in the same turn, and write each finding when it happens. After about 60 tool calls or at the end of a loop, write the state and open a new chat.
 - No polling loops. Start long runs detached with output to a file, read the result once, at most 3 no-wait checks. No `Start-Sleep` (the IDE shell cuts waits of 2 s or more).
 - Full suite: `python -m unittest discover -s ai-sdlc/scripts/tests` (~150 s), once before a commit. Targeted classes first.
 - Edit with `str_replace`, not PowerShell string replacement. Read with offset and limit.
