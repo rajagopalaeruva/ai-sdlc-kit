@@ -9,9 +9,9 @@ One unified AI SDLC with three workflows, and one scenario run for each:
 
 | # | Workflow | Scenario | Definition status |
 |---|---|---|---|
-| 1 | New feature | SLA tracking (owner may pick another small feature) | `feature.yaml` 0.3.0, no delivery stage yet |
-| 2 | Brownfield discovery | ServiceForge | `discovery.yaml` 0.2.0, `discovery-001` done once |
-| 3 | Modernization | Java 17 to Java 21 only | `migration.yaml` 0.1.0 draft, no stage guides |
+| 1 | New feature | run 1 SLA tracking (feature-004), run 2 work order list filter (feature-005), run 3 paging of technician jobs (planned) | `feature.yaml` 0.5.0 (delivery stages, `findings:` key) |
+| 2 | Brownfield discovery | ServiceForge | `discovery.yaml` 0.3.0, `discovery-001` done once before this plan |
+| 3 | Modernization | Java 17 to Java 21 only | `migration.yaml` 0.2.0 draft: stages assessment, poc, transformation, validation, delivery, cutover; guides only for the 3 delivery stages |
 
 Done means: each flow completes its scenario with gates and evidence, and the known gaps are recorded. It does not mean zero findings.
 
@@ -33,6 +33,19 @@ Stop rules (product session): stop on a guard bypass, lost or corrupted state, a
 Client: Kiro IDE for both. Before the first product run, run `guard-selftest` from an IDE chat to confirm the guards fire there. If the IDE fails that, or cannot call checker sub-agents, switch to kiro-cli and record it.
 
 ## 3. Order of work
+
+Update 2026-12-13: "loop" now means a framework-fix loop inside one flow (at most 3 per flow), not one flow. Each flow is: run, findings, fix loop, new tag, next run.
+
+| Flow | Runs | Fix loops | Status (2026-12-13) |
+|---|---|---|---|
+| 1 feature | run 1 `fw-run2`/feature-004, run 2 `fw-run3`/feature-005 (PR #3 open) | loop 1 done (`fw-run3`); loop 2 in progress: A1 to A3 committed `ca10312`; A4, A5, B and the pulled-in deferred items F1-2, F2-14, F2-13 pending | then tag, RUN-PLAN-3, run 3 (paging of `GET /api/technicians/{id}/jobs`). Loop 3 is the last; after run 3 move to flow 2 even if P2/P3 findings remain (time-box) |
+| 2 discovery | none in this plan | none | not started; plan retrieval logging and `audit.md` as a memory source into this flow |
+| 3 migration | none | none | not started: framework writes the thin `migration.yaml` and stage guides first |
+| final pass | | | not started |
+
+Rule for deferred items: pull one in when the next flow exercises it or a goal's "done" claim depends on it; otherwise it stays deferred.
+
+The numbered list below is the original order (kept for history; items 3 and 4 are now flows 2 and 3):
 
 1. **Loop 0, settle the base.** Owner decides the merge of `framework/wave9-followups` into `main` (nothing pushed) and tags the result `fw-run1`. Framework session checks that it can edit `ServiceForge/ai-sdlc` from the kit session and how protected files are changed (owner-run script path).
 2. **Loop 1, flow 1 (feature).** Framework: delivery stage (KADR-003, WF-1, WF-5), spec change and rework cap 2 per target stage (KADR-007, group 5), `metrics.md` writer (ST-6), finish group 4 guards. Product: run the feature scenario. One memory-retrieval check.
@@ -61,7 +74,9 @@ The final claim for goals 6, 7 and 10 is "designed and partly implemented", not 
 
 ## 5. Deferred list (single place)
 
-- P1 group 2+6 (approval fields, `artifacts` hashes) and group 3 (agent limits): only if a run hits them.
+- P1 group 2+6 (approval fields, `artifacts` hashes) and group 3 (agent limits): only if a run hits them. Note: since F1-13 no command writes `artifacts`; only the 7 older imported or migrated workflows have entries, so "changed after approval" is checked for those only. Decide before the final pass whether that claim is needed.
+- Pulled into feature fix loop 2 (owner, 2026-12-13): F1-2 (architect memory search tool), F2-14 (`status` wrong phase at `test`), F2-13 (traceability counts IDs after the spec evidence section, lists waivers twice).
+- Still deferred from FINDINGS-2: F2-1 (run plan premise, a process rule in A4), F2-3, F1-1, F1-7, F1-8, `gh` guard rule and PR-from-flow (owner edits).
 - GD-8 and the GD-3 leftovers (guard hardening). KADR-006 text change needs the owner's OK.
 - P2 and P3 findings in the evidence file, unless a run is blocked.
 - ADR-010 Copilot guard. A2A between agents. Bug and tech-debt workflows.
