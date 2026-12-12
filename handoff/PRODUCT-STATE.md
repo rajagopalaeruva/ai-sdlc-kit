@@ -55,10 +55,9 @@ Updated: 2026-12-10 (re-plan). Plan: `../PLAN.md`.
 - feature-003 (job status change, branch `demo/job-status-change`, PR #1 merged on origin) was a rehearsal. Its findings are in the framework catalogue (73 ids).
 
 ## Next
-1. `RUN-PLAN-1.md` is READY and tag `fw-run2` exists (on `faa45f6`). Read the plan, then create `demo/sla-tracking` with `git switch -c demo/sla-tracking fw-run2` in `ServiceForge/`.
-2. Start from the product session checks: `git status`, `git log -1`, `python ai-sdlc/scripts/pipeline.py guard-selftest`, `python ai-sdlc/scripts/aisdlc.py init --check`.
-3. Run the scenario in the run plan. Record each finding in `FINDINGS-1.md` as it happens.
-
+1. Run 2 (feature flow, work order list filter): read `RUN-PLAN-2.md` (status READY). Run 1 is closed: see `FINDINGS-1.md`.
+2. Create the branch with `git switch -c demo/wo-list-filter fw-run3` in `ServiceForge/`, then run the session start checks and the push-range start check from the plan. Record the results here.
+3. Run the scenario. Record each finding in `FINDINGS-2.md` as it happens. The owner runs both pushes; the product session never pushes or merges.
 ## Open questions
 - Can the product session write to `ai-sdlc-kit/handoff/` (outside the ServiceForge repo) with the guards on? If not, use `ServiceForge/sdlc-docs/state/handoff/` and the framework session copies it.
 - Do the guards fire the same in the IDE as in kiro-cli? Run `guard-selftest` from an IDE chat first.
