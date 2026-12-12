@@ -27,4 +27,4 @@ Run these before `stage-start requirements`, on the feature branch cut from `fw-
 
 ## Owner decisions
 - 2026-12-12: `<base>` = `framework/loop1-flow1` (Option A). The step 3 WARN is fixed in a new commit before the tag goes on the final commit. Text of these two sections approved.
-- Publish results (step 6): written by the owner at publish time.
+- Publish results (step 6, 2026-12-12, checked by the framework session after the owner pushed): `git ls-remote` shows `refs/tags/fw-run3` (annotated, `cbe4d5a`) peeling to `1e95da3`, and `refs/heads/framework/loop1-flow1` at `1e95da3`. `git symbolic-ref refs/remotes/origin/HEAD` prints `refs/remotes/origin/framework/loop1-flow1`. `git rev-list --count origin/framework/loop1-flow1..fw-run3` is 0. Local tree clean. Step 3 WARN: fixed by `1e95da3` for the current file; the strict scan on `origin/main..HEAD` still shows the reviewed "Allow file changed" WARN (allow entry from `f74285d`, kept by the owner; the path in the older commit `4ebd31b` stays hidden by it).

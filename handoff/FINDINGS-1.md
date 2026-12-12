@@ -30,16 +30,16 @@ Severity: P1 blocks a demonstration, P2 causes manual work, P3 is cosmetic.
 ## Framework session triage (filled in by the framework session)
 | Id | Decision (fix now / defer / not a bug) | Fix reference | Tag that includes it |
 |---|---|---|---|
-| F1-9 | fix now, step A (owner option 1) | optional 11th plan column `Stage`; `state check` counts a task once its stage is done; Withdrawn ignored | `fw-run3` (planned, `627ecd4`) |
-| F1-3, F1-4, F1-5 | fix now, step A | checkpoint advances per stage-start; spec-change clears notes of reset stages | `fw-run3` (planned, `627ecd4`) |
-| F1-10 | fix now, step A; raised to P2 (stage-start did not enforce any stage order) | `stage-start` refuses while an earlier stage is not done/skipped; migrate-workflow hint; orchestration.md review entry gate | `fw-run3` (planned, `627ecd4`) |
-| F1-11 | fix now, step B | run plan: publish framework tag/branch first; clean push range | `fw-run3` (planned; text in `RUN-PLAN-2.md`, kit repo) |
-| F1-6 | fix now, step B | reviewer check: existing tests that pin the response shape (plan and design-review) | `fw-run3` (planned, `951f4f5`) |
-| F1-13 | fix now, step B | default: drop `artifacts` (owner to confirm vs a `state artifact` command) | `fw-run3` (planned, `951f4f5`) |
-| F1-12 | decide, step B | skip needs a reason from the criteria in the skip note | `fw-run3` (planned, `951f4f5`) |
-| time metric | decide, step B | elapsed since last restart, not first start | `fw-run3` (planned, `951f4f5`; both values printed) |
-| gate card | new item, after step B | design note, review, owner approval first | `fw-run3` (planned, `570b501`) |
-| usage hook | new item, owner decision | `pipeline.py usage-log` plus Stop hook, per-stage credits | `fw-run3` (planned, `2917f3d`) |
+| F1-9 | fix now, step A (owner option 1) | optional 11th plan column `Stage`; `state check` counts a task once its stage is done; Withdrawn ignored | `fw-run3` (published 2026-12-12, `627ecd4`) |
+| F1-3, F1-4, F1-5 | fix now, step A | checkpoint advances per stage-start; spec-change clears notes of reset stages | `fw-run3` (published 2026-12-12, `627ecd4`) |
+| F1-10 | fix now, step A; raised to P2 (stage-start did not enforce any stage order) | `stage-start` refuses while an earlier stage is not done/skipped; migrate-workflow hint; orchestration.md review entry gate | `fw-run3` (published 2026-12-12, `627ecd4`) |
+| F1-11 | fix now, step B | run plan: publish framework tag/branch first; clean push range | `fw-run3` (published 2026-12-12; text in `RUN-PLAN-2.md`, kit repo) |
+| F1-6 | fix now, step B | reviewer check: existing tests that pin the response shape (plan and design-review) | `fw-run3` (published 2026-12-12, `951f4f5`) |
+| F1-13 | fix now, step B | default: drop `artifacts` (owner to confirm vs a `state artifact` command) | `fw-run3` (published 2026-12-12, `951f4f5`) |
+| F1-12 | decide, step B | skip needs a reason from the criteria in the skip note | `fw-run3` (published 2026-12-12, `951f4f5`) |
+| time metric | decide, step B | elapsed since last restart, not first start | `fw-run3` (published 2026-12-12, `951f4f5`; both values printed) |
+| gate card | new item, after step B | design note, review, owner approval first | `fw-run3` (published 2026-12-12, `570b501`) |
+| usage hook | new item, owner decision | `pipeline.py usage-log` plus Stop hook, per-stage credits | `fw-run3` (published 2026-12-12, `2917f3d`) |
 | F1-1, F1-2, F1-7, F1-8 | defer / product change | F1-1 and F1-7 are product fixes; F1-2 recheck in run 2; F1-8 watch | n/a |
-| one re-check per version, checks run by script | with gate card | `card`, `card-review` (advisory re-check limit) | `fw-run3` (planned, `570b501`) |
+| one re-check per version, checks run by script | with gate card | `card`, `card-review` (advisory re-check limit) | `fw-run3` (published 2026-12-12, `570b501`) |
 | selective redo after spec change | defer to loop 2 | | not yet |
