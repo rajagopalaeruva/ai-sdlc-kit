@@ -46,18 +46,18 @@ Updated: 2026-12-10 (re-plan). Plan: `../PLAN.md`.
 - PUSH done (chat 8): owner pushed `demo/sla-tracking`; ls-remote = HEAD = 79596db. `push-review` stage-done, metrics written. `pull-request` stage-start, gate checks ok (also metrics.md modified, goes into R2). PR title and body shown; OWNER APPROVED the PR text ("approve", 2026-12-11, recorded by the assistant on the owner's instruction, Rajagopal Aeruva). Base = `framework/loop1-flow1` (origin/HEAD unset). Awaiting: owner runs `gh pr create` and gives the URL; then `state delivery --base framework/loop1-flow1 --pr-status opened --pr-url <url>`, stage-done, approve, metrics, audit entries for commit/push-review/pull-request, R2 (state.json, state.md, audit.md, metrics.md), push-review agent on `origin/demo/sla-tracking..HEAD`, owner pushes R2, owner merges. Then final decision at top of FINDINGS-1.md. Next F1 id: F1-12.
 - RUN 1 COMPLETE (chat 8, 2026-12-11): PR #2 opened by owner (`https://github.com/rajagopalaeruva/ServiceForge/pull/2`, base `framework/loop1-flow1`, head `demo/sla-tracking`); `state delivery` recorded, `pull-request` done and approved, feature-004 status `done`; audit entries for commit, push-review, pull-request written; R2 `faa92c3` committed (owner approved) and pushed by owner, `ls-remote` = HEAD. Decision written at top of FINDINGS-1.md: continue; `state check` still red (F1-9). Remaining human action: review and merge PR #2 (agents never merge; DL-6: `git fetch` and compare base before a local merge). Findings F1-1..F1-11; next F1 id F1-12. Local state: `.pushscan-allow` entry committed on `framework/loop1-flow1` (f74285d) only; `demo/sla-tracking` still lacks it (harmless, three-dot PR diff). Carried reviews: CR-1..CR-6 (plan section 8), plus those listed earlier. Chat 8 ended at ~58 calls: open a new chat for anything further.
 - Handoff write to `ai-sdlc-kit/handoff/` works (this edit).
-- Run plan: `RUN-PLAN-1.md` (READY).
-- Framework tag in use: none yet. The tag (`fw-run2` or next) is created after the loop 1 framework fixes. `main` is at `df74da0` (wave 9 follow-ups merged), which is not the run base.
-- Flow: none started. Iteration count per flow: feature 0/3, discovery 0/3, migration 0/3.
+- Run plan: `RUN-PLAN-3.md` (run 3). Older plans: `RUN-PLAN-1.md`, `RUN-PLAN-2.md`.
+- Framework tag in use: `fw-run4` on `ee4e97c` (created locally 2026-12-13; the owner publishes it). `main` is not the run base.
+- Flow: feature. Loops used: 2 of 3. Run 3 not started.
 
 ## Earlier product work
 - feature-001, feature-002, bug-001 to bug-004, discovery-001 done.
 - feature-003 (job status change, branch `demo/job-status-change`, PR #1 merged on origin) was a rehearsal. Its findings are in the framework catalogue (73 ids).
 
 ## Next
-1. Run 2 (feature flow, work order list filter): read `RUN-PLAN-2.md` (status READY). Run 1 is closed: see `FINDINGS-1.md`.
-2. Create the branch with `git switch -c demo/wo-list-filter fw-run3` in `ServiceForge/`, then run the session start checks and the push-range start check from the plan. Record the results here.
-3. Run the scenario. Record each finding in `FINDINGS-2.md` as it happens. The owner runs both pushes; the product session never pushes or merges.
+1. Run 3 (feature flow, paging for technician jobs): read `RUN-PLAN-3.md` (status READY once the owner has published `fw-run4`; it also needs `RUN-PLAN-2.md` for the sections it reuses). Runs 1 and 2 are closed: see `FINDINGS-1.md` and `FINDINGS-2.md`. Run 2 history stays in this file (above); add run 3 under a new heading "Run 3".
+2. Create the branch with `git switch -c demo/tech-jobs-paging fw-run4` in `ServiceForge/`, then run the session start checks and the push-range start check from the plan (with the rename table). Record the results here.
+3. Run the scenario. Record each finding in `FINDINGS-3.md` as it happens. The owner runs every push; the product session never pushes or merges.
 ## Open questions
 - Can the product session write to `ai-sdlc-kit/handoff/` (outside the ServiceForge repo) with the guards on? If not, use `ServiceForge/sdlc-docs/state/handoff/` and the framework session copies it.
 - Do the guards fire the same in the IDE as in kiro-cli? Run `guard-selftest` from an IDE chat first.
