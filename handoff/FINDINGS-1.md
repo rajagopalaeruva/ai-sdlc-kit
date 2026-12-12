@@ -43,3 +43,5 @@ Severity: P1 blocks a demonstration, P2 causes manual work, P3 is cosmetic.
 | F1-1, F1-2, F1-7, F1-8 | defer / product change | F1-1 and F1-7 are product fixes; F1-2 recheck in run 2; F1-8 watch | n/a |
 | one re-check per version, checks run by script | with gate card | `card`, `card-review` (advisory re-check limit) | `fw-run3` (published 2026-12-12, `570b501`) |
 | selective redo after spec change | defer to loop 2 | | not yet |
+| PR created by the flow (owner decision 2026-12-12) | defer to loop 2 | draft PR after R2 at the push-review gate, base from `origin/HEAD`, `gh pr create --draft` after approval, merge stays manual; needs a `gh` guard rule (ADR-008, owner edit), design note, one review | not yet |
+| PR #2 (owner decision 2026-12-12) | no merge now | base `framework/loop1-flow1` stays framework-only; review, then close; keep `demo/sla-tracking` | n/a |
