@@ -9,8 +9,8 @@ One unified AI SDLC with three workflows, and one scenario run for each:
 
 | # | Workflow | Scenario | Definition status |
 |---|---|---|---|
-| 1 | New feature | run 1 SLA tracking (feature-004), run 2 work order list filter (feature-005), run 3 paging of technician jobs (planned) | `feature.yaml` 0.5.0 (delivery stages, `findings:` key) |
-| 2 | Brownfield discovery | ServiceForge | `discovery.yaml` 0.3.0, `discovery-001` done once before this plan |
+| 1 | New feature | run 1 SLA tracking (feature-004), run 2 work order list filter (feature-005), run 3 paging of technician jobs (feature-006, done) | `feature.yaml` 0.5.0 (delivery stages, `findings:` key) |
+| 2 | Brownfield discovery | ServiceForge: `discovery-001` done once before this plan; run 4 = `discovery-002` rescan after a one-file change (`handoff/RUN-PLAN-4.md`) | `discovery.yaml` 0.3.0 |
 | 3 | Modernization | Java 17 to Java 21 only | `migration.yaml` 0.2.0 draft: stages assessment, poc, transformation, validation, delivery, cutover; guides only for the 3 delivery stages |
 
 Done means: each flow completes its scenario with gates and evidence, and the known gaps are recorded. It does not mean zero findings.
@@ -38,8 +38,8 @@ Update 2026-12-13: "loop" now means a framework-fix loop inside one flow (at mos
 
 | Flow | Runs | Fix loops | Status (2026-12-13) |
 |---|---|---|---|
-| 1 feature | run 1 `fw-run2`/feature-004, run 2 `fw-run3`/feature-005 (PR #3 open) | loop 1 done (`fw-run3`); loop 2 in progress: A1 to A3 committed `ca10312`; A4, A5, B and the pulled-in deferred items F1-2, F2-14, F2-13 pending | then tag, RUN-PLAN-3, run 3 (paging of `GET /api/technicians/{id}/jobs`). Loop 3 is the last; after run 3 move to flow 2 even if P2/P3 findings remain (time-box) |
-| 2 discovery | none in this plan | none | not started; plan retrieval logging and `audit.md` as a memory source into this flow |
+| 1 feature | run 1 `fw-run2`/feature-004 (PR #2), run 2 `fw-run3`/feature-005 (PR #3), run 3 `fw-run4`/feature-006 (PR #4); owner reviews and closes the PRs without merging, main integration after the final pass | loops 1 and 2 done (`fw-run3`, `fw-run4`); no loop 3 (owner, 2026-12-14); F3-19 and F3-20 fixed in `fw-run5` (`9f22eff`); F3-13, F3-16, F3-17, F3-18 stay deferred | done (time-box: moved to flow 2 with P2/P3 findings open) |
+| 2 discovery | none yet; `RUN-PLAN-4.md` DRAFT 1 reviewed once | fix loop 1 of flow 2 in progress: round 1 (F4-1 `impact --to`, F4-2 refresh keeps ids, F4-3 verdict name, guide paragraph, retrieval logging), round 2 (`audit-log` memory kind), tag `fw-run6` | work items not built; then RUN-PLAN-4 READY and run 4 |
 | 3 migration | none | none | not started: framework writes the thin `migration.yaml` and stage guides first |
 | final pass | | | not started |
 

@@ -1,0 +1,83 @@
+# Run plan 4: discovery flow, ServiceForge (DRAFT 1)
+Written by: framework session. Read by: product session. Status: DRAFT 1, not reviewed, not approved. Base: `RUN-PLAN-3.md` (which overrides `RUN-PLAN-2.md` for git steps). Sections not repeated here are taken from RUN-PLAN-3, and through it from RUN-PLAN-2 (Commands, Stop rules, "Publish before the run", "Push-range start check", "Git state" roles), with the rename table and git rules below. The guard blocks every `git push`, including `--dry-run`, and `git commit` is ask-tier: the product session never runs a push command, the owner runs every push and confirms every commit prompt.
+
+## Rename table (apply to reused RUN-PLAN-2/3 sections)
+| RUN-PLAN-3 says | Run 4 uses |
+|---|---|
+| tag `fw-run4` / `fw-run3` | tag `fw-run6` (created by the framework session, published by the owner) |
+| feature 006, `tech-jobs-paging`, `feature-006`, `traceability --feature 6` | `discovery-002`, `rescan`; no traceability, no feature number |
+| branch `demo/tech-jobs-paging` | `demo/discovery-rescan` |
+| `FINDINGS-3.md`, ids `F3-n` | `FINDINGS-4.md`, ids `F4-n` |
+| workflow `feature.yaml` 0.5.0, 12 stages, `pull-request` stage | `discovery.yaml` 0.3.0, 9 stages, no pull request (KADR-003) |
+| "loops used: 2 of 3" | flow 2 is its own count: fix loop 1 of flow 2 = the work items below |
+| `PRODUCT-STATE.md` overwritten for run 3 | overwritten for run 4; run 3 text kept under a "Run 3" heading |
+Start checks add `python ai-sdlc/scripts/aisdlc.py stages --check` and `init --check`.
+
+## Premise check (checked against the code on 2026-12-14, ServiceForge `framework/loop1-flow1` at `9f22eff`, tag `fw-run5`)
+Rule: every file, command and behaviour the plan names was read or run. "Scratch" means a clone or temp root, nothing in ServiceForge was changed.
+| Premise | Evidence | Result |
+|---|---|---|
+| `discovery.yaml` 0.3.0 has 9 stages; only `baseline-approval` and `commit` have `approval: true` | `ai-sdlc/workflows/discovery.yaml`: `repository-discovery`, `code-analysis`, `architecture-runtime`, `build-test-deploy`, `debt-risk`, `validation`, `baseline-approval`, `commit`, `push-review` | true |
+| `state init discovery`, `state audit` and `state metrics` work for a discovery workflow | scratch root: `state init discovery 2 --slug rescan` created `discovery-002/` (`state.json`, `state.md`); `state audit` created `audit.md`; `state metrics` created `metrics.md`. `ai-sdlc/scripts/aisdlc_lib/state.py:21` `STATE_TYPES` includes `discovery` | true |
+| `discovery-001` has `audit.md` and `metrics.md` | folder has `reviews/`, `state.json`, `state.md` and no `audit.md` or `metrics.md`; `state.json` says workflow version `0.2.0`, yaml is `0.3.0` | false: this is the gap the plan fills. `discovery-001` stays as it is |
+| No stage guide or orchestrator text tells the orchestrator to write audit or metrics for discovery | grep `state audit\|state metrics\|audit.md\|metrics.md` in `ai-sdlc/stages/discovery/*.md`: no hit. `orchestrator-agent.md:89-93` (Discovery workflow) names `scan`, `check`, `run-commands`, `status`, validator call, approvals, refresh, and nothing on audit or metrics. The generic bullet at `orchestrator-agent.md:86` covers audit and metrics for every workflow | partly: the generic rule applies, the discovery section does not repeat it. Check in the run that the orchestrator follows it |
+| The ledger is clean at the start | `discovery check` prints `DISCOVERY OK`; `discovery status`: 199 facts (Human Approved 3, Validated 170, Inferred 4, Unknown 18, Superseded 4); `discovery-version.json`: version 1, commit `cd1f34f`, workflow `discovery-001` | true |
+| Selective rediscovery: `discovery impact --since <commit>` works | `aisdlc.py:695` calls `dc.impact(root, args.since, args.to, args.threshold)`; `--to` is created at `aisdlc.py:814` with default None, so `impact` without `--to` raises `TypeError` in `re.match` (`discovery.py:619`). With `--to HEAD` it works | FALSE without `--to` (finding F4-1, fix is one line: `args.to or "HEAD"`) |
+| `impact` on a one-file change reports only the facts of that file | scratch clone, one line appended to `backend/.../controller/TechnicianController.java`, committed, `impact --since HEAD~1 --to HEAD`: changed files 1, stale facts 16 (ratio 0.091), 20 documents to update, advice `selective rediscovery`, no `full_triggers`, memory records none | works, but "one file" gives 16 facts and 20 documents because facts cited at folder level count (`discovery.py:642`, `hit` includes folders). Expect these numbers, not "1 fact" |
+| `discovery scan --refresh` re-scans after a change | same scratch clone: `scan --refresh` stops with "scan facts ['F-0008', 'F-0009', 'F-0010'] are used by derived_from of other facts; restate those first" (`discovery.py:595`). The ledger has 5 scan facts, 11 facts have `derived_from` pointing at scan facts | FALSE for this ledger (finding F4-2): a re-scan cannot run, and `scan_into_ledger` (`discovery.py:583`) replaces all scan facts, there is no per-file scan |
+| The validator-agent was called live by the orchestrator | `validator-agent.md:48` says verdict files are named `<yyyy-mm-dd>-<n>.jsonl`; `discovery-001` verdicts are `discovery-001-1.jsonl` to `-5.jsonl` (180 lines, all `"by": "validator-agent"`). `ai-sdlc/docs/evidence/s4b-notes.md:3`: "a live check that the orchestrator calls `validator-agent`" was not done in S4b. `discovery-001` has no `audit.md`, so no record of how the call was made | unproven; file naming differs from the agent text (finding F4-3, minor) |
+| Memory source kinds can read `audit.md` | `ai-sdlc/tools/memory_pipeline/src/extract.mjs:289` `KINDS = { "decision-log", "adr-index", rule, "bug-dir" }`; unknown kind throws at `:297`. `sdlc-docs/memory/config/extract-sources.json` lists only feature-001 and feature-002 decision logs, ADR indexes, two rules and bug dirs | false: a new kind is code, not config |
+| Memory retrieval is logged | `ai-sdlc/tools/memory_pipeline/src/core.mjs:22` `retrieve(store, opts)`; `src/cli.mjs:82` calls it and prints; the only log file is `sync.log` (`config.mjs:33`, written at `sync-run.mjs:19`) | false: no retrieval log exists |
+| Usage log covers a discovery workflow | `usage_log.py` `stage_windows` reads every `state.json` under `workflows/` with no type filter; hook `.kiro/hooks/usage-log.json` exists; F3-20 fixed in `9f22eff` | true (the run checks it) |
+Still unchecked (the product session confirms at start): `state card` and `state card-review` on a discovery stage (discovery checkers write `reviews/<stage>.md`); that `mvn` and `npm` run in the IDE for `run-commands`; that the Stop hook `usage-log` is enabled in the IDE.
+
+## Work before the run (framework session; each needs the owner's approval, then one review)
+These come from the premise table and are not part of the product run. Without them four items of the run cannot pass.
+1. F4-1: `impact` default `--to` (one line plus a test).
+2. F4-2: re-scan after a change. Options for the owner: (a) `scan --refresh` keeps the ids of unchanged scan facts and rewrites only the changed ones, so `derived_from` stays valid; (b) `scan --refresh` re-points `derived_from` through `superseded_by` and reports which facts to restate. Recommendation: (a), because the ids stay stable and no maker has to restate anything for an unchanged file.
+3. Retrieval logging (design note first): `query` appends one JSON line per call to `sdlc-docs/memory/retrieval.log` (add `sdlc-docs/memory/retrieval.log` to `.gitignore`): time, caller, number of ids returned, ids, estimated tokens, skipped ids. No query text and no record text, so it holds numbers and ids only.
+4. `audit.md` as a memory source (design note first): a new kind `audit-log` in `extract.mjs`. Open question for the owner: `audit.md` holds the human's raw words. Extract only the stage, the timestamp and the `AI Response` line, or the raw words as well? Recommendation: stage, timestamp and response only.
+5. F4-3: align the verdict file name in `validator-agent.md` with what the run writes.
+6. A short paragraph in `orchestrator-agent.md` Discovery workflow: audit and metrics per stage, with the gate order.
+
+## Inputs
+- Tag (proposed): `fw-run6` after the work above; if the owner skips it, `fw-run5`. The product session checks `git describe --tags`.
+- Scenario (owner agreed 2026-12-14): `discovery-002`, slug `rescan`, branch `demo/discovery-rescan` cut from the tag. Part A, before the run: the product session proposes a comment-only edit to `TechnicianController.java` and shows it to the owner; the owner confirms the `git commit` prompt, then runs `git push -u origin demo/discovery-rescan`. At the session start `git rev-list --count origin/demo/discovery-rescan..HEAD` must print 0 (push-range start check), and `git rev-parse HEAD~1` is the baseline for `impact`. Then `discovery impact --since cd1f34f --to HEAD` and a scoped run of all nine stages over the listed scope. Commits of the run itself: R1 at `commit` (before the owner pushes), R2 after; the push-review range count is 1 (the R1 commit, or whatever `git rev-list --count origin/demo/discovery-rescan..HEAD` prints at that point, recorded). Part B: `discovery-001` is not touched.
+- Workflow version: `state init discovery 2 --slug rescan` prints the version; write it into PRODUCT-STATE (expected `0.3.0`; a different one is a finding).
+- Loops: the feature flow used 2 of 3 (F3 fixes are in `fw-run5`). Flow 2 counts its own: the work items above are fix loop 1 of flow 2.
+
+## Events and checks (the run records "worked", "failed" or "not exercised" with evidence)
+1. Premise re-check at start: `discovery check` is OK; `discovery impact --since cd1f34f --to HEAD` before and after the edit.
+2. `state metrics` at every stage (F3-19): after each of the 9 stages run `state metrics discovery-002 --stage S`. Expect the WARNING at `stage-done` for the 7 stages without a gate (`stage-done` warns only there) and at `approve` for the 2 gated stages, then none after the block exists. Pass: `metrics.md` has 9 blocks, with the gate order audit, card, card-review, approve, audit, metrics at `baseline-approval` and `commit`.
+3. `audit.md` for discovery: one entry per gate with the human's raw words (stdin, `--user-input-file -`). Pass: `audit.md` exists, entries for `baseline-approval` and `commit`, plus each approval of facts (`discovery approve`).
+4. Usage log: by hand `python ai-sdlc/scripts/pipeline.py usage-log` at the end. Pass: `discovery-002` rows for every stage that started; `Sessions read` at least the number of chats of the run; the hook-written log after the last `stage-done` (copy it before the by-hand run) shows the same session count (F3-20). The `- Credits:` line in `metrics.md` is not `unavailable` for stages that have a row.
+5. Validator-agent live call: the orchestrator invokes `validator-agent` for the `validation` stage (a sub-agent call, not the maker). Pass: the audit entry names the call; a new file under `sdlc-docs/knowledge/discovery/verdicts/` with `"by": "validator-agent"` and one line per fact in scope; `discovery check --strict` exits 0; `git status` shows the validator wrote only into `verdicts/`. If the orchestrator writes the verdicts itself, that is a failure.
+6. Selective rediscovery: after the edit, `impact` lists the stale facts and documents (expect about 16 facts and 20 documents for the proposed file; record the real numbers). Only the listed documents change; `git diff --stat` on `sdlc-docs/knowledge/` is checked against `docs_to_update`; an unrelated document changing is a finding. After the framework fix F4-2, `scan --refresh` must exit 0 and keep the ids of facts about unchanged files.
+7. Retrieval logging (after work item 3): ask two memory questions through the memory tool during the run; `retrieval.log` has two lines with ids and no text.
+8. `audit.md` as a memory source (after work item 4): `node src/cli.mjs sync` (or the hook) after the run; the new records exist, their `source_path` is the `audit.md` path, and a query for a decision named only in an audit entry returns it.
+9. Delivery: `commit` (R1 before push, R2 after, as KADR-003) and `push-review`; no pull request. `discovery baseline discovery-002 --by <name>` writes version 2.
+
+## Pass criteria
+Run all commands from the ServiceForge root unless a directory is named. Each event has a test; "not built" applies only to events 7 and 8 when their work item was not built.
+1. `discovery check` prints `DISCOVERY OK` before and after; `impact --since <baseline> --to HEAD` exits 0 and prints advice `selective rediscovery` (a `full rediscovery` advice or a non-zero exit is a finding).
+2. `metrics.md` has 9 `## <stage>` blocks; every `state approve` and `stage-done` WARNING (F3-19) was answered by a `state metrics` call; the `commit` and `baseline-approval` gates followed the order audit, card, card-review, approve, audit, metrics. If `state card` or `card-review` does not work on a discovery stage, record the exact output as a finding and continue with `discovery check` and the review files as the checker evidence.
+3. `audit.md` exists and has one entry for `baseline-approval`, one for `commit` and one per `discovery approve` batch, each with the human's words.
+4. `usage-log.md` has a `discovery-002` row for every stage that started; `Sessions read` is at least the number of chats; the hook-written copy taken before the by-hand run reads the same number of sessions (F3-20); `- Credits:` in `metrics.md` is a number, not `unavailable`, for stages that have a row.
+5. A new `verdicts/*.jsonl` file with `"by": "validator-agent"`, one line per fact in scope, `discovery check --strict` exits 0, and `git status` before the commit stage shows no file written by the validator outside `sdlc-docs/knowledge/discovery/verdicts/`.
+6. `docs_to_update` from `impact` is the list of documents that changed under `sdlc-docs/knowledge/` (an unlisted document that changed is a finding; the count is recorded, with about 16 stale facts and 20 documents as the expectation for the proposed file, within 50 percent either way). `scan --refresh` exits 0 and the ids F-0008 to F-0010 are unchanged for unchanged files.
+7. (after work item 3) In `ai-sdlc/tools/memory_pipeline`, run `node src/cli.mjs query --text "<task text>"` twice (`--text` is required; see the header of `src/cli.mjs`); `sdlc-docs/memory/retrieval.log` gains 2 lines with ids and numbers and no text.
+8. (after the `audit-log` work item) In `ai-sdlc/tools/memory_pipeline`, run `node src/cli.mjs sync`; new records exist with `source_path` ending in `discovery-002/audit.md`, containing no raw human text, and a query for a phrase from an audit response returns one.
+9. `discovery baseline discovery-002 --by <name>` writes `discovery-version.json` with version 2; the `commit` and `push-review` stages are done, R1 before and R2 after the owner's push, and no pull request exists.
+Every failure has a finding in `FINDINGS-4.md` (ids `F4-n`). Done does not mean zero findings.
+## What to record
+`PRODUCT-STATE.md` (overwritten for run 4, keep run 3 text under a "Run 3" heading), `FINDINGS-4.md` (same layout as FINDINGS-3), the Credits per stage from `usage-log.md`, and the commit ids.
+
+## Known issues the run should not report as new
+F1-1, F1-7 (Feature2RestartHttpTest, port 8080), F1-8, the `gh` guard rule, the `push.py` author-email check, Kiro permission rules vs `grep_search`, F3-13, F3-16, F3-17, F3-18 (deferred), the F3-19 limit that a block from an earlier cycle hides the warning after a reject and re-approve.
+
+## Owner decisions
+- 2026-12-14: scenario as proposed (`discovery-002`, slug `rescan`, branch `demo/discovery-rescan`); the one-file edit is a comment-only line in `TechnicianController.java`, text chosen by the product session and shown to the owner in the plan stage.
+- 2026-12-14: F4-2 option (a): `scan --refresh` keeps the ids of unchanged scan facts and rewrites only the changed ones.
+- 2026-12-14: `audit.md` memory records hold stage, timestamp and the `AI Response` line only, not the human's raw words.
+- 2026-12-14: work items 1 to 6 all built before the run ("go as suggested"). Round 1 (one loop, one review, one full suite): F4-1, F4-2(a) (design note first), F4-3, orchestrator guide paragraph, retrieval logging. Round 2: `audit-log` memory kind, design note first, build after the owner approves the note. One tag `fw-run6` after both rounds, created by the framework session, published by the owner.
+- (pending) Tag name and who creates it (the framework session created `fw-run5`; the owner publishes).
