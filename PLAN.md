@@ -40,7 +40,7 @@ Update 2026-12-13: "loop" now means a framework-fix loop inside one flow (at mos
 |---|---|---|---|
 | 1 feature | run 1 `fw-run2`/feature-004 (PR #2), run 2 `fw-run3`/feature-005 (PR #3), run 3 `fw-run4`/feature-006 (PR #4); owner reviews and closes the PRs without merging, main integration after the final pass | loops 1 and 2 done (`fw-run3`, `fw-run4`); no loop 3 (owner, 2026-12-14); F3-19 and F3-20 fixed in `fw-run5` (`9f22eff`); F3-13, F3-16, F3-17, F3-18 stay deferred | done (time-box: moved to flow 2 with P2/P3 findings open) |
 | 2 discovery | none yet; `RUN-PLAN-4.md` READY (DRAFT 1 reviewed once) | fix loop 1 of flow 2 done: round 1 (F4-1 `impact --to`, F4-2 refresh keeps ids, F4-3 verdict name, guide paragraph, retrieval logging; `d2c94f2`), round 2 (`audit-log` memory kind; `de0ddaf`), tag `fw-run6` on `de0ddaf` | RUN-PLAN-4 READY; next: product session runs `discovery-002` on `fw-run6` |
-| 3 migration | none | none | not started: framework writes the thin `migration.yaml` and stage guides first |
+| 3 migration | none yet; `RUN-PLAN-5.md` READY (reviewed once; three runs in one plan: `migration-001` Java 17 to 21, `-002` Spring Boot 3.2.5 to 3.5.x to 4.x, `-003` Angular 17 to React, in that order, each its own workflow, branch, rollback tag and PR) | framework build done (`d37022c`: `migration` state type, `migration.yaml` 0.3.0 active, guides in `stages/migration/`, `FLOW3-DESIGN-A.md`); `cutover.md` record commit R3 (`f7fac32`); tag `fw-run7` on `f7fac32`, created locally, owner publishes | RUN-PLAN-5 READY; next: owner publishes `framework/loop1-flow1` and `fw-run7`, then the product session runs `migration-001`. `discovery-003` (baseline refresh) deferred to the next plan |
 | final pass | | | not started |
 
 Rule for deferred items: pull one in when the next flow exercises it or a goal's "done" claim depends on it; otherwise it stays deferred.
@@ -50,16 +50,16 @@ The numbered list below is the original order (kept for history; items 3 and 4 a
 1. **Loop 0, settle the base.** Owner decides the merge of `framework/wave9-followups` into `main` (nothing pushed) and tags the result `fw-run1`. Framework session checks that it can edit `ServiceForge/ai-sdlc` from the kit session and how protected files are changed (owner-run script path).
 2. **Loop 1, flow 1 (feature).** Framework: delivery stage (KADR-003, WF-1, WF-5), spec change and rework cap 2 per target stage (KADR-007, group 5), `metrics.md` writer (ST-6), finish group 4 guards. Product: run the feature scenario. One memory-retrieval check.
 3. **Loop 2, flow 2 (discovery).** Product: validator-agent live call check, selective rediscovery test (change one file, re-scan), `audit.md` and `metrics.md` for discovery. Re-run discovery on the frozen framework tag.
-4. **Loop 3, flow 3 (migration).** Framework: thin `migration.yaml` (assessment, compatibility, PoC, transform, validate, cutover, rollback) with stage guides. Product: run Java 17 to 21 on its own branch (JDK 21 in `~/.jdks`, `JAVA_HOME` only on that branch).
+4. **Loop 3, flow 3 (migration).** Framework: `migration.yaml` 0.3.0 (assessment, poc, transformation, validation, delivery stages, cutover; rollback is a procedure and a poc output) with stage guides in `stages/migration/` (built, `d37022c`). Product (owner decision 2026-12-14): three runs from one plan, each its own workflow and branch: Java 17 to 21 (JDK 21 in `~/.jdks`, `JAVA_HOME` only on that branch), then Spring Boot 3.2.5 to 4.x via 3.5.x, then Angular to React (Playwright parity). See `handoff/FLOW3-DESIGN-A.md` and `handoff/RUN-PLAN-5.md`.
 5. **Final pass.** Run each scenario once more on one frozen tag. This is the Wave 9 demonstration.
 
 ## 4. Scope by the 12 platform goals
 
 | # | Goal | Now | Deferred |
 |---|---|---|---|
-| 1 | Unified SDLC | feature, discovery, migration (thin) | Greenfield workflow (explicit non-goal in this pass) |
+| 1 | Unified SDLC | feature, discovery, migration (0.3.0, built) | Greenfield workflow (explicit non-goal in this pass) |
 | 2 | Automated discovery | validator call check, rediscovery test | Reviewer mode for discovery documents |
-| 3 | Technology transformation | Java 17 to 21 | Spring Boot 4, Angular to React |
+| 3 | Technology transformation | Java 17 to 21, Spring Boot 3.2.5 to 4.x, Angular 17 to React (owner decision 2026-12-14) | baseline refresh after the migrations (`discovery-003`) |
 | 4 | Reusable agents and skills | done | fix only what runs expose |
 | 5 | Resumable execution | fix ST-3, ST-4, ST-10 when flow 1 needs them | |
 | 6 | Knowledge retention | one retrieval check | memory fed from `knowledge/`, provenance fields, 7 failing memory tests (Wave 6) |
