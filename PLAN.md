@@ -39,7 +39,7 @@ Update 2026-12-13: "loop" now means a framework-fix loop inside one flow (at mos
 | Flow | Runs | Fix loops | Status (2026-12-13) |
 |---|---|---|---|
 | 1 feature | run 1 `fw-run2`/feature-004 (PR #2), run 2 `fw-run3`/feature-005 (PR #3), run 3 `fw-run4`/feature-006 (PR #4); owner reviews and closes the PRs without merging, main integration after the final pass | loops 1 and 2 done (`fw-run3`, `fw-run4`); no loop 3 (owner, 2026-12-14); F3-19 and F3-20 fixed in `fw-run5` (`9f22eff`); F3-13, F3-16, F3-17, F3-18 stay deferred | done (time-box: moved to flow 2 with P2/P3 findings open) |
-| 2 discovery | none yet; `RUN-PLAN-4.md` DRAFT 1 reviewed once | fix loop 1 of flow 2 in progress: round 1 (F4-1 `impact --to`, F4-2 refresh keeps ids, F4-3 verdict name, guide paragraph, retrieval logging), round 2 (`audit-log` memory kind), tag `fw-run6` | work items not built; then RUN-PLAN-4 READY and run 4 |
+| 2 discovery | none yet; `RUN-PLAN-4.md` READY (DRAFT 1 reviewed once) | fix loop 1 of flow 2 done: round 1 (F4-1 `impact --to`, F4-2 refresh keeps ids, F4-3 verdict name, guide paragraph, retrieval logging; `d2c94f2`), round 2 (`audit-log` memory kind; `de0ddaf`), tag `fw-run6` on `de0ddaf` | RUN-PLAN-4 READY; next: product session runs `discovery-002` on `fw-run6` |
 | 3 migration | none | none | not started: framework writes the thin `migration.yaml` and stage guides first |
 | final pass | | | not started |
 
