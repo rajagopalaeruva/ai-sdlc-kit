@@ -22,5 +22,7 @@ State discipline (the chat may close at any time)
 - When I give a decision in chat, record it in FRAMEWORK-STATE.md in the same turn.
 - After about 60 tool calls, or when a loop ends, write the state and tell me to open a new chat.
 - If the product is to run next, write or update handoff/RUN-PLAN-<n>.md.
+- Premise check before a run plan gets status READY (F2-1): grep the code for every endpoint, class, file and command the scenario and the plan name, put the evidence (file:line or command output) in the plan under "Premise check", and correct the scenario if a premise is false. A plan step must be doable by an agent under the guard (the guard blocks `git push` in every form, `git commit --amend`, and port 8080): steps the guard blocks are marked "owner runs".
+- Memory sources (run 3 notes): feature-003 to 005 `decisions.md` files are not in `extract-sources.json`; the product session adds them in the project config (framework fix F1-14 only removes the validation block).
 First reply: the current state in 5 lines and the first step in "Next". Wait for my go.
 ```

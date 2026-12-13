@@ -25,6 +25,28 @@ Each row: worked / failed / not exercised, with evidence.
 ## Framework session triage (filled in by the framework session)
 | Id | Decision (fix now / defer / not a bug) | Fix reference | Tag that includes it |
 |---|---|---|---|
+| F2-1 | fix now (process text) | LOOP2-DESIGN-B A4: premise check before READY (kit `PROMPT-framework.md`, RUN-PLAN rule) | not yet |
+| F2-2 | fixed | LOOP2-DESIGN-A A1, commit `ca10312` | not yet (tag after loop 2) |
+| F2-3 | defer | lint cannot take a withdrawn FR; PLAN.md section 5 | n/a |
+| F2-4 | fixed | A1, `ca10312` (run count from the review log) | not yet (tag after loop 2) |
+| F2-5 | fix now (number collision); the "no shell" part is not a bug (design: maker and checker agents have no shell) | LOOP2-DESIGN-B part B: `next_id.py adr` also reads other branches | not yet |
+| F2-6 | fixed | A1, `ca10312` (header-name column parse) | not yet (tag after loop 2) |
+| F2-7 | fixed | A2, `ca10312` (`state task`) | not yet (tag after loop 2) |
+| F2-8 | fixed | A1, `ca10312` (decisions.md skipped before build) | not yet (tag after loop 2) |
+| F2-9 | fixed | A1, `ca10312` (stage names its review file) | not yet (tag after loop 2) |
+| F2-10 | fixed | A1, `ca10312` (UTF-8 output) | not yet (tag after loop 2) |
+| F2-11 | fix now (text) | LOOP2-DESIGN-B A4: Maven detached with bounded wait, sub-agent timeout rule | not yet |
+| F2-12 | fixed | A1, `ca10312` | not yet (tag after loop 2) |
+| F2-13 | fix now (pulled in, owner 2026-12-13) | LOOP2-DESIGN-B part B: `traceability.py` counts each id once | not yet |
+| F2-14 | fix now (pulled in, owner 2026-12-13) | LOOP2-DESIGN-B part B: `status.py` reads `current_stage` from state.json | not yet |
+| F2-15 | fixed | A2, `ca10312` (`approve` marks Built tasks Verified) | not yet (tag after loop 2) |
+| F2-16 | fixed | A1, `ca10312` | not yet (tag after loop 2) |
+| F2-17 | fixed | A2, `ca10312` | not yet (tag after loop 2) |
+| F2-18 | fix now (text) | LOOP2-DESIGN-B A4: the owner runs `git push --dry-run` (guard IR-1 stays as it is) | not yet |
+| F2-19 | fix now (text) | LOOP2-DESIGN-B A4: no author emails in push-review; `pull-request.md` says what to do when R2 trips the scan | not yet |
+| F2-20 | fix now | LOOP2-DESIGN-B A5: all sessions in the workflow date range, human-wait turns to their stage, credits per stage in `metrics.md` | not yet |
+| F1-2 (recheck) | fix now (pulled in, owner 2026-12-13) | LOOP2-DESIGN-B part B: architect search tool (needs a live check) | not yet |
+| F1-3 (recurrence) | fixed | A3, `ca10312` (`resume` WARNING on a stale checkpoint; `audit` and `metrics` refresh an `auto:` checkpoint) | not yet (tag after loop 2) |
 ## Findings
 | id | stage | what happened | evidence | sev | proposed fix | tag that includes it |
 |---|---|---|---|---|---|---|
