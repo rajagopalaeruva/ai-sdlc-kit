@@ -49,7 +49,19 @@ Causes not yet confirmed. Plan: (1) F4-12: compare hook vs by-hand session range
 - F4-5: the refresh rewrites line endings (CRLF warning, 4 blank lines lost in `facts.jsonl`). Plan: write files with the line ending they already have. NOT CHECKED.
 - F4-7: `impact --since HEAD~1` misses drift older than the scoped edit. Options: (1) guide change: the first rescan after a long gap uses `--since <baseline commit>` (recommended, no code); (2) a new `discovery stale` check comparing doc content with facts of newer commits (a larger change, defer). NOT CHECKED: how `impact` selects docs.
 
+### G. Trace of a run (owner request 2026-12-14, approved as a group)
+What exists (checked): `audit.md`, `metrics.md`, the gate ledger, `usage-log.md` (credits, agent time and tool calls per stage from Kiro's session files, numbers and allowlisted names only, ADR-009) and `retrieval.log`. The guards (`pipeline_tools/guard_shell.py`, `guard_protected.py`, `adr_guard.py`) write no log of their allow, ask and deny decisions; sub-agent cost is not split out; no record links a stage to its commit or tag except text in `audit.md`. Run 5 findings were typed by the product session from the chat, which is how the text damage in `FINDINGS-5.md` arose.
+Design: a local, append-only `trace.jsonl` per workflow folder, written by the scripts (not by the model), git-ignored; at `cutover` a summary is copied into `metrics.md`. Event types, in build order:
+1. Guard decision: rule id, tier (allow, ask, deny), tool name, command name only. No arguments, no text, no paths outside the repo (the ADR-009 allowlist). The write must never fail or slow a tool call (same pattern as the `usage-log` hook: catch everything, exit 0). NOT CHECKED: how the hook entry points in `.kiro/hooks/guard-*.json` pass the workflow id; a decision with no known workflow goes to a repo-level `sdlc-docs/state/trace-unassigned.jsonl`.
+2. Command run (`run-commands`): name, exit code, seconds, `counts` (group A).
+3. Stage start and done, with the gate card hash and the approval time, written by `state.py`.
+4. Sub-agent dispatch: agent name, start, end, credits when the session file has them (also serves the deferred credit split and the sub-agent cost demo). Depends on the F4-11/F4-12 code reads.
+5. Git facts: commit hash and tag per stage, from `state delivery` and the cutover record.
+Fields are OTel-shaped (`trace_id` = workflow id, `span` = stage, `attrs`) so an exporter can be added later. OpenTelemetry itself is not adopted: the framework is standard library only and the SDK is a pip install; there is one machine and a few runs. Whether Kiro exposes OTel hooks was not checked.
+Tests: a guard decision writes one line and a failing write does not change the decision or the exit code; no argument text reaches the file; `trace.jsonl` is ignored by git (`.gitignore` entry through `init`).
+
 ## Risks, named
+- Group G touches the guard hooks, the hot path of every tool call: it ships only with the "never fails" test and a timing check in `guard-selftest`. If either fails, G items 1 and 2 are dropped from this loop and the rest stands.
 - Group A item 1 adds a project.yaml key; an old `project.yaml` without it still works (no `counts`).
 - Group C item 2 changes a workflow definition: a new history file and tests; a migration run that already holds `migration.yaml` 0.3.0 is not affected (the three finished workflows keep their recorded version).
 - A framework change moves the tag: `fw-run8` is new; RUN-PLAN-5 stays pinned to `fw-run7`. A rerun needs a new run plan (not part of this loop unless the owner asks for a rehearsal).
@@ -66,7 +78,7 @@ Python (`scripts/tests/`): `run-commands` with `count` and `--out` (temporary re
 6. Tag name `fw-run8`, and no rerun plan in this loop?
 
 ## Owner answers (2026-12-14): all six as recommended
-1. B: the orchestrator or product session measures and fetches; no agent tool change. 2. `run-commands --out`: yes. 3. "awaiting" keeps a row open: yes. 4. F4-4 option 1 (earlier verdicts untouched; if the code change turns out large, bring it back to the owner). 5. F4-7 option 1 (guide only). 6. Tag `fw-run8`, no rerun plan in this loop. Group D (credits) has no decision yet. Added by the owner the same day: trace and log detail for the product session (see FRAMEWORK-STATE, open item).
+1. B: the orchestrator or product session measures and fetches; no agent tool change. 2. `run-commands --out`: yes. 3. "awaiting" keeps a row open: yes. 4. F4-4 option 1 (earlier verdicts untouched; if the code change turns out large, bring it back to the owner). 5. F4-7 option 1 (guide only). 6. Tag `fw-run8`, no rerun plan in this loop. Group D (credits) has no decision yet. Added by the owner the same day: trace and log detail for the product session, approved as group G (local `trace.jsonl`, no OpenTelemetry; items 1 and 2 first).
 
 ## Next
 Code reads still needed before this note is final: F4-4/F4-5 (`discovery.py` refresh), F4-7 (`impact`), F4-12 (`usage_log.py` ranges), F5-16 and F5-6 (`state.py` approve and stage-done), loader and `findings:` for 0.3.0, reviewer mode text. Then one independent review of this note, owner approval, build, tests, tag.
