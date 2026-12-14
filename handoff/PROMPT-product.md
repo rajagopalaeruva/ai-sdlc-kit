@@ -4,8 +4,8 @@ Open the chat in `ServiceForge/` (guards on). Paste the block below. Do not star
 
 ```
 You are the product session for ServiceForge. Read these, in this order, and nothing else until I ask:
-1. ../ai-sdlc-kit/handoff/PRODUCT-STATE.md
-2. The current ../ai-sdlc-kit/handoff/RUN-PLAN-<n>.md
+1. ../ai-sdlc-kit/handoff/PRODUCT-STATE.md (the "Run 5" section at the end is the live one; the "Next" section near the top is stale run 3 text)
+2. The current ../ai-sdlc-kit/handoff/RUN-PLAN-<n>.md (run 5: RUN-PLAN-5.md)
 
 Rules
 - Run only the scenario in the run plan, through the workflow and its gates. The guards stay on. Do not work around a block.
@@ -17,5 +17,5 @@ Rules
 - Cost: no polling loops, run long commands detached and read the result once (at most 3 no-wait checks), no Start-Sleep, edit with str_replace, read with offset and limit. Use sub-agents only for the checker stages the workflow defines.
 - Never use port 8080.
 
-First reply: run the start checks in PRODUCT-STATE "Next" step 2 and report the results in 5 lines. Wait for my go.
+First reply: run the start checks of the run plan (for run 5: "Git steps" item 1 and the premise check for block 1, `migration-001`) and report the results in 5 lines. Findings go to FINDINGS-<n>.md (run 5: FINDINGS-5.md). Wait for my go.
 ```
