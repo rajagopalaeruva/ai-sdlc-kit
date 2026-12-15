@@ -41,7 +41,7 @@ Update 2026-12-13: "loop" now means a framework-fix loop inside one flow (at mos
 | 1 feature | run 1 `fw-run2`/feature-004 (PR #2), run 2 `fw-run3`/feature-005 (PR #3), run 3 `fw-run4`/feature-006 (PR #4); owner reviews and closes the PRs without merging, main integration after the final pass | loops 1 and 2 done (`fw-run3`, `fw-run4`); no loop 3 (owner, 2026-12-14); F3-19 and F3-20 fixed in `fw-run5` (`9f22eff`); F3-13, F3-16, F3-17, F3-18 stay deferred | done (time-box: moved to flow 2 with P2/P3 findings open) |
 | 2 discovery | none yet; `RUN-PLAN-4.md` READY (DRAFT 1 reviewed once) | fix loop 1 of flow 2 done: round 1 (F4-1 `impact --to`, F4-2 refresh keeps ids, F4-3 verdict name, guide paragraph, retrieval logging; `d2c94f2`), round 2 (`audit-log` memory kind; `de0ddaf`), tag `fw-run6` on `de0ddaf` | RUN-PLAN-4 READY; next: product session runs `discovery-002` on `fw-run6` |
 | 3 migration | none yet; `RUN-PLAN-5.md` READY (reviewed once; three runs in one plan: `migration-001` Java 17 to 21, `-002` Spring Boot 3.2.5 to 3.5.x to 4.x, `-003` Angular 17 to React, in that order, each its own workflow, branch, rollback tag and PR) | framework build done (`d37022c`: `migration` state type, `migration.yaml` 0.3.0 active, guides in `stages/migration/`, `FLOW3-DESIGN-A.md`); `cutover.md` record commit R3 (`f7fac32`); tag `fw-run7` on `f7fac32`, created locally, owner publishes | RUN-PLAN-5 READY; next: owner publishes `framework/loop1-flow1` and `fw-run7`, then the product session runs `migration-001`. `discovery-003` (baseline refresh) deferred to the next plan |
-| final pass | | | not started |
+| final pass | order (owner approved 2026-12-14, base open): (1) publish `fw-run8` and `fw-run9`, product-config fixes (F5-9, F5-18, F5-19, F5-23); (2) migration stack stays on `demo/migration-*` (cutover is a tag, no merge to `main`) and is the base for the final pass; (3) feature scenario again on the migrated stack (SLA tracking, the old feature-004 branch is the reference); (4) `discovery-003` last, once, after (3) | not started; open: which commit is the base of the final-pass feature run (tip of `demo/migration-react` plus the framework tag) |
 
 Rule for deferred items: pull one in when the next flow exercises it or a goal's "done" claim depends on it; otherwise it stays deferred.
 
@@ -52,6 +52,19 @@ The numbered list below is the original order (kept for history; items 3 and 4 a
 3. **Loop 2, flow 2 (discovery).** Product: validator-agent live call check, selective rediscovery test (change one file, re-scan), `audit.md` and `metrics.md` for discovery. Re-run discovery on the frozen framework tag.
 4. **Loop 3, flow 3 (migration).** Framework: `migration.yaml` 0.3.0 (assessment, poc, transformation, validation, delivery stages, cutover; rollback is a procedure and a poc output) with stage guides in `stages/migration/` (built, `d37022c`). Product (owner decision 2026-12-14): three runs from one plan, each its own workflow and branch: Java 17 to 21 (JDK 21 in `~/.jdks`, `JAVA_HOME` only on that branch), then Spring Boot 3.2.5 to 4.x via 3.5.x, then Angular to React (Playwright parity). See `handoff/FLOW3-DESIGN-A.md` and `handoff/RUN-PLAN-5.md`.
 5. **Final pass.** Run each scenario once more on one frozen tag. This is the Wave 9 demonstration.
+
+## 3b. End state and final-pass additions (owner, 2026-12-14)
+
+End state of the kit: three workflows plus the memory pipeline; usable for greenfield, brownfield and migration projects; deterministic with low token use; improvable iteratively; failures can be troubleshot and flows understood. Decisions:
+
+- Greenfield stays a non-goal as a workflow. It is the feature flow on an empty repo with discovery skipped, proven once on a small scratch project (this also tests use outside ServiceForge).
+- Token and gain claim for memory is measured with and without the memory pipeline. Main experiment: architect stage only, same frozen spec and base, memory off and memory on (injection only), 3 runs each, scored by a script against a checklist of known records, plus credits and tokens. Confirmation: one full SLA rerun pair. The architect search tool (F1-2) is a third arm only if injection gains little because records are missed.
+- Retrieval golden set: about 10 queries (feature design, discovery, migration, bug history), each with must-have and must-not ids; tune on 6, hold out 4; node test with a threshold.
+- Memory refresh: the Stop hook already syncs after each turn; add an explicit `memory stale` check at workflow done (cutover for migration) and a manual sync after the docs update of a migration.
+- Stores: JSON stays the supported default; Chroma and Qdrant (podman, ports 8000 and 6333) are compared on the golden set.
+- Improvement proposals are recommend-only: a script builds `candidates.md` from audit, metrics, state, guard and retrieval logs; one LLM pass proposes causes and fixes citing the rows; the owner approves; checked by replay on runs 1 to 5 (recall of known FINDINGS). Needs the group G trace first.
+- Group G items 3 to 5 and the `metrics.md` trace summary are in the final pass.
+- Memory demo is built against the two Module B references (B1 architecture, B2 design to build); see `handoff/FRAMEWORK-STATE.md`.
 
 ## 4. Scope by the 12 platform goals
 
