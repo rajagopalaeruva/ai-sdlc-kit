@@ -1,0 +1,52 @@
+# Run plan N: <flow>, <project or scenario> (DRAFT)
+
+Template made 2026-12-14 from RUN-PLAN-1 to 5 (step 4 of the final pass). Copy it, fill every `<...>`, delete the lines that do not apply. Plans 1 to 5 are history and are not rewritten. Sections marked (owner) are done by the owner, not by an agent.
+
+## What this run is
+One paragraph: the flow, the scenario, what the run must prove, and which earlier plan it reuses (give a rename table if sections are reused, as in plans 3 to 5).
+
+## Premise check
+Checked against the code on <date>, ServiceForge `<branch>` at `<commit>`, tag `<fw-runN>`. List each claim of the scenario that was verified (file, symbol, count) and each one that was not.
+
+## Inputs
+Task text, spec or evidence files, base commit or tag, ports (never 8080), memory sources.
+
+## Session start checks
+`pipeline.py guard-selftest`; `state check`; `aisdlc.py init --check` (INIT OK); `git status` (only the untracked files the plan names); the framework tag exists.
+
+## Owner steps before the run (owner)
+1. Publish: strict scan of the outgoing range, `git push --dry-run`, the real push, `git ls-remote`. Record the result under "Owner decisions".
+2. Kit files (this plan, state files) committed by the owner.
+3. Product config, only when the run changes folders, build commands or test folders (migration, new test tool). Do all of it in one owner commit, by file name:
+   - `project.yaml`: `validation_commands` (no `-q` on a test run, or a `count` pattern; `cwd` folders must exist), `discovery_roots`, `discovery_exclude`, `tester_write_paths`.
+   - `.gitignore`: an entry for every new folder that holds installed packages, build output or test output (F5-18).
+   - After a `tester_write_paths` edit: `python ai-sdlc/scripts/aisdlc.py init`, then `init --check` must print INIT OK, and commit the regenerated `.kiro/agents/tester-agent.json` as a second commit (F5-19).
+   - Then `python ai-sdlc/scripts/aisdlc.py migration check-config`: no error (F5-23), and warnings read and either fixed or noted (F5-9, F5-18).
+4. Repeat step 3 before the `validation` and `commit` stages of a migration (the old frontend or build folder is gone by then, F5-23), together with the folder move and `AGENTS.md`.
+
+## Git steps (owner)
+Per block: branch, push and tag commands. The framework session never pushes or tags.
+
+## Stages and gates
+Copy from the workflow file (`<flow>.yaml` `<version>`): stage, maker, checker, approval. Note the date it was checked.
+
+## Events and checks
+One numbered line per event or fix check. The run records "worked", "failed" or "not exercised", with evidence.
+
+## Forced events
+Events the owner plants (a rejection, a spec change, a stop) and what must happen.
+
+## Pass criteria
+Measurable lines only (counts, exit codes, files that exist).
+
+## Stop rules
+When the run stops and asks: a refused write, a failing guard, port 8080, a needed commit not named here. At most 3 no-wait checks per long job; no `Start-Sleep`.
+
+## What to record
+Findings go to `FINDINGS-N.md` as they happen (id, severity P1 to P3, stage, evidence). Usage log and credits at the end of each block.
+
+## Known issues the run should not report as new
+List finding ids.
+
+## Owner decisions (<date>)
+Answers to open points, one line each.
