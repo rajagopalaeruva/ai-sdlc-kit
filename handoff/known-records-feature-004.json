@@ -1,0 +1,20 @@
+{
+  "_note": "Memory experiment checklist for the SLA spec (feature-004 v3.0). Owner confirmed 2026-12-15. Source: records ADR-018 cites (ADR-016 x7, ADR-017, ADR-005, ADR-001) plus two project rules. Frozen before the first run; do not change after results are seen. A record counts as cited when a match string appears as a whole token in the architect's ADRs, decisions.md or plan.md.",
+  "feature": 4,
+  "as_of": "2026-12-11",
+  "must": [
+    { "id": "mem-x-adr-016", "match": ["ADR-016"] },
+    { "id": "mem-x-adr-017", "match": ["ADR-017"] },
+    { "id": "mem-x-adr-005", "match": ["ADR-005"] },
+    { "id": "mem-x-adr-001", "match": ["ADR-001"] },
+    { "id": "mem-x-rule-booking-conflicts", "match": ["booking-conflicts", "booking conflicts"] },
+    { "id": "mem-x-rule-api-error-contract", "match": ["api-error-contract", "api error contract"] }
+  ],
+  "must_not": [
+    { "id": "mem-x-adr-020", "match": ["ADR-020"] },
+    { "id": "mem-x-adr-021", "match": ["ADR-021"] },
+    { "id": "mem-x-adr-022", "match": ["ADR-022"] },
+    { "id": "mem-x-adr-023", "match": ["ADR-023"] },
+    { "id": "mem-x-adr-024", "match": ["ADR-024"] }
+  ]
+}
