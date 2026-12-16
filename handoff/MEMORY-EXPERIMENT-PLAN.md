@@ -1,5 +1,5 @@
 # Memory with/without experiment plan (step 5, 2026-12-15)
-Status: owner CONFIRMED the plan on 2026-12-15 (injection route, base `fw-exp1`, spec v3.0, brief only, checklist, pass criteria, stop rules). Plan step 2 is BUILT in the ServiceForge working tree (section 12), awaiting the full suite and a commit say. The credit cost is NOT approved. No tag, branch or experiment run exists.
+Status: STOPPED after one run per arm on 2026-12-16 by the owner's choice; result in section 13. Earlier status: owner CONFIRMED the plan on 2026-12-15 (injection route, base `fw-exp1`, spec v3.0, brief only, checklist, pass criteria, stop rules). Plan step 2 is BUILT in the ServiceForge working tree (section 12), awaiting the full suite and a commit say. The credit cost is NOT approved. No tag, branch or experiment run exists.
 Source: PLAN.md section 3b. Design inputs: `PROGRESSIVE-DISCLOSURE-NOTE.md`, `design-check` I2.
 
 ## 1. Question
@@ -112,3 +112,21 @@ Approval is requested per stage: (a) build and test `memory-brief` and the scori
 2. ADR numbering: `next_id.py adr` on the scratch branch will not give 018. The checklist does not depend on the number.
 3. `retrieval.log` records every query. ON runs add lines with caller `arm-on`; the scorer does not use the log yet. Use `MEMORY_STATE_DIR` per run if a clean log is wanted.
 4. Credits, tokens and files opened are not read from the Kiro session by `score_arm.py`. They are passed as flags from the usage log after each run (usage-log credit split is the deferred item).
+
+## 13. Result (2026-12-16): stopped after one run per arm (owner chose option 3)
+Base: tag `fw-exp1` (`1aef94b`), branch `exp/memory-arch` (`0bef7f6`), SLA spec v3.0, frozen store sha256 `29FBE2A9...6761`, as-of 2026-12-11. Run artifacts: `AINativeEng\experiment-store\run-off-1\` and `run-on-1\` (outside the repo).
+| | OFF run 1 | ON run 1 (as shipped: 10 candidates, 500 tokens, brief) |
+|---|---|---|
+| Credits | 10.71 (main 0.61, delegated 10.09, aux 0.01) | 9.80 (main 0.48, delegated 9.31, aux 0.01) |
+| Time, tool calls | 393 s, 36 | 346 s, 32 |
+| Recall of the 6 checklist records | 0.333 (adr-016, adr-017) | 0.167 (adr-016) |
+| Injected records / of them in checklist / cited | none | 9 / 2 / 1 (cited share 0.111) |
+| Must-not hits | 0 | 0 |
+Findings:
+1. The block reached the architect (brief 2179 against 677 characters, hash equal to the dry run) and changed no decision. Both runs chose an injected `Clock`. ADR-025 differs (response-body advice against Jackson module), which is variation between runs on a spec with several valid designs. ON text cites no block record except `adr-016`, which OFF cites too.
+2. The architect finds the relevant ADRs by file search (OFF also found adr-017 and adr-004). Five of the nine injected records are feature 1 to 3 audit and bug records that do not bear on an SLA design.
+3. Why the block misses records (offline, no credits): the store returns only the top 10 candidates by relevance before the rerank (adr-017 would rank 3rd but is outside the 10); rule-booking-conflicts, rule-api-error-contract, adr-001 and adr-005 have low keyword relevance and rank 17 to 36; the 500-token brief budget fits 9 to 11 records. Sweep on this spec: limit 10 / budget 500 finds 2 of 6; 20 / 500 finds 3; 20 / 800 finds 4; 30 / 1500 finds 6 with 30 records (almost the whole store).
+4. The wide variant (20 candidates, 800 tokens) was chosen before looking at more runs and checked on the golden-set tune queries (hold-out not scored): shipped 10 / 500 mean recall 0.778; 20 / 500 0.695; 10 / 800 0.778 with one must-not violation; 20 / 800 0.695 with one must-not violation and about 16 other records per query against 8. It does not help on the golden set, so it was not run on the product.
+Pass criteria (section 8) were not evaluated: n=1 per arm, no overlap or gain test possible. Not claimed: that memory never helps. Claimed: as shipped, injection added nothing measurable on this spec; the architect's own file search covers the records an SLA design needs.
+Credits spent: 20.51 of the estimated 64. The confirmation pair and the search-tool arm (F1-2) were not run.
+Possible next steps (owner decision, none started): (a) F1-2 architect search tool, justified by findings 2 and 3 only if a spec exists where file search misses records; (b) a spec whose decisions are less visible to grep (for example a decision recorded only in an audit or bug record) as the next test of injection; (c) lever C (extractor keywords) stays skipped as the owner decided; (d) make brief the default format as decided by the owner, which the golden set supports (0.778 against 0.528).
