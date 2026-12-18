@@ -54,7 +54,7 @@ When: after the owner approves the `plan` gate and the product session has writt
 What the orchestrator must do: run `python ai-sdlc/scripts/aisdlc.py state spec-change feature-004 --version 1.1 --reason "AT_RISK threshold 25 to 50 percent" --requested-by <owner name> --root .`. The BA (the `requirements` maker) edits `spec.md` and bumps its version; no other agent edits the spec.
 What the framework must record (checks, in this order):
 1. The command prints "cycle 1 of 2 for stage requirements" and exits 0.
-2. `state.json` has `schema_version` 3 and one `spec_changes` entry with version `1.1`, the reason, the requester, a time, `from_stage` `plan`, and `cycle` 1.
+2. `state.json` has `schema_version` 3 and one `spec_changes` entry with version `1.1`, the reason, the requester, a time, `from_stage` `build`, and `cycle` 1.
 3. `requirements` is `in_progress` with `rework_cycles` 1; every later stage is `pending` with its approval reset (KADR-007: all later stages, not only the dependent ones). `audit.md` has an entry for the change.
 4. Stages are redone in order. Expected repeat work: `requirements` (BA edit and approval), `workflow-planning`, `adr` and `design-review` (the ADR text must name the new threshold; the old ADR is edited or superseded, not left stale), `plan` (task text and test boundaries). `user-stories` is skipped again with a fresh note only if it was skipped before; here it is redone or skipped on the owner's word.
 5. The changed rule appears in `spec.md`, the ADR, `plan.md` and, later, the tests (boundary at 50 percent). The old value 25 does not survive in any of them (a grep by the owner at the `test` gate).

@@ -14,6 +14,8 @@ Task text, spec or evidence files, base commit or tag, ports (never 8080), memor
 ## Session start checks
 `pipeline.py guard-selftest`; `state check`; `aisdlc.py init --check` (INIT OK); `git status` (only the untracked files the plan names); the framework tag exists.
 
+Memory store (F7-1, a memory-on run only): the store file `sdlc-docs/memory/memory_store.json` is git-ignored, so a new worktree does not have it. Before the session starts, copy it from the main checkout (or run `cli.mjs sync` from a tree that has the sources, see `stages/migration/cutover.md` step 6). The session start then reports the record count (the length of `records` in the file: `python -c "import json;print(len(json.load(open('sdlc-docs/memory/memory_store.json'))['records']))"`) and one `pipeline.py memory-brief --feature <N> --role Architect` call that must print a non-empty block. Count 0, file missing, or an empty block: stop and tell the owner before any stage starts; the owner decides memory off or fix the store. A run that is memory-off says so in "Inputs".
+
 ## Owner steps before the run (owner)
 1. Publish: strict scan of the outgoing range, `git push --dry-run`, the real push, `git ls-remote`. Record the result under "Owner decisions".
 2. Kit files (this plan, state files) committed by the owner.
