@@ -31,7 +31,7 @@ Not verified: that `scan --since 67395df` on the React branch runs without error
 3. `git merge --no-ff fw-final3` (framework fix batch). Run `python ai-sdlc/scripts/aisdlc.py init`, then `init --check` (INIT OK), then `migration check-config` (no error; the e2e `.gitignore` warnings F5-18 are fixed or noted).
 4. Strict push scan of the outgoing range only at the end (owner publishes; the run does not push).
 5. Kit files of this plan committed by the owner.
-6. Open the product chat in the worktree folder (guards on) and paste the start prompt (written after the cost is approved).
+6. Open the product chat in the worktree folder (guards on) and paste the start prompt below.
 
 ## Git steps (owner)
 Block 1 only: the branch `final/discovery-003`, the two merges above, a final owner push of the branch and a PR (owner opens it). Tag `fw-run10` is the owner's choice. The framework session never pushes or tags.
@@ -68,6 +68,16 @@ Findings go to `FINDINGS-8.md` (id F8-n, severity P1 to P3, stage, evidence), cr
 
 ## Cost approval (owner)
 Estimate 40 to 100 credits (incremental refresh at the low end; a full rerun like `discovery-002` about 99). Proposed cap 150 (1.5 times the upper estimate), checkpoints at 40 (after code-analysis), 75 (after build-test-deploy) and 110, stop line 140 (stop and report, no silent continuation). Reference: `discovery-002` 98.77. Nothing starts until the owner writes "approved: cap <N>".
+
+## Start prompt for the product session
+Open the chat in `AINativeEng\final-pass\ServiceForge` (the worktree, branch `final/discovery-003`, guards on). Paste:
+```
+You are the product session for the ServiceForge discovery refresh (run 8, workflow discovery-003). Read, in this order, and nothing else until I ask:
+1. ../../codebase/ServiceForge-AI-SDLC/ai-sdlc-kit/handoff/RUN-PLAN-8.md
+2. ../../codebase/ServiceForge-AI-SDLC/ai-sdlc-kit/handoff/PROMPT-product.md (the Rules list only)
+Rules: the Rules of PROMPT-product.md apply, with these changes. The findings file is FINDINGS-8.md in the kit handoff folder (if that path is refused, write sdlc-docs/state/handoff/FINDINGS-8.md and tell me). The state file is PRODUCT-STATE.md (add a "Run 8" section). Credit cap for the whole run is 150 (approved by me, "approved: cap 150"): after each stage group run `python ai-sdlc/scripts/pipeline.py usage-log`, write the running total in PRODUCT-STATE.md, and stop at the checkpoints (40, 75, 110) and the stop line (140) named in the plan. Record both totals the usage log shows (stage rows and sessions). Memory is off. Do not run the application or `discovery run-commands` unless a stage asks and I say so. Do not read demo/sla-tracking, exp/memory-arch or the old discovery-002 branch. Do not start before I say go.
+First reply: run the "Session start checks" of the plan and report the results in 6 lines. Wait for my go.
+```
 
 ## Known issues the run should not report as new
 F5-9, F5-18 (config warnings), F7-1 only if memory were on (it is off), the usage-log total mismatch (128.35 against 127.88 in run 7), RV-30..32 (product follow-ups).
