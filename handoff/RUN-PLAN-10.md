@@ -55,7 +55,7 @@ Block 1 only: the worktree, the merge above, a final push of the branch. No PR i
 From `discovery.yaml` 0.3.0 (same as run 8): repository-discovery, code-analysis, architecture-runtime, build-test-deploy, debt-risk (maker architect, reviewer), validation (validator-agent), baseline-approval (orchestrator, approval), commit (developer, approval), push-review (git-push-review-agent). Check `stages --check` shows the same list on the day.
 
 ## Events and checks
-1. Before `repository-discovery`: `discovery scan --since 67395df --refresh` (F8-1), then `discovery impact --since 67395df --brief --out sdlc-docs/refresh-brief.md`. Record the header line: changed files, stale facts, ratio, `carry`, `fresh_skipped`, `unresolved_commit`, and the facts scan counts (F8-2: the scan now lists paths).
+1. Before `repository-discovery`: `discovery scan --refresh` (F8-1; `--since` is ignored by scan, F8-2), then `discovery impact --since 67395df --brief --out sdlc-docs/refresh-brief.md`. Record the header line: changed files, stale facts, ratio, `carry`, `fresh_skipped`, `unresolved_commit`, and the facts scan counts (F8-2: the scan now lists paths).
 2. The orchestrator gives the brief to the maker. Record whether the maker used the carry list (by file), not an id range.
 3. After `repository-discovery`: record facts carried unchanged, restated, superseded, and new. Compare with run 8 (113 new, 112 superseded).
 4. Wrong carried facts: check F-0072, F-0073 and F-0204 (or the facts that now cover them) against the code. Record right or wrong.

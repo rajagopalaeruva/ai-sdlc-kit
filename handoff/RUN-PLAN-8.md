@@ -41,7 +41,7 @@ From `discovery.yaml` 0.3.0 (checked 2026-12-18):
 repository-discovery (architect / reviewer), code-analysis (architect / reviewer), architecture-runtime (architect / reviewer), build-test-deploy (architect / reviewer), debt-risk (architect / reviewer), validation (architect / validator-agent), baseline-approval (orchestrator, approval: true), commit (developer, approval: true), push-review (git-push-review-agent). Only baseline-approval and commit are approval gates.
 
 ## Events and checks
-1. `discovery scan --since 67395df --refresh` (F8-1: on a ledger that already has scan facts the `--refresh` flag is required) writes a scan file in `history/` and lists changed and stale facts. Record the counts (changed files, stale facts, new areas).
+1. `discovery scan --refresh` (F8-1: on a ledger that already has scan facts the `--refresh` flag is required; `--since` is ignored by scan, F8-2) writes a scan file in `history/` and lists changed and added facts with their files; stale facts come from `discovery impact --since 67395df`. Record the counts (changed files, stale facts, new areas).
 2. repository-discovery: `project-overview`, `technology-stack`, `repository-structure` name Java 21, Spring Boot 4.x and React; no fact still says Angular 17 or Java 17 unless marked superseded.
 3. code-analysis: `module-inventory` and `api-inventory` list the SLA endpoints and fields from feature-004 (check against the code, not the old docs).
 4. `discovery check --strict` after each stage: exit 0, no fact without provenance; list facts without verdict before `validation`.
