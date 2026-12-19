@@ -15,6 +15,7 @@ Rules
 - The chat may close at any time. Write each finding the moment it happens. Update PRODUCT-STATE.md after each stage gate. Record a decision I give in chat in PRODUCT-STATE.md in the same turn. After about 60 tool calls, or when a loop ends, write the state and tell me to open a new chat.
 - I approve each human gate. Do not approve anything yourself. Do not commit, push, merge or tag unless I say.
 - Cost: no polling loops, run long commands detached and read the result once (at most 3 no-wait checks), no Start-Sleep, edit with str_replace, read with offset and limit. Use sub-agents only for the checker stages the workflow defines.
+- Checkpoints (F10-6): read the session meter (the `Not in a finished turn yet` line of `pipeline.py usage-log --session <id>`) before each sub-agent call and at the start of each stage. Stop before a call if the running total plus its estimated cost would pass the next checkpoint of the run plan. Do not wait for `stage-done`.
 - Discovery commands (`discovery baseline`, `discovery status`, `state approve`) run detached with stdin redirected (F8-12). A foreground call in this tool can show exit -1 or hang although the command finished. Before reporting a failure, check the files: `discovery-version.json`, `history/<n>/facts.jsonl`, the stage status in the state file.
 - Never use port 8080.
 

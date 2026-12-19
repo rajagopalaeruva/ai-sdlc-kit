@@ -38,7 +38,7 @@ Not verified: that `impact --brief` on this branch prints the expected 105 chang
 - Ports: not 8080. `discovery run-commands` only as open point 2 says.
 
 ## Session start checks
-`pipeline.py guard-selftest`; `state check`; `aisdlc.py init --check` (INIT OK); `git status` clean; tag `fw-final6` exists and `git merge-base --is-ancestor fw-final6 HEAD` succeeds; `discovery-version.json` reads version 2; `discovery status` prints 224 facts; `pipeline.py usage-log --session <your own id>` runs and the header has one `Credits used` line (the check that the new log is installed). Run `discovery` commands detached with stdin redirected (F8-12).
+`pipeline.py guard-selftest`; `aisdlc.py state check <workflow>` (`pipeline.py state check` is not a command, F10-5); `aisdlc.py init --check` (INIT OK); `git status` clean; tag `fw-final6` exists and `git merge-base --is-ancestor fw-final6 HEAD` succeeds; `sdlc-docs/knowledge/discovery/discovery-version.json` reads version 2; `discovery status` prints 224 facts; `pipeline.py usage-log --session <your own id>` runs and the header has one `Credits used` line (the check that the new log is installed). Run `discovery` commands detached with stdin redirected (F8-12).
 
 ## Owner steps before the run (owner)
 1. Approve the cost.

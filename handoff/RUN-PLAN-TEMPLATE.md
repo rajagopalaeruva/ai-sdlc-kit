@@ -12,7 +12,7 @@ Checked against the code on <date>, ServiceForge `<branch>` at `<commit>`, tag `
 Task text, spec or evidence files, base commit or tag, ports (never 8080), memory sources.
 
 ## Session start checks
-`pipeline.py guard-selftest`; `state check`; `aisdlc.py init --check` (INIT OK); `git status` (only the untracked files the plan names); the framework tag exists.
+`pipeline.py guard-selftest`; `aisdlc.py state check <workflow>` (`pipeline.py state check` is not a command); `aisdlc.py init --check` (INIT OK); `git status` (only the untracked files the plan names); the framework tag exists.
 
 Memory store (F7-1, a memory-on run only): the store file `sdlc-docs/memory/memory_store.json` is git-ignored, so a new worktree does not have it. Before the session starts, copy it from the main checkout (or run `cli.mjs sync` from a tree that has the sources, see `stages/migration/cutover.md` step 6). The session start then reports the record count (the length of `records` in the file: `python -c "import json;print(len(json.load(open('sdlc-docs/memory/memory_store.json'))['records']))"`) and one `pipeline.py memory-brief --feature <N> --role Architect` call that must print a non-empty block. Count 0, file missing, or an empty block: stop and tell the owner before any stage starts; the owner decides memory off or fix the store. A run that is memory-off says so in "Inputs".
 
@@ -45,6 +45,8 @@ Measurable lines only (counts, exit codes, files that exist).
 
 ## Stop rules
 When the run stops and asks: a refused write, a failing guard, port 8080, a needed commit not named here. At most 3 no-wait checks per long job; no `Start-Sleep`.
+
+Checkpoints (F10-6): read the session meter (the `Not in a finished turn yet` line of `pipeline.py usage-log --session <id>`) before each sub-agent call and at the start of each stage. Stop before the call if the running total plus the estimated cost of the call would pass the next checkpoint. A reading after `stage-done` is too late: one stage can span a checkpoint.
 
 Discovery commands (F8-12): run `discovery baseline`, `discovery status` and `state approve` detached with stdin redirected. A foreground exit -1 is checked in the files (`discovery-version.json`, `history/<n>/facts.jsonl`, the stage status in the state file) before it is reported as a failure.
 
