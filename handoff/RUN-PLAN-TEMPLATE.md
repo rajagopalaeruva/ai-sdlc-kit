@@ -31,6 +31,8 @@ Refresh run (discovery from an earlier baseline, F8-3): before `repository-disco
 ## Git steps (owner)
 Per block: branch, push and tag commands. The framework session never pushes or tags.
 
+Expected `git status` at the pull-request stage (F11-22): name the tracked files that may be modified (`state.json`, `state.md`, `audit.md`, `metrics.md` of the workflow) and the untracked run files (findings, run plan, product state, logs). The guide `delivery/pull-request.md` allows exactly these; anything else stops the stage.
+
 ## Stages and gates
 Copy from the workflow file (`<flow>.yaml` `<version>`): stage, maker, checker, approval. Note the date it was checked.
 
@@ -47,6 +49,10 @@ Measurable lines only (counts, exit codes, files that exist).
 When the run stops and asks: a refused write, a failing guard, port 8080, a needed commit not named here. At most 3 no-wait checks per long job; no `Start-Sleep`.
 
 Checkpoints (F10-6): read the session meter (the `Not in a finished turn yet` line of `pipeline.py usage-log --session <id>`) before each sub-agent call and at the start of each stage. Stop before the call if the running total plus the estimated cost of the call would pass the next checkpoint. A reading after `stage-done` is too late: one stage can span a checkpoint.
+
+Cost estimates (F11-16, F11-20): estimate each sub-agent call as the largest earlier call of the same kind in the run times 1.5 (the first call of a kind: ask the owner), and write a narrow brief for it (named files, rows and checks). Add the main-session turns: each costs 1 to 2 credits and they were 45 percent of run 11. The plan states the estimate per stage and the checkpoints; a broad brief is the main cause of an estimate that is too low (run 11 tester: 12.18 against 5 to 8, narrow repeat 1.84).
+
+PowerShell edits (F11-18): a session that edits files in Windows PowerShell uses UTF-8 writers (`[IO.File]::WriteAllText`, not `Set-Content`) and single-quoted strings, then reads the file back.
 
 Discovery commands (F8-12): run `discovery baseline`, `discovery status` and `state approve` detached with stdin redirected. A foreground exit -1 is checked in the files (`discovery-version.json`, `history/<n>/facts.jsonl`, the stage status in the state file) before it is reported as a failure.
 
