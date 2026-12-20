@@ -8,7 +8,7 @@ Written after F8-2 (ServiceForge `main` `8156371`, kit `710c522`, tag `fw-final8
 | 3 | Sub-agent cost demo. Group G trace already records sub-agent events with `delegated_credits`, so no new code: one run that delegates a small job. Short plan first (job, estimate, stop line). | yes | owner's written cost approval | open |
 | 4 | Memory experiment: stopped at n=1 per arm on 2026-12-16 (OFF 10.71, ON 9.80 credits, no conclusion). Hold-out query G10 scored, three other hold-out queries not. `sdlc-docs/memory/config/golden-set.json` is untracked in ServiceForge. Decide: stop, or add runs. | maybe | owner decision | open |
 | 5 | Housekeeping from PLAN section 5: KADR-001 status, ADR-015 index copy, `ARCHITECTURE.md` wave number for observability. | 0 | owner OK | open |
-| 6 | Open P2 and P3 findings in FINDINGS-8 to FINDINGS-10: triage into fix or defer. | 0 | owner OK | open |
+| 6 | Open P2 and P3 findings in FINDINGS-8 to FINDINGS-10: triage into fix or defer. | 0 | owner OK | DONE 2026-12-20: `TRIAGE-NOTE.md` DRAFT 1 (uncommitted); 21 of 23 rows close, F10-2 (a) and F10-6 stay open until a run shows them working; owner accepted the table 2026-12-20, CLOSED |
 | 7 | Owner items: Copilot check that the guard hook fires after the path fix to `ai-sdlc/scripts/pipeline.py`; RV-30..32; PR #9; F-0266; credits figure for the run 9 pass turn (IDE panel) for FINDINGS-9.md. | 0 | owner | open |
 
 Closed in this session: `init --new` (F6-2, F6-3, F6-4), Copilot hook path fix, F8-2 (option B). Group G items 3 to 5 and the `metrics.md` trace summary were checked: built and tested.
