@@ -1,0 +1,56 @@
+# Portability note: framework in a new Python and React repo (DRAFT 1, no model run)
+Written 2026-12-19 by the framework session. Task 1 of `TASKS.md`. No credits spent, no framework file changed. ServiceForge `main` at `8156371`.
+
+## 1. What was done
+- Scratch repo in `%TEMP%` (deleted afterwards): `backend/app.py` (Python, stdlib HTTP server), `backend/requirements.txt`, `tests/test_app.py` (unittest), `frontend/package.json` (React 18.2.0), `frontend/src/App.jsx`, `App.test.jsx`. One commit.
+- Framework copied with `git archive HEAD ai-sdlc` from ServiceForge (255 tracked files, no `node_modules`). Nothing else from ServiceForge was copied.
+- Commands run from the scratch root: `aisdlc.py init --new`, `init --check`, `stages --check`, `workflows --check`, `policy --validate`, `scopes --check`, `migration check-config`, `discovery check`, `discovery scan`, `discovery status`, `discovery run-commands`, `state init`, `state stage-start`, `state check`, `state resume`, `pipeline.py guard-selftest`.
+
+## 2. What worked without any change
+- `init --new` created `project.yaml`, `AGENTS.md` and the ADR index. `init` wrote 74 files (`.claude`, `.kiro`, `.githooks`, `.github/hooks`). `init --check`, `stages --check`, `workflows --check`, `policy --validate`, `discovery check` all passed.
+- `discovery scan` wrote 6 facts: repository, `backend` (2 files, `.py`), `frontend` (3 files, 1 test file), `tests`, `requirements.txt`, and `frontend/package.json` (React 18.2.0 read from the file).
+- `state init feature 1 --slug ... --title ...`, `stage-start`, `check` and `resume` worked on `feature.yaml` 0.5.0.
+- `discovery run-commands` ran the project's own test command (`python -m unittest`, exit 0) once `project.yaml` was committed and the tree was clean.
+- `guard-selftest`: all 12 checks PASS in the scratch repo.
+
+## 3. Gaps found (P2 and P3, no code written)
+- P-1 (P2) `scopes --check` fails in any new project: `ai-sdlc/config/scope-marks.yaml` lists four ServiceForge rules (`api-error-contract`, `booking-conflicts`, `data-model-conventions`, `stack-conventions`) as "project" marks, and the files do not exist. Four errors, exit 1. The file's own header says "project = specific to ServiceForge".
+- P-2 (P3) The `project.yaml` that `init --new` writes holds only `tester_write_paths: [src, tests]`. `migration check-config` then fails ("validation_commands: needs a non-empty list"), `discovery_roots` is absent, and `src` may not exist (warning). I had to write `discovery_roots`, `validation_commands` and my own paths by hand. No document in `ai-sdlc/docs` that I found describes these keys.
+- P-3 (P3) `discovery scan` reads only `pom.xml` and `package.json` in detail. `requirements.txt` gets one fact "exists (1 lines)": no dependency names. `pyproject.toml` and Gradle files are in the build-file list but I did not test whether they are parsed. A Python stack therefore gets weaker facts than a Java or Node stack.
+- P-4 (P3) `state init feature` without the number fails with "list index out of range". The correct form is `state init feature 1 --slug ... --title ...`.
+- P-5 (P3, by design, needs a line in the install guide) `discovery run-commands` refuses when `project.yaml` is not committed or the tree is not clean outside `sdlc-docs/`. Changing `project.yaml` makes `init --check` report `.kiro/agents/tester-agent.json` as different until `init` is run again.
+- P-6 (P3) Stack and product words in framework files outside tests and evidence: Java 36 hits in 20 files, Spring 22 in 17, Angular 17 in 9, Maven 16 in 11, `ServiceForge` 23 in 16, `booking` 47 in 9. Most are expected: `stages/migration/targets/` (java-21, spring-boot-4, react) are migration targets; `guard_shell.py` has Maven and Spring rules; `discovery.py` knows `pom.xml`. Not expected in a generic kit: `docs/path-map.md` (booking, SLA), `scripts/pipeline_tools/push.py` (4 hits), `steering/sdlc-core.md` (ServiceForge), `config/security-baseline.md` (Angular), and `tools/memory_pipeline` tests with ServiceForge data. I did not read each hit; a few may be examples.
+- `pipeline.py status` printed nothing and exited 2 in the scratch repo (no feature spec yet). Not investigated.
+
+## 4. Not tested
+Any model run (stages need an agent and credits); Kiro, Claude Code or Copilot loading the installed hooks and agents; the memory pipeline (needs Node, `npm install`, and Qdrant for that store); the ADR-012 product-token check (D4) against the scratch repo; migration workflow on a non-Java stack; whether Python `pyproject` repos scan well.
+
+## 5. Answers to the owner's questions (from the code read, 2026-12-19)
+1. Where the framework code is: `ServiceForge/ai-sdlc/` in the ServiceForge repo. The kit repo (`ai-sdlc-kit/`) holds plans, notes, findings, drafts, and an old 30-file copy of `ai-sdlc/` (PLAN section 5: retire). Do not install from the kit copy.
+2. Deploy: copy `ai-sdlc/` into the target repo root (as done here), then `python ai-sdlc/scripts/aisdlc.py init --new` (new project) or `init` (existing project that has its own `AGENTS.md`; blocks are inserted between markers), then `init --check`. Then edit `sdlc-docs/knowledge/development/project.yaml` (see P-2), commit, and run `init` again. Python 3.9 or newer on PATH is the only requirement for the scripts.
+3. Qdrant and other tools: the memory tool is Node (`ai-sdlc/tools/memory_pipeline`, `npm install`). Store choice is a CLI option, `--store json` (default), `chroma` or `qdrant`. The Qdrant adapter defaults to `localhost:6333` and expects a running server (the file header gives the `podman run` line). Project data for memory is in `sdlc-docs/memory/config/` (`memory-project.json`: seed file, sources file, replay namespace; `extract-sources.json`; `golden-set.json`). I did not find a config key for the Qdrant host, only constructor options passed from `open-store.mjs`. Other external tools: `.mcp.json` at the repo root (ServiceForge has one; not read).
+
+## 6. Options
+- A. Record only (this note). 0 calls.
+- B. Fix P-1, P-2, P-4 in code: `scopes --check` skips project marks whose file is missing (or `init --new` ships empty marks), `init --new` writes a `project.yaml` template with commented `discovery_roots` and `validation_commands`, `state init` prints usage when the number is missing. About 30 tool calls, about 6 tests, one full suite run (about 10 minutes).
+- C. B plus P-3 (read `requirements.txt` and `pyproject.toml` dependency names in `discovery scan`) and a generic-wording pass on P-6 files. About 60 calls, about 12 tests.
+- D. B, then repeat this check with one model-driven stage on the scratch repo. Needs your written cost approval; not recommended before B.
+
+Recommendation: B. P-1 breaks a check on every new project; P-2 and P-4 cost a new user time. P-3 and P-6 are quality gaps that do not block use; decide after B.
+
+Owner chose C on 2026-12-19.
+
+## 7. Status after option C (2026-12-20, built on ServiceForge `main` at `8156371`, uncommitted)
+| Gap | Status | What changed |
+|---|---|---|
+| P-1 | FIXED, proven in a scratch repo | `scopes --check` no longer reports "mark for X but no such file" when the mark is `project` (the four ServiceForge rule marks stay in `scope-marks.yaml`); framework marks with a missing file still fail. `scope-marks.yaml` header says so. Tests in `test_s1b.py` (one new, one adjusted: the old test dropped a project rule to provoke the error, it now drops a skill). |
+| P-2 | FIXED, proven | `init --new` writes `project.yaml` with commented `discovery_roots`, `discovery_exclude` and `validation_commands` examples (name, `run` list, `cwd`, `timeout`, `count`, allowed first words). New section "Project settings" in `docs/ARCHITECTURE.md`. Tests in `test_init_new.py` (template has no live keys; uncommented examples parse to the expected values). The examples are comments, so `migration check-config` still reports the missing list until the user fills it in; with the examples uncommented and edited it printed CONFIG OK. |
+| P-3 | FIXED for `requirements.txt` and `pyproject.toml`, proven | Scan facts list dependency names (cap 25). `requirements.txt`: skips comments, options, URLs; keeps extras-free names. `pyproject.toml`: regex over `[project]` (`dependencies`, `requires-python`, optional groups) and `[tool.poetry]` layouts, no `tomllib`. An unreadable or empty file keeps the old "exists (N lines)" fact. No `symbol` on these facts (the pom fact's `<dependencies>` symbol would fail `discovery check`; found by a test). Gradle files are still "exists" facts. Five tests in `test_s4b.py` (`TestPythonDeps`). |
+| P-4 | FIXED, proven | `state init` with a missing or non-numeric number prints "usage: state init <type> <number> --slug ... --title ..." and exits 1. Test in `test_state.py`. |
+| P-5 | OPEN, by design | Needs a line in the install guide (TASKS task 2). |
+| P-6 | PARTLY DONE | Changed: `config/security-baseline.md` (Spring and Angular named as examples only), `steering/sdlc-core.md` (the `ServiceForge/` folder named as this repo; installed copy regenerated by `init`), `config/scope-marks.yaml` header. Read and left on purpose: `pipeline_tools/push.py` (the "SLA" hits were "Slack token" and similar, no product word), `docs/path-map.md` (a dated move log of this repo, a record), `traceability.py` comment (accurate: the defaults), `guard_shell.py` and `discovery.py` (Maven and `pom.xml` support, stack tooling), `code-review` agent, skill and checklists (Java/Spring and Angular checklists are labelled examples), `test-verification-skill` (Spring test guidance), `config/product-tokens.txt` (the project's own token list, by design), `tools/memory_pipeline` demo and tests (ServiceForge data, tests left alone), migration `targets/` and workflow history. Still product-specific and worth a decision: ports 8080 and 4200 in `code-review-agent.md` line 55 and guard rule IR-6 in `guard_shell.py` (`mvn spring-boot:run` port), and the Spring section of `test-verification-skill`. |
+| `pipeline.py status` exit 2 | NOT A BUG | With no spec it prints "No spec file ... Phase 1 (Requirements) has not started. Next action ... Repo root ..." and exits 2 (exit 2 means bad input or no spec, documented in `status.py`). The earlier "no output" was the tool console (F8-12 family), not the script. Proven in the scratch repo (output captured to a file). |
+
+New finding (not mine to fix without a word): `aisdlc.py scopes --check` in ServiceForge itself fails: `rules: 'build-instructions'`, `'coding-standards'` and `'design-patterns'` (files in `sdlc-docs/knowledge/development/`) have no scope mark. Files untouched by this work, so it was already failing. Fix would be three `project` lines in `scope-marks.yaml`.
+
+Re-run of the scratch check (working-tree copy of `ai-sdlc/` into a new Python and React repo in `%TEMP%`, deleted after): `init --new` OK, `init --check` INIT OK (74), `stages --check` OK, `scopes --check` SCOPES OK (was 4 errors), `state init feature` without number prints the usage line (was a traceback), `migration check-config` CONFIG OK with the examples uncommented, `discovery scan` wrote 7 facts including `backend/pyproject.toml` (fastapi, Python >=3.9) and `backend/requirements.txt` (flask, requests, pytest).
