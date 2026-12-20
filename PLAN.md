@@ -34,6 +34,8 @@ Client: Kiro IDE for both. Before the first product run, run `guard-selftest` fr
 
 ## 3. Order of work
 
+Status 2026-12-20 (replaces the dated table below, which is kept as history): all three flows ran at least once and the final pass is done. Feature flow: runs 1 to 3, then run 7 (SLA tracking on the React stack, `feature-004`, PR #9). Discovery: runs 4, 8 and 10 (`discovery-002`, `-003`, `-004`), run 9 a candidate LLM pass. Migration: run 5 (`migration-001` to `-003`, Java 21, Spring Boot 4, React). Run 6 was the greenfield run on a scratch project. Frozen tags `fw-final` to `fw-final8` (last `fw-final8`; `main` is ahead by the portability commit `b660743`, untagged). Findings of runs 8 to 10 are triaged (`handoff/TRIAGE-NOTE.md`): two stay open, F10-2 (a) and F10-6. Portability to a Python and React repo is checked and fixed (`handoff/PORTABILITY-NOTE.md`). Remaining work is in `handoff/TASKS.md`: kit packaging (this file, `README.md`, `INSTALL.md`), the sub-agent cost demo (needs the owner's written cost approval), the memory experiment decision, housekeeping, owner items.
+
 Update 2026-12-13: "loop" now means a framework-fix loop inside one flow (at most 3 per flow), not one flow. Each flow is: run, findings, fix loop, new tag, next run.
 
 | Flow | Runs | Fix loops | Status (2026-12-13) |
@@ -94,7 +96,7 @@ The final claim for goals 6, 7 and 10 is "designed and partly implemented", not 
 - P2 and P3 findings in the evidence file, unless a run is blocked.
 - ADR-010 Copilot guard. A2A between agents. Bug and tech-debt workflows.
 - Wave 6 to 8 items in section 4. Waves renumbered later.
-- Open housekeeping: KADR-001 status, ADR-015 index copy (verify), retire the kit's reference copy of `ai-sdlc/`, `ARCHITECTURE.md` wave number for observability (says 5, plan said 7).
+- Open housekeeping: KADR-001 status, ADR-015 index copy (verify), (done 2026-12-20: the kit's reference copy of `ai-sdlc/` was retired), `ARCHITECTURE.md` wave number for observability (says 5, plan said 7).
 
 ## 6. Working rules (cost and safety)
 
