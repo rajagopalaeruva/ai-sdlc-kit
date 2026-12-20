@@ -81,7 +81,7 @@ End state of the kit: three workflows plus the memory pipeline; usable for green
 | 7 | Context efficiency | same retrieval check | token budgets (policies are `null`, Wave 7) |
 | 8 | Deterministic quality | group 4, group 1, group 5 | |
 | 9 | Iteration control | rework cap per target stage | per agent and skill policies, gate enforcement of `max_iterations` |
-| 10 | Observability | `metrics.md` writer | OpenTelemetry, traces, token monitoring (Wave 7) |
+| 10 | Observability | `metrics.md` writer | OpenTelemetry export, budget against actual (run measurement is Wave 5 in ADR-011; OpenTelemetry is in no wave; traces, `usage-log` and `metrics.md` are built) |
 | 11 | Security | built guards, group 4 | group 3 agent write limits (AG-12), prompt-injection rule, redaction, approval audit log |
 | 12 | Extensibility | proven by adding migration | extraction and distribution (Wave 8) |
 
@@ -96,7 +96,7 @@ The final claim for goals 6, 7 and 10 is "designed and partly implemented", not 
 - P2 and P3 findings in the evidence file, unless a run is blocked.
 - ADR-010 Copilot guard. A2A between agents. Bug and tech-debt workflows.
 - Wave 6 to 8 items in section 4. Waves renumbered later.
-- Open housekeeping: KADR-001 status, ADR-015 index copy (verify), (done 2026-12-20: the kit's reference copy of `ai-sdlc/` was retired), `ARCHITECTURE.md` wave number for observability (says 5, plan said 7).
+- Open housekeeping: KADR-001 status, ADR-015 index copy (verify), (done 2026-12-20: the kit's reference copy of `ai-sdlc/` was retired). Done 2026-12-20: KADR-001 and KADR-002 accepted, ADR-015 index row checked (accepted in file and index, no second copy), `ARCHITECTURE.md` observability row follows ADR-011 (wave 5) and the plan no longer says wave 7.
 
 ## 6. Working rules (cost and safety)
 
