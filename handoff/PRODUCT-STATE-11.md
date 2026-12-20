@@ -1,0 +1,32 @@
+run 11 product state
+- session start checks passed; requirements stage in progress (attempt 1), BA dispatch next
+- requirements: ba-agent wrote spec.md v0.1 (In Review), lint OK, stage-done, metrics appended; waiting for owner approval (gate)
+- requirements approved by owner; state check fails until spec Status set by owner
+- user-stories skipped; workflow-planning drafted by architect-agent, awaiting owner approval
+- workflow-planning approved; adr done (3 ADRs proposed); next design-review (sub-agent checker, read meter first)
+- design-review done: card NOT READY (2 Blocker, 3 Major); rework needed in ADR-016/017 by architect; meter 9.96
+- design-review rework: adr redone (cycle 1 of 2); re-review next; open Q-5, '007'
+- spec-change v0.2 done by ba-agent; awaiting owner approval and Status set; then adr rework (007, METHOD_NOT_ALLOWED), re-review
+- spec v0.2 corrected (007 = id 7); awaiting owner Status set and approve
+- spec v0.2 approved; user-stories skipped again; workflow-planning re-done unchanged, awaiting owner approval; then adr rework (meter 19.04, checkpoint 25)
+- adr done again (aligned to v0.2); STOPPED at checkpoint 25 (meter 23.29) before design-review attempt 2; owner word needed
+- design-review attempt 2 done: 0 Blocker, 1 Major (DR-9 trailing slash); meter 27.34; awaiting owner decision
+- design-review attempt 3 ok (0 open Major); meter 33.02; awaiting owner approve + ADR accept (human sets status)
+- design-review approved, ADR-016/017/018 accepted by owner; plan stage started, meter 33.68
+- plan done: PLAN COVERAGE OK, meter 38.56, awaiting owner approval (4 questions RV-1..4)
+- plan approved; waiting for owner to set plan.md Status Approved, then build (meter 38.56 before; checkpoint 45)
+- build stage started; STOPPED before U-1 dispatch (meter 40.31, est. 45.3-48.3 > checkpoint 45)
+- build U-1 done, 64 pytest pass, meter 44.06; U-2 next under owner's A
+- build done (U-1..U-3), all four test commands pass, traceability OK, meter 49.17; next test stage (no approval before test?)
+- build tasks marked Built; test stage started
+- test stage done: pytest 148, vitest 24, playwright 2; D-1 Major open; meter 64.34 > checkpoint 60; STOPPED, owner word needed (stop line 70)
+- review done: RV-5 Major confirmed (500 on deep JSON); state check FAIL (F11-17); meter 67.62 of cap 100; owner decisions needed
+- build rework 1 done; test stage restarted (meter 71.63)
+- test attempt 2 done, awaiting owner approval; then review attempt 2 (meter 74.39)
+- review attempt 2 done, 0 open Major; awaiting owner approve; meter 79.72
+- review approved; commit stage started; STOPPED at checkpoint 80 (meter 81.75), owner word needed for commit file list
+- commit done: C 5f2a110, R1 9b63d32; push-review started
+- push-review done (scan PASS); waiting for owner push of demo/habits to local origin
+- owner pushed; pull-request started; STOPPED before developer call (meter 88.36, est > checkpoint 90)
+- pull-request done (text only, prepared), awaiting owner approval; then R2, discovery scan and impact, final reports; meter 91.24
+- feature-001 done; R2 39cb353 committed locally (scan PASS), owner to push; discovery impact ok, scan --refresh not run; final findings written
